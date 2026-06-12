@@ -157,6 +157,60 @@ Pick by **concept type**, not by subject. Re-evaluate fresh every time.
 
 Fallback: `flowchart TD` with the concept name as root.
 
+## Source coverage reconciliation — critical (prevents silent data loss)
+
+**The bug this prevents:** PDFs often have a mismatch between the OUTLINE slide (early in the deck) and the actual body. The outline lists 5 sections; the body has 7. If you anchor on the outline slide as the structural source of truth, you will silently drop the 2 body-only sections, producing a note that looks structurally complete but is missing entire subtopics. The user will not notice until exam revision.
+
+**The rule:** **Body is the source of truth, not the outline slide.** Use the outline only as a *hint* about intended organization. Before finalizing the subtopic list, run this reconciliation pass:
+
+### Step 1 — Extract candidate section banners from the body
+
+Scan the full extracted text (not just the outline slide). A body section banner is typically an all-caps line that introduces a major topic. Match patterns:
+
+- `^[A-Z][A-Z\s\-/():,]{4,}$` — solid all-caps (e.g. `GROUPING`, `SIMILARITY MEASURES`, `DATA MINING PROCESS`)
+- `^([A-Z]\s){2,}[A-Z]$` — spaced all-caps that some PDF extractors produce (e.g. `G R O U P I N G`, `D A T A   M I N I N G`)
+- Numbered headings that match the outline's numbering style (e.g. `3. Grouping`)
+
+Collect all matches with their line numbers.
+
+### Step 2 — Compare to the outline slide
+
+Extract the outline slide's section list (typically the second or third slide with title containing "Outline", "Agenda", "Contents", "Topics", or "What we'll cover"). Normalize both lists (case-insensitive, whitespace-collapsed, punctuation-stripped) and diff.
+
+### Step 3 — For each body-only banner, decide
+
+A body banner that's **not** represented in the outline is a candidate for a missed subtopic. Apply this filter:
+
+- **Include automatically as a subtopic** if:
+  - Its content block (text until the next banner) is **≥ 150 words**, AND
+  - It contains numbered or bulleted structure (`1.`, `2.`, `•`, `-`), AND
+  - It's not a sub-section of an already-included parent (check indentation / depth in the source).
+- **Ask the user** if it's borderline (100–150 words, or unstructured prose): *"PDF body contains section `'GROUPING'` (lines 300–353) that's not in the outline slide. Include as a subtopic? (yes / no / show me the text)"*
+- **Skip** if the content block is < 100 words or is clearly a callout/footnote/example block.
+
+Default to **include** when uncertain. Missing a subtopic is more expensive than including a thin one.
+
+### Step 4 — Record the reconciliation result
+
+At the very top of the generated note, immediately after the closing `---` of the YAML frontmatter, insert an HTML comment block that future LINT runs can audit against:
+
+```
+<!--
+source-coverage:
+  outline-sections: [Concepts, Process, ML, Patterns, Preparing Data]
+  body-banners: [Concepts, Process, ML, Patterns, GROUPING, SIMILARITY MEASURES, Preparing Data]
+  reconciled: [Concepts, Process, ML, Patterns, GROUPING, SIMILARITY MEASURES, Preparing Data]
+  body-only-included: [GROUPING, SIMILARITY MEASURES]
+  body-only-skipped: []
+-->
+```
+
+This comment is invisible in reading view but lets LINT's **C5 body-coverage audit** verify the reconciliation was actually done.
+
+### Step 5 — Build the subtopic list from the reconciled set, not the outline
+
+The `### 🧩 [[...]]` per-concept blocks in the rest of the note must be derived from the **reconciled** list, not the raw outline. If you find yourself writing the subtopic list from the outline slide alone, stop and re-run this reconciliation.
+
 ## Anti-import rule — critical
 
 When the user shares a sample note from a different subject/domain as a style reference:
@@ -278,15 +332,17 @@ Next: [[SUBJECT-CODE Lec N+1 — Topic]]
 When given a lecture:
 
 1. Identify subject code + lecture number + topic
-2. Write YAML frontmatter (verify each key on its own line before continuing)
-3. H1 title
-4. 5-second TLDR
-5. Lecture Map callout
-6. Opening `mindmap`
-7. Table of contents
-8. Per-concept blocks (6-part template each)
-9. Flashcard bank → cheat sheet → self-test
-10. Footer with MOC + prev/next links
+2. **Run source coverage reconciliation** (see section above) — extract body banners, diff against outline slide, build the reconciled subtopic list. **Do not skip this step**, even if the outline looks complete.
+3. Write YAML frontmatter (verify each key on its own line before continuing)
+4. Insert the `<!-- source-coverage: ... -->` comment block immediately after the YAML closing `---`
+5. H1 title
+6. 5-second TLDR
+7. Lecture Map callout
+8. Opening `mindmap` — must reflect the reconciled subtopic list, not the outline slide
+9. Table of contents — same
+10. Per-concept blocks (6-part template each) — one per reconciled subtopic
+11. Flashcard bank → cheat sheet → self-test
+12. Footer with MOC + prev/next links
 
 If anything critical is unclear, ask one question first, then proceed.
 
@@ -302,6 +358,8 @@ Before saving the file, verify:
 - [ ] Every YAML key is on its own line (no two keys on one line)
 - [ ] All YAML lists use block form (`- item` on indented lines)
 - [ ] Wikilinks in YAML lists are quoted
+- [ ] **Source coverage reconciliation was run** — `<!-- source-coverage: ... -->` block exists right after YAML, and every body banner is either in `reconciled:` or has a justification in `body-only-skipped:`
+- [ ] **Every `reconciled:` entry has a matching `### 🧩` block in the body** — count them and confirm equal
 - [ ] At least 8 wikilinks in the note body
 - [ ] At least one diagram per concept
 - [ ] Each diagram was picked from the decision table for its concept (not defaulted — if 3+ same type appear consecutively, each was a deliberate choice)
