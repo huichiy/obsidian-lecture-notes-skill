@@ -22,9 +22,9 @@ The user is on Claude Code with their Obsidian vault as the working directory or
 2. Else ask the user for the vault path once, then proceed.
 3. Cache the vault path mentally for the rest of the turn.
 
-## Checks to run (12 total, grouped by severity)
+## Checks to run (13 total, grouped by severity)
 
-Run **all 12** unless the user disables specific ones with flags (`--no-naming`, `--no-stubs`, etc.).
+Run **all 13** unless the user disables specific ones with flags (`--no-naming`, `--no-stubs`, `--no-coverage`, etc.).
 
 ### 🔴 Critical — these break Obsidian or break the system
 
@@ -49,6 +49,23 @@ Run **all 12** unless the user disables specific ones with flags (`--no-naming`,
 - Read `{SUBJECT} - MOC.md` if it exists
 - For every lecture-note found in vault under that subject, verify the MOC references it (by filename or wikilink)
 - List lectures NOT in MOC
+
+**C5. Body-coverage audit** *(catches silent data loss from GENERATE — see CLAUDE.md "Known open bugs")*
+- For each `type: lecture-notes` file, locate the source extracted text. Search in this order:
+  1. `.{subject-lower}-pdf-txt/{source-stem}.txt` (e.g. `.dsf-pdf-txt/Lec05 Data Mining.txt`)
+  2. `{subject} Note/.pdf-txt/{source-stem}.txt`
+  3. Vault root `.pdf-txt/{source-stem}.txt`
+- If no source text is found → **skip this file** with note `"C5 skipped: no source text found at expected paths"`. Do not flag.
+- If the source text is found:
+  1. Extract all-caps body banners using the regexes:
+     - `^[A-Z][A-Z\s\-/():,]{4,}$`
+     - `^([A-Z]\s){2,}[A-Z]$`
+  2. Extract all `### 🧩 [[...]]` subtopic headings from the note.
+  3. Normalize both sets (case-insensitive, whitespace-collapsed, punctuation-stripped) and diff.
+  4. For each body banner with **no matching subtopic** in the note:
+     - If the note has a `<!-- source-coverage: ... -->` comment and the banner appears in `body-only-skipped:`, that's an explicit decision — don't flag.
+     - Otherwise, flag as **"possible silent drop — section in PDF body has no matching `### 🧩` heading in the note"** with the banner name and source-text line number.
+- Files generated before v1.3 (no `<!-- source-coverage: ... -->` block) are the highest-risk cohort — flag those explicitly: `"pre-v1.3 generation, no reconciliation record"`.
 
 ### 🟡 Important — degrade quality but don't break anything
 
@@ -98,7 +115,7 @@ If the user writes any of these in their request, apply the override:
 - `--min-wikilinks=N` → override 8
 - `--min-flashcards=N` → override 10
 - `--max-flashcards=N` → override 25
-- `--no-naming` / `--no-stubs` / `--no-duplicates` → disable specific checks
+- `--no-naming` / `--no-stubs` / `--no-duplicates` / `--no-coverage` → disable specific checks
 
 ## Execution
 
@@ -184,6 +201,7 @@ After delivering the report and **before** asking about saving it, offer interac
 | **C2** Missing YAML fields | ⚠️ Partial | Can insert empty fields with sensible defaults (`status: draft`, `exam_weight: medium`), but user should confirm. **Not in `safe-only`**. |
 | **C3** Missing MOC backlink | ✅ Safe | Append `← [[{SUBJECT} - MOC]]` to footer |
 | **C4** Lecture missing from MOC | ⚠️ Partial | Insert wikilink into the MOC's lecture list. **Not in `safe-only`** — placement may need manual ordering. |
+| **C5** Body-coverage gap | ❌ No | Adding a dropped subtopic requires re-reading the source and writing new content; cannot be done mechanically. Recommend: re-run GENERATE on the source file, or hand-patch using the source-text line number reported. |
 | **I5** Low wikilink count | ❌ No | Requires understanding content; can't mechanically add meaningful links |
 | **I6** Flashcard count out of range | ❌ No | Same — quality requires reading content |
 | **I7** Missing diagram | ❌ No | AI-generated diagrams require careful concept understanding |

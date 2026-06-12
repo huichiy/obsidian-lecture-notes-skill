@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Maintainer context for Claude Code
 
 Read this if you're working **on the skill itself** (editing `modes/`, adjusting the router, updating templates). For "how to use the skill," see `docs/workflow.md`. For an example of a *vault-side* `CLAUDE.md` (what users put in their Obsidian vault), see `examples/vault-CLAUDE.md`.
@@ -21,6 +25,19 @@ output to user's vault (lecture .md / atomic .md / .canvas / .base)
 ```
 
 The router's only job is dispatch. **Rules live in the mode files.** Adding a mode = create a new `modes/{name}.md` + add a routing row to `SKILL.md`. See `docs/design-rationale.md` § "Why router + modes?" for the reasoning.
+
+> ⚠️ **GENERATE sits upstream of every other mode.** A bug there propagates silently to atomic notes, canvas, MOC, revision pack, and tracker. Treat GENERATE changes with more caution than any other mode — silent data loss in GENERATE is the most expensive failure mode this skill has.
+
+## Known open bugs
+
+Bug reports live in the user's Obsidian vault under `Skills Problem/` (not in this repo). When picking up maintenance work, check there first.
+
+- **P0 — GENERATE outline-vs-body reconciliation** *(fix landed v1.3.0; verify against fixture before assuming closed)*. PDFs whose OUTLINE slide doesn't list every body section used to cause GENERATE to drop the unlisted sections without warning. Repro: `Lec05 Data Mining.pdf` — outline listed 5 sections but body had 7; `GROUPING` was silently dropped. Fix lives in `modes/generate.md` ("Source coverage reconciliation" section) and `modes/lint.md` (check **C5 — body-coverage audit**). Any GENERATE change must keep both intact.
+- **P1 — CANVAS exam-map lag + per-chapter redundancy** *(open)*. Subject-wide exam-map canvas is unusable past ~50 nodes; per-chapter canvases duplicate the md note's mindmap. Likely fix: retire exam-map variant in `modes/canvas.md`, redefine per-chapter canvas as concept-graph-only with a 40-node / 80-edge budget. See vault bug report for the full proposed sweet-point design.
+
+### Regression fixture (informal)
+
+`Lec05 Data Mining.pdf` (DSF / CDS6214) is the de-facto regression case for the outline-vs-body bug. A correct GENERATE pass must produce a note with **all 7 body sections including `GROUPING`** (the 5 outline sections + `GROUPING` + `SIMILARITY MEASURES`). Re-run this fixture after any GENERATE change.
 
 ## When editing
 
