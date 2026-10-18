@@ -28,7 +28,15 @@ This is the "controller / fat models" pattern transplanted to skill design.
 
 **Chosen:** at the end of GENERATE, the skill **asks** which concepts (if any) to extract. User picks `all` / `recommended` / specific numbers / `no`. The same pattern in EXTRACT-ATOMIC mode (for backfilling): show a candidate list, let user pick.
 
-## Why dotted weak edges in Canvas?
+## Why text cards, not file embeds, in Canvas? (v1.4)
+
+**Alternative tried (v1.0–1.3):** `file` nodes, so each card showed the live note, plus dotted cross-reference edges.
+
+**Why it failed:** a `file` node renders the entire note — every Mermaid diagram included. A 14-lecture subject meant ~90 full notes and ~480 edges on one canvas, which lagged too much to use. Text cards with a wikilink and a one-line description look the same at map zoom, open the note on click, and cost almost nothing to render. Cross-reference edges were dropped too: Graph View already shows them.
+
+## Why dotted weak edges in Canvas? (retired in v1.4)
+
+Kept for history — the Mind Map has no weak edges.
 
 **Alternative considered:** all edges the same style; rely on color alone to distinguish.
 

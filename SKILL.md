@@ -27,7 +27,7 @@ Match the user's request against these triggers, in order:
 - **If ambiguous**, ask the user once which mode they want. Don't guess.
 - **If the user uploaded a lecture but also said "lint"**, ask which they meant — they're orthogonal operations.
 - **GENERATE is the default** if a lecture file is present and no other mode keyword appears.
-- **CANVAS has two variants** (Knowledge Map vs Exam Map) — see `modes/canvas.md` for trigger disambiguation.
+- **CANVAS builds one subject Mind Map** (text cards only; "exam map" / "knowledge map" requests also land here) — see `modes/canvas.md` for trigger disambiguation.
 
 ## After dispatching
 

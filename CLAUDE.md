@@ -33,7 +33,7 @@ The router's only job is dispatch. **Rules live in the mode files.** Adding a mo
 Bug reports live in the user's Obsidian vault under `Skills Problem/` (not in this repo). When picking up maintenance work, check there first.
 
 - **P0 — GENERATE outline-vs-body reconciliation** *(fix landed v1.3.0; verify against fixture before assuming closed)*. PDFs whose OUTLINE slide doesn't list every body section used to cause GENERATE to drop the unlisted sections without warning. Repro: `Lec05 Data Mining.pdf` — outline listed 5 sections but body had 7; `GROUPING` was silently dropped. Fix lives in `modes/generate.md` ("Source coverage reconciliation" section) and `modes/lint.md` (check **C5 — body-coverage audit**). Any GENERATE change must keep both intact.
-- **P1 — CANVAS exam-map lag + per-chapter redundancy** *(open)*. Subject-wide exam-map canvas is unusable past ~50 nodes; per-chapter canvases duplicate the md note's mindmap. Likely fix: retire exam-map variant in `modes/canvas.md`, redefine per-chapter canvas as concept-graph-only with a 40-node / 80-edge budget. See vault bug report for the full proposed sweet-point design.
+- **P1 — CANVAS exam-map lag + per-chapter redundancy** *(fixed v1.4, 2026-10-14)*. Root cause was `file` nodes: each card rendered the whole note, Mermaid included (ALGO Exam Map: 88 embeds, ~9,600 lines, 168 diagrams, 478 edges). Node count was not the problem. Fix: one subject Mind Map per subject, text cards only, tree edges only, built by `scripts/mindmap_canvas.py` (ALGO: 104 cards / 100 edges, smooth). Per-lecture canvases and the Knowledge/Exam Map variants are retired. Don't reintroduce `file` nodes or cross-reference edges in `modes/canvas.md`.
 
 ### Regression fixture (informal)
 
@@ -101,4 +101,4 @@ When changing mode rules, **re-run the affected mode** on a representative input
 - ❌ Don't add hidden state to modes (no "remember between invocations" — each invocation is fresh).
 - ❌ Don't reference user-specific paths or subjects in mode files. The skill is subject-agnostic.
 - ❌ Don't introduce dependencies on specific Obsidian plugins for **core** functionality. Advanced Canvas's dotted line is a *graceful enhancement* (degrades to plain cyan without it). Style Settings is *optional UI sugar*. Bases is **required only for the TRACKER mode**, which is documented.
-- ❌ Don't add bash scripts or executable code to the skill folder. Skills are Markdown instructions to Claude, not programs.
+- ❌ Don't add bash scripts or executable code to the skill folder. Skills are Markdown instructions to Claude, not programs. **One exception:** `scripts/mindmap_canvas.py` (CANVAS mode) — laying out and checking 100+ canvas cards by hand was unreliable, so geometry and the overlap / broken-link / missing-description checks live in code. Judgement work (topic grouping, card descriptions) stays in `modes/canvas.md`. Keep it to that: don't add scripts for anything Claude can do reliably from instructions.

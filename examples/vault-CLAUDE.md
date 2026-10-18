@@ -34,7 +34,7 @@ Skill source repo: `~/Documents/obsidian-lecture-notes-skill/` (separate from th
 - **Atomic concepts**: `{Concept Name}.md` in `{Subject}/Concepts/` (Title Case, single space). Example: `Box Plot.md`.
 - **MOC**: `{SUBJECT} - MOC.md` (regular hyphen, single spaces). Example: `DSF - MOC.md`.
 - **Tracker**: `{SUBJECT} - Tracker.base`.
-- **Canvas**: `{SUBJECT} - Knowledge Map.canvas` or `{SUBJECT} - Exam Map.canvas` in `{Subject}/Canvas/`.
+- **Canvas**: one `{SUBJECT} - Mind Map.canvas` per subject in `{Subject}/Canvas/`, with its `{SUBJECT} - Mind Map.json` sidecar (topics + descriptions). No per-lecture canvases.
 - **Revision pack**: `{SUBJECT} - Revision Pack ({range}).md` in `{Subject}/Revision/`.
 
 ## The `(new)` suffix convention
@@ -55,7 +55,7 @@ Files like `DSF Lec 04 — Exploratory Data Analysis (new).md` are **upgraded ve
 
 The vault has these enabled — you can assume their features work:
 
-- **Advanced Canvas** — supports `styleAttributes.path = "dotted"` for weak edges in `.canvas` files.
+- **Advanced Canvas** — optional; the Mind Map canvas renders in vanilla Canvas.
 - **Bases** (built-in, Obsidian 1.9+) — renders `.base` files as database views.
 - **Dataview** — used by the MOC template's auto-populating query blocks.
 - **Style Settings** — exposes CSS variables in Settings UI; the `concept-levels.css` snippet uses this.

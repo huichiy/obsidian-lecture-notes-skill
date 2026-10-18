@@ -33,7 +33,7 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that
 |---|---|---|
 | **GENERATE** | 丢 PDF → 拿到一份完整 lecture 笔记 | 丢文件 / "做笔记" / "make notes" |
 | **LINT** | 12 项 health check + 一键 fix | "lint DSF" / "检查我的笔记" |
-| **CANVAS** | 整个科目的知识图谱（含 Exam Map 拖拽变体） | "canvas DSF" / "exam map" |
+| **CANVAS** | 整个科目一张思维导图 canvas（纯文字卡片 + 短描述，不卡顿） | "canvas DSF" / "mind map DSF" |
 | **REVISION** | 多个 lecture 合成一份考前复习包 | "复习包 Lec 03-06" / "revision pack" |
 | **TRACKER** | Obsidian Bases 数据库视图，看 semester 进度 | "tracker DSF" / "进度表" |
 | **EXTRACT-ATOMIC** | 给旧 lecture 补 atomic 概念卡，不重跑 PDF | "extract atomic" / "补 atomic" |
@@ -84,7 +84,7 @@ This skill automates the second approach. Upload a lecture → get back an Obsid
 - **Graph View optimization** — 8-20 wikilinks per note minimum, MOC backlinks, prev/next chaining between lectures.
 - **Universal MOC template** with Dataview queries that auto-populate across subjects — one template works for every subject, no manual list maintenance.
 - **Atomic concept notes (on-demand)** — after generating a lecture note, the skill offers to extract individual concept files for cross-lecture linking and Canvas use. Opt-in per lecture, no auto-pollution.
-- **Six pluggable modes** — `generate` (lecture → note), `lint` (audit + interactive auto-fix), `canvas` (knowledge map or exam map), `revision` (multi-lecture exam pack), `tracker` (Obsidian Bases database view), `extract-atomic` (backfill atomic concepts from past lectures).
+- **Six pluggable modes** — `generate` (lecture → note), `lint` (audit + interactive auto-fix), `canvas` (one subject mind map, text cards only), `revision` (multi-lecture exam pack), `tracker` (Obsidian Bases database view), `extract-atomic` (backfill atomic concepts from past lectures).
 - **Bases-ready** — every YAML field (`subject`, `lecture`, `exam_weight`, `status`, etc.) is selected to power Obsidian 1.9+ Bases queries out of the box. A universal `subject-tracker-template.base` is included.
 - **CSS snippet** — optional pill styling for `#level/1` / `#level/2` / `#level/3` (and `#一级` / `#二级` / `#三级`) concept tags. Install once, all concept notes get the visual hierarchy.
 
@@ -124,14 +124,13 @@ If it doesn't auto-trigger, just say:
 
 The output is a single `.md` file dropped into your Obsidian vault. After delivery, the skill offers to extract atomic concept notes — say which ones (or `all` / `no`) to opt in per lecture.
 
-### All available modes (v1.3)
+### All available modes (v1.4)
 
 | Mode | Trigger phrases | What it does |
 |---|---|---|
 | **GENERATE** | Upload a lecture, "process this", "make notes from this" | Convert lecture material → structured Obsidian note. Default mode when a file is attached. |
 | **LINT** | "lint my notes", "check OOAD notes", "audit", "rate my vault", "检查", "审一下" | Run 12 health checks → markdown report → offer interactive auto-fix for safe issues. |
-| **CANVAS** (Knowledge Map) | "canvas for DSF", "knowledge graph", "concept map", "知识图谱" | Emit a `.canvas` file: MOC + every lecture + every atomic concept, hierarchical. |
-| **CANVAS** (Exam Map) | "exam canvas", "exam map", "revision map", "考前 canvas" | Same generator, filtered to `exam_weight: high` only, with built-in **Confident / Weak / Notes** zones for revision. |
+| **CANVAS** | "canvas for DSF", "mind map of DSF", "exam map", "知识图谱", "考前 canvas" | Emit one `{SUBJECT} - Mind Map.canvas`: root → topics → lectures → concepts, left-to-right, short text cards with hand-written one-line descriptions, ⭐ exam-likely markers and **Confident / Weak / Notes** zones. |
 | **REVISION** | "exam pack for OOAD Lec 3-7", "revision pack", "复习包" | Consolidate multiple lectures into one revision document (TLDRs, formulas, flashcards, self-test). |
 | **TRACKER** | "tracker for DSF", "make a tracker", "进度表", "dashboard" | Generate an Obsidian Bases (`.base`) file with 5 views: all lectures / exam priority / still to revise / done / cards. |
 | **EXTRACT-ATOMIC** | "extract atomic for OOAD", "backfill atomic notes", "补 atomic" | Scan existing lecture notes and create atomic concept notes retroactively — no PDF re-processing. |
@@ -171,7 +170,11 @@ If you don't use Dataview, the template still works as a manual hub page — jus
 
 ## Changelog
 
-**v1.3 (current) — feature-complete milestone**
+**v1.4 (current) — canvas rework**
+- **CANVAS** now builds one **subject Mind Map** of short text cards (title, level pill, 3–8 word description) instead of `file` embeds. Fixes the lag on subject-wide maps; retires the Knowledge Map / Exam Map variants and per-lecture canvases.
+- New `scripts/mindmap_canvas.py` does layout and checks (overlaps, unresolved links, missing descriptions); topics + descriptions live in a `{SUBJECT} - Mind Map.json` sidecar so re-runs keep them.
+
+**v1.3 — feature-complete milestone**
 - **MOC auto-update in GENERATE** — after saving a lecture, the skill locates `{SUBJECT} - MOC.md`, plans an insertion in lecture-number order, shows a unified-diff preview, writes only after explicit `yes`. Skips MOCs with complex layouts to avoid stomping curated sections.
 - **Atomic note worked-example boost** — atomic concept notes now include block 6 (worked example) in addition to intro + diagram + key points. Usable for cross-lecture revision standalone.
 - **Style Settings variable expansion** — `styles/concept-levels.css` exposes text color, vertical padding, font size/weight, letter spacing, border (width/style/color), drop shadow, uppercase toggle — all tweakable from the Style Settings plugin UI.
@@ -229,15 +232,15 @@ The skill produces plain `.md` / `.canvas` / `.base` / `.css` files, so it works
 - Obsidian 1.9+ (Bases is built in; `.base` files won't render on earlier versions)
 
 **Strongly recommended**
-- [Advanced Canvas](https://github.com/Developer-Mike/obsidian-advanced-canvas) — better canvas rendering (presentations, portals, flow nodes). Used by the `.canvas` outputs. **Enables dotted lines on weak cross-reference edges** in Knowledge Maps and Exam Maps — strongly recommended.
-- [Canvas Mindmap](https://github.com/quorafind/Obsidian-Canvas-MindMap) — auto-layout helper for Canvas hierarchies.
-- [Optimize Canvas Connections](https://github.com/felixchenier/obsidian-optimize-canvas-connections) — keeps edges from crossing chaotically.
+- [Advanced Canvas](https://github.com/Developer-Mike/obsidian-advanced-canvas) — better canvas rendering (presentations, portals, flow nodes). Optional for the Mind Map (plain text cards and solid edges render in vanilla Canvas).
+- [Canvas Mindmap](https://github.com/quorafind/Obsidian-Canvas-MindMap) — `Tab` / `Enter` to add child / sibling cards; handy for hand-extending the Mind Map.
+- [Optimize Canvas Connections](https://github.com/felixchenier/obsidian-optimize-canvas-connections) — one-off command to snap edges to the nearest card sides.
 - [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) — exposes the concept-level CSS variables (colors, pill shape) in Obsidian's settings UI. Without it, edit `concept-levels.css` directly.
 
 **Optional**
 - [Dataview](https://github.com/blacksmithgu/obsidian-dataview) — for the MOC template's auto-populated query blocks (works alongside Bases).
-- [Canvas Filter](https://github.com/ikoshelev/obsidian-canvas-filter) — show/hide canvas nodes by tag or color (useful for Exam Maps).
-- [Collapse Node](https://github.com/zachatoo/obsidian-canvas-collapse-node) — collapse canvas cards to title-only.
+- [Canvas Filter](https://github.com/ikoshelev/obsidian-canvas-filter) — show/hide canvas nodes by tag or color (e.g. show only one lecture's branch).
+- [Collapse Node](https://github.com/zachatoo/obsidian-canvas-collapse-node) — fold canvas cards to title-only; fold all, then open one branch to revise.
 
 **Skip**
 - Excalidraw, multiple "Send to back" / "Enhanced" canvas plugins, Zettelflow, Link Exploder — they overlap with built-in features or with each other.
@@ -258,19 +261,21 @@ obsidian-lecture-notes-skill/
 ├── modes/
 │   ├── generate.md                       ← lecture material → Obsidian note
 │   ├── lint.md                           ← health-check + interactive auto-fix
-│   ├── canvas.md                         ← Knowledge Map + Exam Map variants
+│   ├── canvas.md                         ← subject Mind Map (text cards)
 │   ├── revision.md                       ← multi-lecture exam pack
 │   ├── tracker.md                        ← Obsidian Bases database view
 │   └── extract-atomic.md                 ← backfill atomic concepts
 ├── templates/
 │   ├── subject-MOC-template.md           ← curated landing page
 │   └── subject-tracker-template.base     ← database view (used by tracker mode)
+├── scripts/
+│   └── mindmap_canvas.py                 ← Mind Map layout + checks (used by canvas mode)
 ├── styles/
 │   └── concept-levels.css                ← pill styling for #level/1/2/3 tags
 ├── examples/
 │   ├── sample-lecture-note.md            ← real GENERATE output (EDA lecture)
 │   ├── sample-atomic-concept.md          ← real atomic note (Box Plot)
-│   └── sample-canvas.canvas              ← Exam Map structure illustrated
+│   └── sample-canvas.canvas              ← Mind Map structure illustrated
 ├── docs/
 │   ├── workflow.md                       ← 5-stage study cycle, mode usage
 │   ├── design-rationale.md               ← why router + modes, why content-type rules, etc.

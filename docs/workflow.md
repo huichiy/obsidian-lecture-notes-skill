@@ -37,12 +37,12 @@ Say *"lint my OOAD notes"* to run 12 health checks (YAML, MOC backlink, wikilink
 
 Once you have a few lectures + atomic concepts (≥ 5 atomic per subject):
 
-- **Knowledge Map** — say *"make a canvas for OOAD"*. Subject-wide overview: MOC, all lectures, all atomic concepts, hierarchical layout, with cross-reference dotted edges between related concepts.
+- **Mind Map** — say *"make a canvas for OOAD"*. One left-to-right map per subject: topics → lectures → concepts, each a short text card with a one-line description, ⭐ on exam-likely concepts. You confirm the topic grouping first.
 - **Tracker** — say *"make a tracker for OOAD"*. Generates an Obsidian Bases `.base` file: 5 views (all / exam priority / still to revise / done / cards). Update `status:` and `exam_weight:` in lecture YAMLs and the tracker reflects live.
 
 ### Stage 5 — Revision
 
-- **Exam Map** — *"make an exam map for OOAD"*. Filtered Knowledge Map showing only `exam_weight: high`, with Confident / Weak / Notes drag-zones at the bottom. Use during revision to physically organize what you've mastered vs need to review.
+- **Revising with the Mind Map** — drag concept cards into the Confident / Weak / Notes zones at the bottom; fold branches (Collapse Node) to study one lecture at a time.
 - **Exam Revision Pack** — *"exam pack for OOAD Lec 3-7"* — consolidates multiple lectures into one document: merged TLDRs, high-frequency concepts, merged cheat sheet, all formulas, exam-likely concepts list, combined self-test. Open this the night before.
 
 ## Other entry points

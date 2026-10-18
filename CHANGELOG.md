@@ -2,6 +2,21 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.4] — 2026-10-14 (canvas rework)
+
+### Changed
+- **CANVAS rewritten as one subject Mind Map.** Left-to-right tree (root → topics → lectures → concepts), split across both sides of the root. Every card is a `text` node: linked title, tag line (`#level/N`, ⭐ for exam-likely), and a hand-written 3–8 word description. Tree edges only. Confident / Weak / Notes zones kept.
+- Topic grouping is proposed to the user before generating; topics + descriptions are stored in a `{SUBJECT} - Mind Map.json` sidecar so re-runs keep them.
+
+### Added
+- `scripts/mindmap_canvas.py` — builds the canvas from lecture + concept notes (`parent:` field), and reports overlaps, unresolved links and cards missing a description.
+
+### Removed
+- Knowledge Map and Exam Map variants, per-lecture canvases, `file` nodes, dotted cross-reference edges.
+
+### Fixed
+- **P1 canvas lag.** Root cause: `file` nodes render the whole note (Mermaid included). ALGO Exam Map: 88 embeds, ~9,600 lines, 168 diagrams, 478 edges → Mind Map: 104 text cards, 100 edges, 139 KB → 46 KB.
+
 ## [1.3] — 2026-05-31 (feature-complete milestone)
 
 ### Added

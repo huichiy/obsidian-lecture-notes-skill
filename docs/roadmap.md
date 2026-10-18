@@ -2,13 +2,13 @@
 
 Where the skill has been and where it's going.
 
-## Current — v1.3 (feature-complete milestone)
+## Current — v1.4 (canvas rework on the v1.3 feature-complete base)
 
 Six modes, fully implemented:
 
 - **GENERATE** — lecture material → structured Obsidian note, with opt-in atomic concept extraction + opt-in MOC auto-update (diff-preview before write) at the end.
 - **LINT** — 12 health checks across YAML / wikilinks / MOC / diagrams / prev-next / naming, with interactive auto-fix flow.
-- **CANVAS** — `Knowledge Map` (full overview) and `Exam Map` (filtered to exam-priority + revision drag-zones) variants. Advanced Canvas dotted weak edges.
+- **CANVAS** — one subject Mind Map (v1.4): text cards with short descriptions, tree edges only, revision drag-zones. Replaced the laggy Knowledge Map / Exam Map / per-lecture canvases.
 - **REVISION** — multi-lecture exam revision pack: TLDR roll-up, high-frequency concepts, merged cheat sheet, exam-likely list, formulas, combined self-test.
 - **TRACKER** — Obsidian Bases (`.base`) database view of all lectures in a subject. Five views: All / Exam Priority / To Revise / Done / Cards.
 - **EXTRACT-ATOMIC** — backfill atomic concept notes from previously generated lecture notes. No PDF re-processing. Atomic notes carry intro + diagram + key points + **worked example** (block 6) for cross-lecture standalone use.
