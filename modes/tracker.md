@@ -44,9 +44,9 @@ Edit the lecture's `status:` or `exam_weight:` YAML and the views update live.
 
 If a `{SUBJECT} - MOC.md` exists in the same folder, offer to add a one-line cross-reference:
 
-> "Want me to add `→ [[{SUBJECT} - Tracker]]` to the top of {SUBJECT} - MOC.md so they cross-reference each other? (yes / no)"
+> "Want me to add `→ [[{SUBJECT} - Tracker.base|{SUBJECT} - Tracker]]` to the top of {SUBJECT} - MOC.md so they cross-reference each other? (yes / no)"
 
-If yes → insert immediately after the H1 heading. If no → skip cleanly.
+If yes → insert immediately after the H1 heading. If no → skip cleanly. Keep the `.base` extension in the link: without it Obsidian looks for a `.md` file, so the link stays unresolved and clicking it creates an empty note.
 
 ## Boundaries
 

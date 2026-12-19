@@ -30,7 +30,7 @@ The router's only job is dispatch. **Rules live in the mode files.** Adding a mo
 
 ## Known open bugs
 
-Bug reports live in the user's Obsidian vault under `Skills Problem/` (not in this repo). When picking up maintenance work, check there first.
+Bug reports live in the user's Obsidian vault under `Claude Code/lecture-notes/问题追踪/` (not in this repo; was `Knowledge/Skills Problem/` until 2026-10-22). When picking up maintenance work, check there first.
 
 - **P0 — GENERATE outline-vs-body reconciliation** *(fix landed v1.3.0; verify against fixture before assuming closed)*. PDFs whose OUTLINE slide doesn't list every body section used to cause GENERATE to drop the unlisted sections without warning. Repro: `Lec05 Data Mining.pdf` — outline listed 5 sections but body had 7; `GROUPING` was silently dropped. Fix lives in `modes/generate.md` ("Source coverage reconciliation" section) and `modes/lint.md` (check **C5 — body-coverage audit**). Any GENERATE change must keep both intact.
 - **P1 — CANVAS exam-map lag + per-chapter redundancy** *(fixed v1.4, 2026-10-14)*. Root cause was `file` nodes: each card rendered the whole note, Mermaid included (ALGO Exam Map: 88 embeds, ~9,600 lines, 168 diagrams, 478 edges). Node count was not the problem. Fix: one subject Mind Map per subject, text cards only, tree edges only, built by `scripts/mindmap_canvas.py` (ALGO: 104 cards / 100 edges, smooth). Per-lecture canvases and the Knowledge/Exam Map variants are retired. Don't reintroduce `file` nodes or cross-reference edges in `modes/canvas.md`.
