@@ -16,7 +16,7 @@ Match the user's request against these triggers, in order:
 | User uploaded lecture file(s) (PDF/PPT/PPTX/PNG/screenshots), OR mentioned a new lecture / chapter / class to process, OR pasted lecture text | **GENERATE** | `modes/generate.md` |
 | "lint", "check", "audit", "health check", "validate", "rate", "find issues in my [subject] notes", "fix my notes", "检查", "审一下", "体检", "评分" | **LINT** | `modes/lint.md` |
 | "canvas", "visual map", "knowledge graph", "concept map", "exam map", "exam canvas", "revision map", "画图", "知识图谱", "考前 canvas", "考试地图", "make a canvas / mindmap for [subject]" (no lecture file uploaded) | **CANVAS** | `modes/canvas.md` |
-| "exam pack", "revision pack", "summarize Lec X to Y", "exam revision for [subject]", "consolidate lectures N-M", "复习包", "复习总结", "考前总结" | **REVISION** | `modes/revision.md` |
+| "exam pack", "revision pack", "summarize Lec X to Y", "exam revision for [subject]", "consolidate lectures N-M", "复习包", "复习总结", "考前总结", "study path", "学习路径", "下一步学什么" | **REVISION** | `modes/revision.md` |
 | "tracker", "revision tracker", "make a tracker", "build a tracker for [subject]", "database view for [subject]", "dashboard for [subject]", "进度表", "复习追踪", "追踪表" | **TRACKER** | `modes/tracker.md` |
 | "extract atomic", "backfill atomic notes", "extract concepts for [subject]", "generate atomic notes for [lecture]", "atomic notes for past lectures", "补 atomic", "回填概念" | **EXTRACT-ATOMIC** | `modes/extract-atomic.md` |
 

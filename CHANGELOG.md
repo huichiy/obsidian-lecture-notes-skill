@@ -2,6 +2,16 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5] — 2026-12-19 (connections + study path)
+
+### Added
+- **REVISION § 3 — How the concepts connect (关联机制).** Up to 15 concept-to-concept links, each labelled `needs` / `fixes` / `part of` / `vs` and backed by a verbatim sentence from a lecture or atomic note. Cross-lecture links first. Fills the gap left by `Related concepts`, which says only *that* two concepts are related.
+- **REVISION § 10 — Study path (行动路径).** Up to 8 ordered steps built from signals already in the vault: the Mind Map's ⚠️ Weak / ✅ Confident zones, lecture `status:`, `exam_weight:`, with `needs` prerequisites pulled in front and atomic `level:` breaking ties. Each step points at an existing worked example or self-test question.
+- `(Path)` scope: "学习路径" / "study path" / "下一步学什么" builds only §3 and §10.
+
+### Changed
+- REVISION sections renumbered 1–10; `--flashcards` now toggles § 7.
+
 ## [1.4] — 2026-10-14 (canvas rework)
 
 ### Changed
