@@ -1,6 +1,6 @@
 # Mode: REVISION — Exam revision pack
 
-Consolidate multiple lecture notes into a single revision document for exam prep. Read **only existing lecture notes** (do not re-process source PDFs). The output is a one-stop-shop the user opens the night before an exam.
+Consolidate multiple lecture notes into a single revision document for exam prep. Read **only existing notes in the vault**: lecture notes, plus atomic notes and the Mind Map canvas for sections 3 and 10 (do not re-process source PDFs). The output is a one-stop-shop the user opens the night before an exam.
 
 ## Scope detection
 
@@ -22,6 +22,7 @@ Triggers: `exam pack`, `revision pack`, `summarize Lec X-Y`, `consolidate`, `stu
 2. Locate the subject's lecture-note files in the vault.
 3. **Check each lecture in the range exists.** Missing ones → warn the user with the list and **skip them** (don't fabricate content). Example: *"Lec 06 not found in vault — skipped. Continue with Lec 03, 04, 05, 07?"*
 4. Confirm scope in one sentence: *"Building revision pack for OOAD Lec 3-7 ({N} lectures found)."*
+5. When section 10 is in scope, ask the study-path question (see section 10) in the same message, and wait for the answer.
 
 ## Contents to extract
 
@@ -80,7 +81,7 @@ Pick up to **15 links**: cross-lecture links first (a single lecture note cannot
 | [[Apriori]] | needs | [[Support and Confidence]] | Lec 04 §Apriori: "candidates below minimum support are pruned…" |
 ```
 
-Evidence = lecture number, section heading, and the sentence quoted verbatim (cut to ≤ 25 words with `…`). Fewer than 3 links found → skip the section.
+Evidence = lecture number, section heading, and the sentence quoted verbatim (cut to ≤ 25 words with `…`). Write a concept as a `[[wikilink]]` only when its atomic note exists; otherwise use plain text with its lecture, e.g. `Support and Confidence (Lec 04)`, so the table carries no broken links. Fewer than 3 links found → skip the section.
 
 ### 4. Merged cheat sheet (deduplicated)
 
@@ -173,31 +174,27 @@ If a lecture has no `> [!warning]` callouts, that lecture simply contributes not
 
 ### 10. Study path (行动路径)
 
-An ordered to-do of **at most 8 steps**: what to revise first, and why. The order comes only from signals the user left in the vault, never from your own sense of what is hard.
+An ordered to-do of **at most 8 steps**: what to revise first, and why. The order comes from two things only: the concepts the user says they are unsure of, and the `needs` links. Your own sense of what is hard stays out.
 
-Signals, strongest first:
-
-1. **Weak zone**: cards the user dragged into the ⚠️ Weak zone of `{subject_folder}/Canvas/{SUBJECT} - Mind Map.canvas`. The zones are the nodes with id `zone-weak` and `zone-confident`; a card is in a zone when its centre (`x + width/2`, `y + height/2`) falls inside the zone node's box. Cards in the ✅ Confident zone are treated as known.
-2. **Status**: lectures whose `status:` is not `complete`, and their `#exam-likely` concepts. When every in-scope lecture has the same status, this signal tells nothing apart; leave it out.
-3. **Exam weight**: `exam_weight: high` before `medium` before `low`.
+**The signal is the user's answer.** In pre-flight, ask once, in the user's language: *"Which {SUBJECT} concepts are you unsure of? Names are enough (e.g. Apriori, Null Invariance)."* Match each name to an atomic note, an `aliases:` entry or a `🧩` heading, and say which names matched nothing. If the subject's Mind Map canvas has cards in the ⚠️ Weak zone (node id `zone-weak`; a card is inside when its centre falls in the zone's box), add them too. `status:` and `exam_weight:` are not signals: GENERATE fills them with defaults the user rarely changes, so they rank nothing.
 
 Build the order:
 
-- Start from the concepts the signals pick, Weak-zone cards first.
-- Put each one's `needs` targets (section 3 links, Lecture Map `Prereq:`) in front of it, unless they sit in the Confident zone. Prerequisites first.
+- Start from the unsure concepts.
+- Put each one's `needs` targets in front of it, prerequisites first. Use every `needs` link found while building section 3, not only the 15 shown, plus the Lecture Map `Prereq:` lines.
 - Break ties by atomic-note `level:` (1 before 3), then by lecture number.
 
-Each step names the concept, the reason it is there (the signal, or the link that pulled it in), and something to do that already exists: the atomic note's `## Worked example`, or section 8 self-test questions that test it.
+Each step names the concept, why it is there (the user named it, or the link that pulled it in), and something to do that already exists: the atomic note's `## Worked example`, or the lecture's own `## 🧪 Self-test` questions that test it, cited as `Lec 04 Self-test Q3` so the reference works without section 8.
 
 ```
 ## 🧭 Study path
 
-> [!tip] Based on: ⚠️ Weak zone (3 cards) · exam_weight
-1. **[[Support and Confidence]]** · Lec 04 · needed by [[Apriori]] (Weak) → read its Worked example, then self-test Q4
-2. **[[Apriori]]** · Lec 04 · ⚠️ Weak · ⭐ exam-likely → self-test Q5, Q6
+> [!tip] Based on: you named Apriori, Null Invariance · not matched: "FP tree"
+1. **[[Frequent Itemset]]** · Lec 04 · needed by [[Apriori Algorithm]] → read its Worked example
+2. **[[Apriori Algorithm]]** · Lec 04 · you named it → Lec 04 Self-test Q5, Q6
 ```
 
-The `Based on` line lists only the signals actually used, so the user can see why the order looks the way it does. No signal picks anything (no Weak cards, every lecture `complete`) → skip the section, and in the closing message suggest dragging shaky cards into the Mind Map's ⚠️ Weak zone.
+The user answers "none" or "don't know" and no Weak-zone card exists → skip the section and say so in the closing line.
 
 ## Output
 
@@ -218,9 +215,13 @@ Start with YAML + intro callout:
 ```yaml
 ---
 subject: OOAD
+course_code: CCP6224
+title: "OOAD Revision Pack — Lectures 03–07"
 type: revision-pack
 range: "Lec 03-07"
+scope: "Full revision pack"     # (Path): "How the concepts connect + study path only"
 generated: 2026-05-30
+status: draft
 source_lectures:
   - "[[OOAD Lec 03 — Use Cases]]"
   - "[[OOAD Lec 04 — Class Diagram]]"
@@ -238,6 +239,8 @@ tags:
 
 ← [[OOAD - MOC]]
 ```
+
+For a `(Path)` pack the callout reads instead: *"This Path pack holds only how the concepts connect and the study path. Follow the 🧭 steps in order; click any `[[wikilink]]` to open the note it quotes."*
 
 Then the 10 sections in order (whichever are non-empty).
 
@@ -257,8 +260,7 @@ Then the 10 sections in order (whichever are non-empty).
    - Self-test items
    - `> [!warning]` callouts (for pitfalls)
    - Sentences linking two concepts, and the Lecture Map `Prereq:` line (for connections)
-   - `status:` and `exam_weight:` (for the study path)
-   Then read the in-scope atomic notes once (linking sentences, `level:`) and the subject's Mind Map canvas, if it exists, for its Weak and Confident zones.
+   Then read the in-scope atomic notes once (linking sentences, `level:`) and the subject's Mind Map canvas, if it exists, for its Weak zone.
 5. Aggregate / dedupe per section rules. Build section 10 after section 3: the path uses its `needs` links.
 6. Render the markdown file with the 10 sections (skipping empty ones).
 7. Check for existing output file; ask before overwriting.

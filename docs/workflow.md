@@ -43,7 +43,7 @@ Once you have a few lectures + atomic concepts (≥ 5 atomic per subject):
 ### Stage 5 — Revision
 
 - **Revising with the Mind Map** — drag concept cards into the Confident / Weak / Notes zones at the bottom; fold branches (Collapse Node) to study one lecture at a time.
-- **Exam Revision Pack** — *"exam pack for OOAD Lec 3-7"* — consolidates multiple lectures into one document: merged TLDRs, high-frequency concepts, merged cheat sheet, all formulas, exam-likely concepts list, combined self-test. Open this the night before.
+- **Exam Revision Pack** — *"exam pack for OOAD Lec 3-7"* — consolidates multiple lectures into one document: merged TLDRs, high-frequency concepts, merged cheat sheet, all formulas, exam-likely concepts list, combined self-test, how the concepts connect (each link quoted from your notes) and a study path built from the concepts you say you are unsure of. Open this the night before. *"DM 学习路径"* builds only the connections and the study path.
 
 ## Other entry points
 

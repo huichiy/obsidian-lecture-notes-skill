@@ -34,7 +34,7 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that
 | **GENERATE** | 丢 PDF → 拿到一份完整 lecture 笔记 | 丢文件 / "做笔记" / "make notes" |
 | **LINT** | 12 项 health check + 一键 fix | "lint DSF" / "检查我的笔记" |
 | **CANVAS** | 整个科目一张思维导图 canvas（纯文字卡片 + 短描述，不卡顿） | "canvas DSF" / "mind map DSF" |
-| **REVISION** | 多个 lecture 合成一份考前复习包 | "复习包 Lec 03-06" / "revision pack" |
+| **REVISION** | 多个 lecture 合成一份考前复习包，含概念关联（引原句）和按你没把握的概念排的学习路径 | "复习包 Lec 03-06" / "DM 学习路径" |
 | **TRACKER** | Obsidian Bases 数据库视图，看 semester 进度 | "tracker DSF" / "进度表" |
 | **EXTRACT-ATOMIC** | 给旧 lecture 补 atomic 概念卡，不重跑 PDF | "extract atomic" / "补 atomic" |
 
@@ -131,7 +131,7 @@ The output is a single `.md` file dropped into your Obsidian vault. After delive
 | **GENERATE** | Upload a lecture, "process this", "make notes from this" | Convert lecture material → structured Obsidian note. Default mode when a file is attached. |
 | **LINT** | "lint my notes", "check OOAD notes", "audit", "rate my vault", "检查", "审一下" | Run 12 health checks → markdown report → offer interactive auto-fix for safe issues. |
 | **CANVAS** | "canvas for DSF", "mind map of DSF", "exam map", "知识图谱", "考前 canvas" | Emit one `{SUBJECT} - Mind Map.canvas`: root → topics → lectures → concepts, left-to-right, short text cards with hand-written one-line descriptions, ⭐ exam-likely markers and **Confident / Weak / Notes** zones. |
-| **REVISION** | "exam pack for OOAD Lec 3-7", "revision pack", "复习包" | Consolidate multiple lectures into one revision document (TLDRs, formulas, flashcards, self-test). |
+| **REVISION** | "exam pack for OOAD Lec 3-7", "revision pack", "复习包" | Consolidate multiple lectures into one revision document (TLDRs, concept connections quoted from the notes, formulas, flashcards, self-test, and a study path from the concepts you say you are unsure of). "study path" / "学习路径" builds only the connections and the path. |
 | **TRACKER** | "tracker for DSF", "make a tracker", "进度表", "dashboard" | Generate an Obsidian Bases (`.base`) file with 5 views: all lectures / exam priority / still to revise / done / cards. |
 | **EXTRACT-ATOMIC** | "extract atomic for OOAD", "backfill atomic notes", "补 atomic" | Scan existing lecture notes and create atomic concept notes retroactively — no PDF re-processing. |
 

@@ -2,6 +2,15 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.1] — 2026-12-19 (study path asks the user)
+
+### Fixed
+- **REVISION § 10 almost always skipped.** v1.5 ranked by the Weak zone, `status:` and `exam_weight:`. In the maintainer's vault all 79 lecture notes were `status: draft`, 71 were `exam_weight: high` (GENERATE's estimate, not the user's), and the only Mind Map had empty zones. § 10 now asks the user once which concepts they are unsure of, adds Weak-zone cards if any, and orders by `needs` links (all found, not only the 15 shown).
+- § 10 cites the lecture's own self-test (`Lec 04 Self-test Q3`), so `(Path)` packs, which have no § 8, still resolve.
+- § 3 links only concepts that have an atomic note; others are plain text with their lecture.
+- `(Path)` packs get their own intro callout; YAML template adds `course_code`, `title`, `scope`, `status`.
+- `revision.md` intro, `docs/workflow.md` and README now describe what REVISION reads and builds.
+
 ## [1.5] — 2026-12-19 (connections + study path)
 
 ### Added
