@@ -2,6 +2,12 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6] — 2026-12-19 (STATUS mode)
+
+### Added
+- **STATUS mode** (`modes/status.md`), read-only. "DM 状态" reports lecture gaps, atomic notes per lecture (and broken `parent:`), lectures missing from the MOC or lacking a `source-coverage` block, Mind Map coverage and Weak-zone cards, stale revision packs (a lecture inside the pack's `range:` missing from `source_lectures:`; `(Full)` / `(Path)` cover every lecture), and the tracker; then up to 3 next steps in a fixed priority order, each written as the phrase to say. "help" prints the mode table; "所有科目状态" gives one row per subject. No script: the facts are YAML fields and filenames. Tested on 7 subjects before release: lecture numbers come from filenames (`05a`, `05-06`), lab/tutorial `parent:` links are not broken, and lectures in a `Lectures/` subfolder find `Concepts/` and the MOC one level up.
+- Router: STATUS row, description mentions it, and a rule separating "下一步学什么" (REVISION) from "该做什么" (STATUS).
+
 ## [1.5.1] — 2026-12-19 (study path asks the user)
 
 ### Fixed

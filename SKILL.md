@@ -1,6 +1,6 @@
 ---
 name: lecture-notes
-description: Generate Obsidian-ready revision notes from any university lecture material (PDFs, PPTs, slide decks, screenshots, or pasted lecture text) — and manage the resulting note system. Use this skill whenever the user uploads lecture content, course slides, or class materials, mentions taking notes, processing a chapter or lecture, converting lecture material, or building revision notes for any course or subject. ALSO use this skill when the user asks to lint / health-check / audit / fix existing notes, generate an Obsidian Canvas / visual map / knowledge graph / exam map for a subject, create an exam revision pack / summary spanning multiple lectures, build an Obsidian Bases tracker / database view / dashboard for a subject, or backfill atomic concept notes from existing lectures. Works subject-agnostically across CS, sciences, humanities, medicine, law, and any other discipline.
+description: Generate Obsidian-ready revision notes from any university lecture material (PDFs, PPTs, slide decks, screenshots, or pasted lecture text) — and manage the resulting note system. Use this skill whenever the user uploads lecture content, course slides, or class materials, mentions taking notes, processing a chapter or lecture, converting lecture material, or building revision notes for any course or subject. ALSO use this skill when the user asks to lint / health-check / audit / fix existing notes, generate an Obsidian Canvas / visual map / knowledge graph / exam map for a subject, create an exam revision pack / summary spanning multiple lectures, build an Obsidian Bases tracker / database view / dashboard for a subject, backfill atomic concept notes from existing lectures, or check where a subject's notes stand and which mode to run next. Works subject-agnostically across CS, sciences, humanities, medicine, law, and any other discipline.
 ---
 
 # Lecture Notes Skill — Router
@@ -18,6 +18,7 @@ Match the user's request against these triggers, in order:
 | "canvas", "visual map", "knowledge graph", "concept map", "exam map", "exam canvas", "revision map", "画图", "知识图谱", "考前 canvas", "考试地图", "make a canvas / mindmap for [subject]" (no lecture file uploaded) | **CANVAS** | `modes/canvas.md` |
 | "exam pack", "revision pack", "summarize Lec X to Y", "exam revision for [subject]", "consolidate lectures N-M", "复习包", "复习总结", "考前总结", "study path", "学习路径", "下一步学什么" | **REVISION** | `modes/revision.md` |
 | "tracker", "revision tracker", "make a tracker", "build a tracker for [subject]", "database view for [subject]", "dashboard for [subject]", "进度表", "复习追踪", "追踪表" | **TRACKER** | `modes/tracker.md` |
+| "status", "DM 状态", "DM 现在该做什么", "我该用哪个 mode", "这个 skill 怎么用", "help", "所有科目状态" | **STATUS** | `modes/status.md` |
 | "extract atomic", "backfill atomic notes", "extract concepts for [subject]", "generate atomic notes for [lecture]", "atomic notes for past lectures", "补 atomic", "回填概念" | **EXTRACT-ATOMIC** | `modes/extract-atomic.md` |
 
 ## Routing rules
@@ -27,6 +28,7 @@ Match the user's request against these triggers, in order:
 - **If ambiguous**, ask the user once which mode they want. Don't guess.
 - **If the user uploaded a lecture but also said "lint"**, ask which they meant — they're orthogonal operations.
 - **GENERATE is the default** if a lecture file is present and no other mode keyword appears.
+- **"下一步学什么" (which concepts) → REVISION; "该做什么" / "状态" (which note work) → STATUS.**
 - **CANVAS builds one subject Mind Map** (text cards only; "exam map" / "knowledge map" requests also land here) — see `modes/canvas.md` for trigger disambiguation.
 
 ## After dispatching

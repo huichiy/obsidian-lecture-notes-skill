@@ -2,9 +2,9 @@
 
 Where the skill has been and where it's going.
 
-## Current — v1.5.1 (v1.4 canvas rework + revision-pack connections and study path)
+## Current — v1.6 (v1.5.1 + STATUS mode)
 
-Six modes, fully implemented:
+Seven modes, fully implemented:
 
 - **GENERATE** — lecture material → structured Obsidian note, with opt-in atomic concept extraction + opt-in MOC auto-update (diff-preview before write) at the end.
 - **LINT** — 12 health checks across YAML / wikilinks / MOC / diagrams / prev-next / naming, with interactive auto-fix flow.
@@ -12,6 +12,7 @@ Six modes, fully implemented:
 - **REVISION** — multi-lecture exam revision pack: TLDR roll-up, high-frequency concepts, how the concepts connect (v1.5), merged cheat sheet, exam-likely list, formulas, combined self-test, study path from the concepts the user says they are unsure of (v1.5.1).
 - **TRACKER** — Obsidian Bases (`.base`) database view of all lectures in a subject. Five views: All / Exam Priority / To Revise / Done / Cards.
 - **EXTRACT-ATOMIC** — backfill atomic concept notes from previously generated lecture notes. No PDF re-processing. Atomic notes carry intro + diagram + key points + **worked example** (block 6) for cross-lecture standalone use.
+- **STATUS** (v1.6) — read-only report of where a subject's notes stand (lecture gaps, atomic coverage, MOC, source coverage, Mind Map, revision packs, tracker) and up to 3 next steps, each as the phrase to say. "help" prints the mode table.
 
 Plus:
 

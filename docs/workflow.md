@@ -47,6 +47,8 @@ Once you have a few lectures + atomic concepts (≥ 5 atomic per subject):
 
 ## Other entry points
 
+- **Where does this subject stand?** — *"DM 状态"* / *"status DM"*. Read-only: lecture gaps, which lectures lack atomic notes, MOC and source-coverage gaps, stale revision packs, and up to 3 next steps, each as the phrase to say. *"help"* lists every mode.
+
 - **Backfill atomic notes from old lectures** — *"extract atomic for OOAD"*. Reads existing `.md` lecture notes (no PDF re-processing) and generates atomic concept files retroactively.
 - **Fix existing notes** — *"lint and fix my notes"* — runs lint + offers auto-fix in one go.
 

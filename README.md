@@ -27,7 +27,7 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that
 - YAML frontmatter 完整，**Obsidian Bases / Dataview 直接能查**
 - 末尾自带 **闪卡 + cheat sheet + self-test**
 
-### 六个 mode 一句话讲完
+### 七个 mode 一句话讲完
 
 | Mode | 一句话 | 触发词 |
 |---|---|---|
@@ -37,6 +37,7 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that
 | **REVISION** | 多个 lecture 合成一份考前复习包，含概念关联（引原句）和按你没把握的概念排的学习路径 | "复习包 Lec 03-06" / "DM 学习路径" |
 | **TRACKER** | Obsidian Bases 数据库视图，看 semester 进度 | "tracker DSF" / "进度表" |
 | **EXTRACT-ATOMIC** | 给旧 lecture 补 atomic 概念卡，不重跑 PDF | "extract atomic" / "补 atomic" |
+| **STATUS** | 只读：看一科的笔记现在缺什么，告诉你下一步该说哪句话 | "DM 状态" / "help" |
 
 ### 完整工作流看顶图
 
@@ -84,7 +85,7 @@ This skill automates the second approach. Upload a lecture → get back an Obsid
 - **Graph View optimization** — 8-20 wikilinks per note minimum, MOC backlinks, prev/next chaining between lectures.
 - **Universal MOC template** with Dataview queries that auto-populate across subjects — one template works for every subject, no manual list maintenance.
 - **Atomic concept notes (on-demand)** — after generating a lecture note, the skill offers to extract individual concept files for cross-lecture linking and Canvas use. Opt-in per lecture, no auto-pollution.
-- **Six pluggable modes** — `generate` (lecture → note), `lint` (audit + interactive auto-fix), `canvas` (one subject mind map, text cards only), `revision` (multi-lecture exam pack), `tracker` (Obsidian Bases database view), `extract-atomic` (backfill atomic concepts from past lectures).
+- **Seven pluggable modes** — `generate` (lecture → note), `lint` (audit + interactive auto-fix), `canvas` (one subject mind map, text cards only), `revision` (multi-lecture exam pack), `tracker` (Obsidian Bases database view), `extract-atomic` (backfill atomic concepts from past lectures), `status` (read-only: what's missing and which phrase to say next).
 - **Bases-ready** — every YAML field (`subject`, `lecture`, `exam_weight`, `status`, etc.) is selected to power Obsidian 1.9+ Bases queries out of the box. A universal `subject-tracker-template.base` is included.
 - **CSS snippet** — optional pill styling for `#level/1` / `#level/2` / `#level/3` (and `#一级` / `#二级` / `#三级`) concept tags. Install once, all concept notes get the visual hierarchy.
 
@@ -134,6 +135,7 @@ The output is a single `.md` file dropped into your Obsidian vault. After delive
 | **REVISION** | "exam pack for OOAD Lec 3-7", "revision pack", "复习包" | Consolidate multiple lectures into one revision document (TLDRs, concept connections quoted from the notes, formulas, flashcards, self-test, and a study path from the concepts you say you are unsure of). "study path" / "学习路径" builds only the connections and the path. |
 | **TRACKER** | "tracker for DSF", "make a tracker", "进度表", "dashboard" | Generate an Obsidian Bases (`.base`) file with 5 views: all lectures / exam priority / still to revise / done / cards. |
 | **EXTRACT-ATOMIC** | "extract atomic for OOAD", "backfill atomic notes", "补 atomic" | Scan existing lecture notes and create atomic concept notes retroactively — no PDF re-processing. |
+| **STATUS** | "status DM", "DM 状态", "help", "所有科目状态" | Read-only report: lecture gaps, atomic coverage, MOC / source-coverage gaps, stale revision packs, and up to 3 next steps written as the phrase to say. "help" prints the mode table. |
 
 All modes are subject-agnostic: name your subject (OOAD, DSF, STAT, PSY, HIST, MED…) and the skill adapts.
 
