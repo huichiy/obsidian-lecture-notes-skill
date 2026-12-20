@@ -2,6 +2,14 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6.2] — 2026-12-20 (one formula per block)
+
+### Fixed
+- **Formulas ran off the edge of the pane.** GENERATE put two or three formulas side by side in one `$$` block, joined by `\qquad`; REVISION § 6 copied those blocks verbatim. In a normal-width Obsidian pane the line overflowed and the sample-variance formula was cut off (seen in a DM formula sheet, Lec 01–04).
+  - GENERATE: one formula per `$$` block under a bold name line; a legend with three or more variables is a bullet list.
+  - REVISION § 6: grouped by lecture, then topic; side-by-side source blocks are split into one block each. Every symbol stays verbatim (Boundaries updated to allow only this layout change).
+  - LINT: new check **N13. One formula per math block** (safe auto-fix: split at `\qquad`, preview first), so notes generated before this release can be fixed in place. LINT now runs 14 checks.
+
 ## [1.6.1] — 2026-12-20 (tracker column names)
 
 ### Fixed

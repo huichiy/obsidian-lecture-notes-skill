@@ -22,9 +22,9 @@ The user is on Claude Code with their Obsidian vault as the working directory or
 2. Else ask the user for the vault path once, then proceed.
 3. Cache the vault path mentally for the rest of the turn.
 
-## Checks to run (13 total, grouped by severity)
+## Checks to run (14 total, grouped by severity)
 
-Run **all 13** unless the user disables specific ones with flags (`--no-naming`, `--no-stubs`, `--no-coverage`, etc.).
+Run **all 14** unless the user disables specific ones with flags (`--no-naming`, `--no-stubs`, `--no-coverage`, etc.).
 
 ### 🔴 Critical — these break Obsidian or break the system
 
@@ -108,6 +108,11 @@ Run **all 13** unless the user disables specific ones with flags (`--no-naming`,
 - Two concept files where one's `aliases` field contains the other's title → flag as redundant
 - Two concept files with case-insensitive identical titles → flag (this is also caught by N10 but worth a separate line for clarity)
 
+**N13. One formula per math block**
+- Flag every `$$ … $$` block that holds two or more formulas side by side, joined by `\qquad` or `\quad` (e.g. `\bar{x} = … \qquad \mu = …`). On a narrow pane the line runs off the edge.
+- A single chain of equalities (`\sigma^2 = … = …`) is one formula; `\quad` inside one formula (e.g. `f_i = …, \quad i = 1, \dots, N`) is spacing, not a second formula. Neither is flagged.
+- Report the file, the line, and how many formulas the block holds.
+
 ## Threshold flags (user can override)
 
 If the user writes any of these in their request, apply the override:
@@ -115,11 +120,11 @@ If the user writes any of these in their request, apply the override:
 - `--min-wikilinks=N` → override 8
 - `--min-flashcards=N` → override 10
 - `--max-flashcards=N` → override 25
-- `--no-naming` / `--no-stubs` / `--no-duplicates` / `--no-coverage` → disable specific checks
+- `--no-naming` / `--no-stubs` / `--no-duplicates` / `--no-coverage` / `--no-formula-split` → disable specific checks
 
 ## Execution
 
-1. Confirm scope back to user in one sentence: *"Linting all DSF lecture notes and concepts (12 checks)."*
+1. Confirm scope back to user in one sentence: *"Linting all DSF lecture notes and concepts (14 checks)."*
 2. Read files in scope. Use `git rev-parse --is-inside-work-tree` once at the start to decide whether layer (b) of I9 is available.
 3. Run each check. Collect findings as `{severity, check_id, file, line?, message}` records.
 4. Group findings by severity for the report.
@@ -210,6 +215,7 @@ After delivering the report and **before** asking about saving it, offer interac
 | **N10** Naming inconsistency | ⚠️ Partial | Rename to canonical form with vault-wide find/replace. **Risky** — never in `safe-only`. Show full preview diff before applying. |
 | **N11** Atomic stub | ❌ No | Requires writing content |
 | **N12** Duplicate concepts | ❌ No | Choosing which to keep is a content decision |
+| **N13** Formulas side by side | ✅ Safe | Split the block at each `\qquad` into one `$$` block per formula, each under a bold name line (take the name from the `\text{…:}` prefix or the nearby prose; ask when neither names it). Every symbol stays as written. Show the preview diff like any other fix. |
 
 ### Fix execution rules
 

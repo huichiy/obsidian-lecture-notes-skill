@@ -234,7 +234,8 @@ Diagram choice is made fresh from the decision table based on the NEW lecture's 
 Detect from the lecture content. A single lecture may trigger several of these at once — apply each rule where its trigger appears. These are **content-type** rules, not subject-type rules; they apply across any discipline.
 
 **When content contains formulas / quantitative reasoning** (stats, physics, econ, ML, chemistry)
-- Every formula gets a variable legend below it: `where x = …, μ = …`.
+- **One formula per `$$` block**, with a bold name line above it (`**Sample variance**`). A single chain of equalities ($\sigma^2 = … = …$) is one formula. Formulas placed side by side with `\qquad` / `\quad` run off the edge of a narrow Obsidian pane, so give each its own block.
+- Every formula gets a variable legend below it: `where x = …, μ = …` for one or two variables, a bullet list (one variable per bullet) for three or more.
 - Worked examples use real numbers, not just symbols.
 - Distinguish **what** (definition) / **why** (intuition) / **how** (computation steps) / **when** (use case).
 

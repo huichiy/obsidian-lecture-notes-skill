@@ -2,12 +2,12 @@
 
 Where the skill has been and where it's going.
 
-## Current — v1.6 (v1.5.1 + STATUS mode)
+## Current — v1.6.2 (v1.5.1 + STATUS mode + one formula per block)
 
 Seven modes, fully implemented:
 
 - **GENERATE** — lecture material → structured Obsidian note, with opt-in atomic concept extraction + opt-in MOC auto-update (diff-preview before write) at the end.
-- **LINT** — 12 health checks across YAML / wikilinks / MOC / diagrams / prev-next / naming, with interactive auto-fix flow.
+- **LINT** — 14 health checks across YAML / wikilinks / MOC / diagrams / prev-next / naming / formula layout, with interactive auto-fix flow.
 - **CANVAS** — one subject Mind Map (v1.4): text cards with short descriptions, tree edges only, revision drag-zones. Replaced the laggy Knowledge Map / Exam Map / per-lecture canvases.
 - **REVISION** — multi-lecture exam revision pack: TLDR roll-up, high-frequency concepts, how the concepts connect (v1.5), merged cheat sheet, exam-likely list, formulas, combined self-test, study path from the concepts the user says they are unsure of (v1.5.1).
 - **TRACKER** — Obsidian Bases (`.base`) database view of all lectures in a subject. Five views: All / Exam Priority / To Revise / Done / Cards.
