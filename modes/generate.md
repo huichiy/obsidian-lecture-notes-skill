@@ -315,9 +315,25 @@ Compact one-liners — every definition / formula / rule on one line. Group by c
 `Tests:` [[Expected Frequency]] · [[Degrees of Freedom]]
 
 > [!check]- Answer
-> χ² = 7.80 > 5.991 (df = 2, α = 0.05) → reject H0: faculty and study mode are related.
-> Steps: E = row total × column total / grand total (online: 60 × 95 / 180 = 31.67; physical: 28.33, same for every row) → χ² = Σ(O − E)² / E over all 6 cells → df = (3 − 1)(2 − 1) = 2.
-> Source: AI-derived (checked in R)
+> **Answer:** χ² = **7.80** > 5.991 (df = 2, α = 0.05) → reject H0: faculty and study mode are related.
+>
+> ![[STAT Lec 10 Self-test Q2.png]]
+>
+> **Step 1 — Expected frequencies** (same for every row, because every row total is 60)
+>
+> $$
+> E_{\text{online}} = \frac{60 \times 95}{180} = 31.67
+> $$
+>
+> **Step 2 — χ²** over all 6 cells
+>
+> $$
+> \chi^2 = \sum \frac{(O - E)^2}{E} = 7.80
+> $$
+>
+> **Step 3 — Decide:** df = (3 − 1)(2 − 1) = 2, critical value 5.991; 7.80 > 5.991 → reject H0.
+>
+> *Source: AI-derived (checked in R)*
 
 **Q3.** …
 ```
@@ -327,7 +343,20 @@ Rules:
 - **Question line:** `**Qn.**` + marks in italics when the question is exam-style (`*(4 marks)*`), then the question. Number Q1, Q2, … — not a `1.` list: a callout right after a list item breaks the list, and every item renders as "1.".
 - **Tests line:** `` `Tests:` `` + the concept wikilinks, joined by ` · `.
 - **Answer callout:** type `[!check]-` (the `-` keeps it collapsed). Never `[!question]-` — LINT I6 counts `[!question]-` callouts as flashcards.
-- **Answer body, 3–6 lines:** the conclusion first (every number with its unit), then the key steps in one or two lines, then a `Source:` line. The full derivation belongs in the concept's worked example; the answer only has to let the user check theirs. Match depth to the marks (1 mark ≈ 1 point).
+- **Every answer:** first line `**Answer:**` + the conclusion in one sentence (every number with its unit, key results in bold); last line `*Source: …*` in italics. No paragraph longer than two lines — a wall of text inside a callout is hard to read. Separate blocks with an empty `>` line. Match depth to the marks (1 mark ≈ 1 point).
+- **Lay the body out by question type:**
+
+| Question type | Layout |
+|---|---|
+| Calculation | `**Step n — {name}**` (a few words on what it computes) → one `$$` formula per step with the numbers substituted → result. Last step states the decision or conclusion |
+| Compare / contrast | A table: one column per thing compared, one row per aspect |
+| Process / sequence | A `mermaid` flowchart (≤ 8 nodes) + 1–2 bullets. Use `flowchart LR`; with more than 5 steps, group them in `subgraph`s (`direction LR` inside each). No arrow that points back to an earlier node or subgraph: a back edge makes mermaid reorder the whole chart. Say "iterative / feedback" in a bullet instead |
+| Define / explain | A short bullet list or a table, not a paragraph |
+
+- **Add a chart when the answer has numbers, a distribution, a proportion or a fitted line** and a picture shows *why* the answer is what it is (e.g. support vs confidence as two bars with the same numerator; a shaded tail area; a regression line through the points). Skip it for pure concept questions.
+  - Draw it in code (R or Python with matplotlib; use whatever the vault's own instructions name for each subject), headless, as PNG: light grey background, one accent fill colour, a title that states the insight, labelled axes.
+  - Save to a `media/` folder next to the note as `{SUBJECT} Lec NN Self-test Qn.png` (for a lab note: `{SUBJECT} Lab NN Self-test Qn.png`). Image names must be unique in the vault, so check before writing.
+  - Embed it inside the callout right after the `**Answer:**` line: `> ![[{SUBJECT} Lec NN Self-test Qn.png]]`.
 - **`Source:` is one of three:**
   - `note §{Concept}` — the answer is stated in this note's own concept block.
   - `official lab / tutorial answer` — copied from the lab or tutorial solution.
@@ -367,7 +396,7 @@ When given a lecture:
 8. Opening `mindmap` — must reflect the reconciled subtopic list, not the outline slide
 9. Table of contents — same
 10. Per-concept blocks (6-part template each) — one per reconciled subtopic
-11. Flashcard bank → cheat sheet → self-test (each question followed by its collapsed `[!check]-` answer; run any calculation in code first)
+11. Flashcard bank → cheat sheet → self-test (each question followed by its collapsed `[!check]-` answer, laid out by question type; run any calculation in code first, draw a chart where numbers need one)
 12. Footer with MOC + prev/next links
 
 If anything critical is unclear, ask one question first, then proceed.
@@ -403,7 +432,7 @@ Notes generated before v1.8 have self-test questions without answers. Triggers: 
 
 1. **Scope.** One note, or every note of a subject that has a `## 🧪 Self-test` section without `[!check]-` callouts (lecture notes and lab / tutorial notes alike). List them and confirm in one line.
 2. **Read** the note, the atomic notes it links in each question's `Tests:` line, and, if one exists, the lab or tutorial note on the same topic (its worked solutions are an `official lab / tutorial answer` source). Do not re-read the source PDF.
-3. **Edit only the `## 🧪 Self-test` section.** Keep every question's wording as it is. Add one answer callout after each question, following the rules in § Self-test above. If the section is a `1.` list, convert each item to a `**Qn.**` paragraph with its `Tests:` line below it; the question text stays word for word.
+3. **Edit only the `## 🧪 Self-test` section** (plus any chart PNGs it embeds, in the note's `media/` folder). Keep every question's wording as it is. Add one answer callout after each question, following the rules in § Self-test above, layout by question type and charts included. If the section is a `1.` list, convert each item to a `**Qn.**` paragraph with its `Tests:` line below it; the question text stays word for word.
 4. **Leave everything else alone**: the YAML, the `source-coverage` block, concept blocks, flashcards and the footer.
 5. **Preview the first note** as a diff and wait for a yes. After that, for a whole subject, write the rest and report per note: questions answered, how many are `AI-derived`, how many are "not covered".
 
