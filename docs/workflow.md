@@ -24,7 +24,7 @@ The **GENERATE** mode produces a single `.md` file with:
 - 5-second TLDR + Lecture Map callout
 - Opening `mindmap` of all concepts
 - Per-concept blocks (intro → diagram → table → memory hook → exam bullets → worked example)
-- Flashcard bank (10–25), cheat sheet, self-test
+- Flashcard bank (10–25), cheat sheet, self-test (answers hidden in collapsed callouts)
 - Footer with MOC backlink + prev/next lecture links
 
 At the end, the skill **asks** whether to extract atomic concept notes. Reply with concept numbers (e.g. `1, 3, 6`), `all`, `recommended`, or `no`.

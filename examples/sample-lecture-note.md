@@ -691,11 +691,40 @@ flowchart LR
 
 ## 🧪 Self-test
 
-1. Your `salary` column has mean = $90k, median = $58k. What does this tell you about the distribution, and which statistic should you report as "typical"? *Tests:* [[Skewness]], [[Measures of Central Tendency]]
-2. A box plot of exam scores shows IQR = 12, median = 72, and three dots at 95, 97, 98. Interpret these dots. What is the threshold above which they qualify as outliers? *Tests:* [[Box Plot]], [[IQR]]
-3. You compute Pearson r = 0.02 between hours-studied and exam-score. Can you conclude "studying doesn't help"? Why or why not? *Tests:* [[Correlation Analysis]]
-4. Daily Bitcoin returns have kurtosis = 8. What does this imply about risk? Compare to a normal-distribution assumption. *Tests:* [[Kurtosis]]
-5. Pick which dispersion measure you'd use to describe spread for: (a) house prices in a city with a few mansions, (b) heights of soldiers in a regiment, (c) typing-speed test scores. Justify each. *Tests:* [[Measures of Dispersion]]
+**Q1.** *(4 marks)* Your `salary` column has mean = $90k, median = $58k. What does this tell you about the distribution, and which statistic should you report as "typical"?
+`Tests:` [[Skewness]] · [[Measures of Central Tendency]]
+
+> [!check]- Answer
+> Mean > median → positively (right) skewed: a few very high salaries pull the mean up. Report the **median** ($58k) as typical, because it is robust to outliers.
+> Source: note §Skewness, §Measures of Central Tendency
+
+**Q2.** *(4 marks)* A box plot of exam scores shows IQR = 12, median = 72, and three dots at 95, 97, 98. Interpret these dots. What is the threshold above which they qualify as outliers?
+`Tests:` [[Box Plot]] · [[IQR]]
+
+> [!check]- Answer
+> The dots are points beyond the upper whisker: potential outliers (unusually high scores). Threshold = Q3 + 1.5 × IQR = Q3 + 18. Q3 isn't given, but Q3 ≥ median = 72, so the threshold is at least 90.
+> Source: AI-derived (standard 1.5 × IQR rule; the note's box-plot diagram words it as "1.5 × upper quartile", check the slides)
+
+**Q3.** *(4 marks)* You compute Pearson r = 0.02 between hours-studied and exam-score. Can you conclude "studying doesn't help"? Why or why not?
+`Tests:` [[Correlation Analysis]]
+
+> [!check]- Answer
+> No. r ≈ 0 only means no **linear** relationship; the link could be curved, and correlation says nothing about cause in either direction.
+> Source: note §Correlation Analysis
+
+**Q4.** *(4 marks)* Daily Bitcoin returns have kurtosis = 8. What does this imply about risk? Compare to a normal-distribution assumption.
+`Tests:` [[Kurtosis]]
+
+> [!check]- Answer
+> 8 > 3 → leptokurtic: fat tails, so extreme daily moves happen far more often than a normal distribution predicts. A normal model would underestimate the risk.
+> Source: note §Kurtosis
+
+**Q5.** *(6 marks)* Pick which dispersion measure you'd use to describe spread for: (a) house prices in a city with a few mansions, (b) heights of soldiers in a regiment, (c) typing-speed test scores. Justify each.
+`Tests:` [[Measures of Dispersion]]
+
+> [!check]- Answer
+> (a) IQR: the mansions are outliers and IQR ignores the tails. (b) SD: heights are roughly normal with no extreme values. (c) SD: test scores are usually close to symmetric; use IQR instead if a few scores are extreme.
+> Source: note §Measures of Dispersion
 
 ---
 

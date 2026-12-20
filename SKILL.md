@@ -13,7 +13,7 @@ Match the user's request against these triggers, in order:
 
 | Trigger | Mode | File to read |
 |---|---|---|
-| User uploaded lecture file(s) (PDF/PPT/PPTX/PNG/screenshots), OR mentioned a new lecture / chapter / class to process, OR pasted lecture text | **GENERATE** | `modes/generate.md` |
+| User uploaded lecture file(s) (PDF/PPT/PPTX/PNG/screenshots), OR mentioned a new lecture / chapter / class to process, OR pasted lecture text, OR "补 self-test 答案", "add self-test answers" (older notes without answers) | **GENERATE** | `modes/generate.md` |
 | "lint", "check", "audit", "health check", "validate", "rate", "find issues in my [subject] notes", "fix my notes", "检查", "审一下", "体检", "评分" | **LINT** | `modes/lint.md` |
 | "canvas", "visual map", "knowledge graph", "concept map", "exam map", "exam canvas", "revision map", "画图", "知识图谱", "考前 canvas", "考试地图", "make a canvas / mindmap for [subject]" (no lecture file uploaded) | **CANVAS** | `modes/canvas.md` |
 | "exam pack", "revision pack", "summarize Lec X to Y", "exam revision for [subject]", "consolidate lectures N-M", "复习包", "复习总结", "考前总结", "study path", "学习路径", "下一步学什么" | **REVISION** | `modes/revision.md` |

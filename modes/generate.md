@@ -22,7 +22,7 @@ Derive a **short subject code** (typically 3-5 letters, e.g., `OOAD`, `ADA`, `ST
 5. **Opening `mindmap`** showing all concepts in the lecture
 6. **Table of contents** with `[[#headings]]` links
 7. **Per-concept blocks** (6-block template)
-8. **Flashcard bank → Mini cheat sheet → Self-test**
+8. **Flashcard bank → Mini cheat sheet → Self-test (answers hidden in collapsed callouts)**
 9. **Footer** with MOC backlink + prev/next lecture links
 
 ## YAML frontmatter — STRICT formatting rules
@@ -308,7 +308,32 @@ Collapsible callouts so they hide until clicked:
 Compact one-liners — every definition / formula / rule on one line. Group by concept order. Designed to fit on one screen for last-minute review.
 
 ### 🧪 Self-test
-3–5 exam-style questions, **no answers**. For active recall. Tag each: `Tests: [[Concept Name]]`.
+4–6 exam-style questions for active recall. The question stays visible; its answer sits in a **collapsed callout** below it, so the user tries first and clicks to check.
+
+```
+**Q2.** *(10 marks)* A survey gives: Computing 40 online / 20 physical; Engineering 25 / 35; Business 30 / 30. Compute every expected frequency and χ² by hand, find df and the critical value at α = 0.05, and conclude.
+`Tests:` [[Expected Frequency]] · [[Degrees of Freedom]]
+
+> [!check]- Answer
+> χ² = 7.80 > 5.991 (df = 2, α = 0.05) → reject H0: faculty and study mode are related.
+> Steps: E = row total × column total / grand total (online: 60 × 95 / 180 = 31.67; physical: 28.33, same for every row) → χ² = Σ(O − E)² / E over all 6 cells → df = (3 − 1)(2 − 1) = 2.
+> Source: AI-derived (checked in R)
+
+**Q3.** …
+```
+
+Rules:
+
+- **Question line:** `**Qn.**` + marks in italics when the question is exam-style (`*(4 marks)*`), then the question. Number Q1, Q2, … — not a `1.` list: a callout right after a list item breaks the list, and every item renders as "1.".
+- **Tests line:** `` `Tests:` `` + the concept wikilinks, joined by ` · `.
+- **Answer callout:** type `[!check]-` (the `-` keeps it collapsed). Never `[!question]-` — LINT I6 counts `[!question]-` callouts as flashcards.
+- **Answer body, 3–6 lines:** the conclusion first (every number with its unit), then the key steps in one or two lines, then a `Source:` line. The full derivation belongs in the concept's worked example; the answer only has to let the user check theirs. Match depth to the marks (1 mark ≈ 1 point).
+- **`Source:` is one of three:**
+  - `note §{Concept}` — the answer is stated in this note's own concept block.
+  - `official lab / tutorial answer` — copied from the lab or tutorial solution.
+  - `AI-derived (checked in Python / R)` — you worked it out. For any calculation, run it in code before writing it, and say which language you used.
+- **Can't answer from the material?** Write `> Not covered in the note — check the slides.` as the body. Never invent an answer.
+- Write the answer in the note's language.
 
 ### Footer
 ```
@@ -342,7 +367,7 @@ When given a lecture:
 8. Opening `mindmap` — must reflect the reconciled subtopic list, not the outline slide
 9. Table of contents — same
 10. Per-concept blocks (6-part template each) — one per reconciled subtopic
-11. Flashcard bank → cheat sheet → self-test
+11. Flashcard bank → cheat sheet → self-test (each question followed by its collapsed `[!check]-` answer; run any calculation in code first)
 12. Footer with MOC + prev/next links
 
 If anything critical is unclear, ask one question first, then proceed.
@@ -367,9 +392,20 @@ Before saving the file, verify:
 - [ ] At least one diagram per concept
 - [ ] Each diagram was picked from the decision table for its concept (not defaulted — if 3+ same type appear consecutively, each was a deliberate choice)
 - [ ] Flashcard count is 10–25
+- [ ] Every self-test `**Qn.**` has a `> [!check]-` answer with a `Source:` line
 - [ ] Footer includes MOC backlink
 
 If any check fails, fix before delivering.
+
+## Adding answers to an older note
+
+Notes generated before v1.8 have self-test questions without answers. Triggers: "补 self-test 答案 for {SUBJECT}", "add self-test answers to {note}". This is the only part of GENERATE that edits an existing note.
+
+1. **Scope.** One note, or every note of a subject that has a `## 🧪 Self-test` section without `[!check]-` callouts (lecture notes and lab / tutorial notes alike). List them and confirm in one line.
+2. **Read** the note, the atomic notes it links in each question's `Tests:` line, and, if one exists, the lab or tutorial note on the same topic (its worked solutions are an `official lab / tutorial answer` source). Do not re-read the source PDF.
+3. **Edit only the `## 🧪 Self-test` section.** Keep every question's wording as it is. Add one answer callout after each question, following the rules in § Self-test above. If the section is a `1.` list, convert each item to a `**Qn.**` paragraph with its `Tests:` line below it; the question text stays word for word.
+4. **Leave everything else alone**: the YAML, the `source-coverage` block, concept blocks, flashcards and the footer.
+5. **Preview the first note** as a diff and wait for a yes. After that, for a whole subject, write the rest and report per note: questions answered, how many are `AI-derived`, how many are "not covered".
 
 ## After delivering: offer atomic concept notes (ask-on-demand)
 

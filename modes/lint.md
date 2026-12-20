@@ -22,7 +22,7 @@ The user is on Claude Code with their Obsidian vault as the working directory or
 2. Else ask the user for the vault path once, then proceed.
 3. Cache the vault path mentally for the rest of the turn.
 
-## Checks to run (14 total, grouped by severity)
+## Checks to run (15 total, grouped by severity)
 
 Run **all 14** unless the user disables specific ones with flags (`--no-naming`, `--no-stubs`, `--no-coverage`, etc.).
 
@@ -94,6 +94,11 @@ Run **all 14** unless the user disables specific ones with flags (`--no-naming`,
   - **Layer (c):** if not deleted and not present, report as "never existed — possibly the next lecture hasn't been uploaded yet"
 - If `git rev-parse --is-inside-work-tree` fails (vault is not git), **skip layer (b)** and only run (a). Note in the report: "git history check unavailable — vault is not a git repo."
 
+**I14. Self-test answers (lecture and lab / tutorial notes)**
+- In the `## 🧪 Self-test` section, every `**Qn.**` question must be followed, before the next `**Q` line, by a `> [!check]-` callout that contains a `Source:` line or the "Not covered in the note" line.
+- Questions written as a `1.` list (notes from before v1.8) → flag the note once: "self-test has no answers (old format)".
+- Missing → flag with the question numbers. The fix is GENERATE's "Adding answers to an older note" (say "补 self-test 答案 for {note}").
+
 ### 🟢 Nice-to-have — polish
 
 **N10. Concept naming consistency**
@@ -124,7 +129,7 @@ If the user writes any of these in their request, apply the override:
 
 ## Execution
 
-1. Confirm scope back to user in one sentence: *"Linting all DSF lecture notes and concepts (14 checks)."*
+1. Confirm scope back to user in one sentence: *"Linting all DSF lecture notes and concepts (15 checks)."*
 2. Read files in scope. Use `git rev-parse --is-inside-work-tree` once at the start to decide whether layer (b) of I9 is available.
 3. Run each check. Collect findings as `{severity, check_id, file, line?, message}` records.
 4. Group findings by severity for the report.
@@ -212,6 +217,7 @@ After delivering the report and **before** asking about saving it, offer interac
 | **I7** Missing diagram | ❌ No | AI-generated diagrams require careful concept understanding |
 | **I8** exam-likely not in cheat sheet | ⚠️ Partial | Can append `- [[Concept]]: (add cheat-sheet one-liner here)` placeholder. **Not in `safe-only`**. |
 | **I9** Prev/Next broken | ❌ No | Can't decide whether to restore from git, recreate, or remove the reference |
+| **I14** Self-test answers missing | ❌ No | Writing answers is content work. Point to GENERATE's "Adding answers to an older note" instead |
 | **N10** Naming inconsistency | ⚠️ Partial | Rename to canonical form with vault-wide find/replace. **Risky** — never in `safe-only`. Show full preview diff before applying. |
 | **N11** Atomic stub | ❌ No | Requires writing content |
 | **N12** Duplicate concepts | ❌ No | Choosing which to keep is a content decision |

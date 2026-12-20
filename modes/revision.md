@@ -173,16 +173,26 @@ If `--flashcards` is on, copy every `> [!question]-` callout from every in-scope
 
 ### 8. Self-test questions
 
-Pull every numbered self-test question from each lecture's `## 🧪 Self-test` section. Renumber sequentially across the whole pack. Keep the `Tests: [[...]]` tags so user knows what each question covers.
+Pull every self-test question from each lecture's `## 🧪 Self-test` section, **together with its `> [!check]-` answer callout**, copied verbatim and still collapsed. Renumber Q1, Q2, … across the whole pack, and add the original number in brackets so the user can find it in the lecture. Keep the `Tests:` line.
 
 ```
 ## 🧪 Self-test (combined)
 
-1. [Question from Lec 03] — *Tests: [[Data Preprocessing]]*
-2. [Question from Lec 03] — *Tests: [[Outliers]]*
-3. [Question from Lec 04] — *Tests: [[Skewness]]*
+**Q1.** [Lec 03 Q1] *(4 marks)* [Question text]
+`Tests:` [[Data Preprocessing]]
+
+> [!check]- Answer
+> [Answer copied from Lec 03]
+
+**Q2.** [Lec 04 Q2] *(6 marks)* [Question text]
+`Tests:` [[Skewness]]
+
+> [!check]- Answer
+> [Answer copied from Lec 04]
 ...
 ```
+
+Older lectures may still use a `1.` list without answers: copy those questions as `**Qn.** [Lec NN Qm]` paragraphs with no answer callout, and in the closing line name the lectures whose self-test has no answers (fix: "补 self-test 答案 for {SUBJECT}").
 
 ### 9. Common pitfalls (explicit markers only)
 

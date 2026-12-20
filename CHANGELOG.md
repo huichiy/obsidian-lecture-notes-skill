@@ -2,6 +2,19 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8] — 2026-12-20 (self-test answers)
+
+### Added
+- **Self-test answers, hidden until clicked.** GENERATE used to write 3–5 self-test questions with "no answers", so the user could not check their own. Each `**Qn.**` question is now followed by a collapsed `> [!check]- Answer` callout: the conclusion, the key steps, and a `Source:` line (`note §{Concept}`, `official lab / tutorial answer`, or `AI-derived (checked in Python / R)`). Calculations are run in code before they are written; a question the material can't answer says so instead of guessing. Idea from comparing the skill with a "night-before exam" prompt that marks official vs self-derived answers.
+  - The callout type is `[!check]`, not `[!question]`: LINT I6 counts `[!question]-` callouts as flashcards.
+  - Questions are `**Qn.**` paragraphs, not a `1.` list: a callout after a list item breaks the list and every item renders as "1.".
+- **GENERATE § "Adding answers to an older note"** ("补 self-test 答案 for {SUBJECT}"): edits only the Self-test section of an existing note, keeps the question wording, converts a `1.` list to `**Qn.**`, previews the first note as a diff. Router trigger added.
+- **LINT I14 — Self-test answers**: every `**Qn.**` needs a `[!check]-` answer with a `Source:` line; old `1.` lists are flagged once. Not auto-fixable (points to the GENERATE section). LINT now runs 15 checks.
+
+### Changed
+- **REVISION § 8** copies each question with its answer callout, still collapsed, renumbered Q1…Qn with the original `[Lec NN Qm]` kept; lectures still without answers are named in the closing line.
+- `examples/sample-lecture-note.md` self-test uses the new format.
+
 ## [1.7] — 2026-12-20 (lectures in `Lectures/`)
 
 ### Changed
