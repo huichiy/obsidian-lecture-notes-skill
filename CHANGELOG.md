@@ -2,6 +2,11 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6.1] — 2026-12-20 (tracker column names)
+
+### Fixed
+- **Tracker column headers showed raw property names** (`title`, `exam_weight`) instead of their `displayName` (`Topic`, `Exam Weight`). In the top-level `properties:` of a `.base`, a note property needs the `note.` prefix or Obsidian ignores its settings; the official help page's example is wrong on this. `templates/subject-tracker-template.base` now writes `note.lecture`, `note.title`, `note.exam_weight`, `note.status`, `note.created`. Seen in Obsidian 1.15.1; source: obsidianmd/obsidian-skills PR #84.
+
 ## [1.6] — 2026-12-19 (STATUS mode)
 
 ### Added

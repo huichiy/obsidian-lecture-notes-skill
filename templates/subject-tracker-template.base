@@ -5,15 +5,15 @@ filters:
 properties:
   file.name:
     displayName: Lecture
-  lecture:
+  note.lecture:
     displayName: "#"
-  title:
+  note.title:
     displayName: Topic
-  exam_weight:
+  note.exam_weight:
     displayName: Exam Weight
-  status:
+  note.status:
     displayName: Status
-  created:
+  note.created:
     displayName: Created
 views:
   - type: table
