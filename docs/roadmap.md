@@ -2,7 +2,7 @@
 
 Where the skill has been and where it's going.
 
-## Current — v1.6.2 (v1.5.1 + STATUS mode + one formula per block)
+## Current — v1.7 (v1.6.2 + lectures in a `Lectures/` subfolder)
 
 Seven modes, fully implemented:
 

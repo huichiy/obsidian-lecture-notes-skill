@@ -12,7 +12,7 @@ If the user clearly wants a Bases-style table-of-lectures, route here. If they w
 
 1. **Verify Obsidian Bases is available.** Bases shipped with Obsidian 1.9 (mid-2025). The user must be on 1.9+. Ask once if their Obsidian version is older — `.base` files won't render on older versions.
 2. **Resolve subject** from input. Ask if missing.
-3. **Locate the subject's folder** in the vault. Use the subject code's matching folder if obvious (`DSF` → `DSF Note/`); else ask once.
+3. **Locate the subject's folder** in the vault. Use the subject code's matching folder if obvious (`DSF` → `DSF Note/`); else ask once. **Subject folder and `Lectures/`.** The subject folder holds the MOC, `Concepts/`, `Revision/`, `Canvas/` and the tracker. Its lecture notes sit in a `Lectures/` subfolder, or, in the older layout, in the subject folder itself: read lectures from both places, and write everything else relative to the subject folder, never inside `Lectures/`. The tracker filters by `subject:` and `type:`, so it finds lectures in either place.
 
 ## Inputs
 

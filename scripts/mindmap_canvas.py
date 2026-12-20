@@ -76,7 +76,8 @@ def sort_key(label):
 
 # ---- collect notes
 lectures = {}
-for path in glob.glob(os.path.join(a.folder, "*.md")):
+lecture_paths = glob.glob(os.path.join(a.folder, "*.md")) + glob.glob(os.path.join(a.folder, "Lectures", "*.md"))
+for path in lecture_paths:
     t = open(path).read()
     front = fm(t)
     if field(front, "type") != "lecture-notes" or field(front, "subject") != SUBJ:

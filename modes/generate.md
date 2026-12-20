@@ -349,7 +349,9 @@ If anything critical is unclear, ask one question first, then proceed.
 
 ## Output file
 
-Save the final `.md` to `/mnt/user-data/outputs/` with filename `[SUBJECT-CODE]_Lec_[NN]_[topic-slug].md` (zero-padded lecture number, kebab-case topic), then present it for download.
+**In an Obsidian vault** (Claude Code working in the vault): save to `{subject_folder}/Lectures/{SUBJECT} Lec NN — {Topic}.md` (zero-padded lecture number, en-dash `—`), creating `Lectures/` if it is missing. The subject folder is the one holding the subject's MOC and `Concepts/`; if the vault's own `CLAUDE.md` or rules name a different place or filename, follow them. If the subject still has lecture notes at the subject-folder root (the older layout), save the new one to `Lectures/` anyway and, in the closing line, offer to move the older ones there with `git mv` (wikilinks keep working: Obsidian resolves them by filename).
+
+**Without a vault** (e.g. claude.ai upload): save to `/mnt/user-data/outputs/` with filename `[SUBJECT-CODE]_Lec_[NN]_[topic-slug].md` (zero-padded lecture number, kebab-case topic), then present it for download.
 
 ## Self-check before delivering
 
@@ -393,7 +395,7 @@ Concepts in this lecture:
 → Reply "no" or just continue with something else to skip
 ```
 
-**If user picks some/all**: for each chosen concept, create a short atomic note (under `concepts/` in their vault if known, otherwise alongside the lecture note). Each atomic note contains:
+**If user picks some/all**: for each chosen concept, create a short atomic note in `{subject_folder}/Concepts/`, one level above `Lectures/` (outside a vault: alongside the lecture note). Each atomic note contains:
 
 - YAML with `type: concept`, `subject:`, `level:` (1/2/3 — your estimate based on how foundational it is), `parent:`, `tags:`
 - 2-3 sentence definition (the plain-English intro from the lecture note's 6-block, block 1)

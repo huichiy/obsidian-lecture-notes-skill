@@ -25,7 +25,7 @@ If the user asks for a per-lecture canvas, explain once why it is redundant (see
 ## Inputs
 
 1. **Subject code** (from user input, or ask).
-2. **Subject folder** — the folder holding `{SUBJECT} Lec NN — ….md` files, with atomic notes in its `Concepts/` subfolder.
+2. **Subject folder** — the folder holding the MOC and the `Concepts/` subfolder of atomic notes. **Subject folder and `Lectures/`.** The subject folder holds the MOC, `Concepts/`, `Revision/`, `Canvas/` and the tracker. Its lecture notes sit in a `Lectures/` subfolder, or, in the older layout, in the subject folder itself: read lectures from both places, and write everything else relative to the subject folder, never inside `Lectures/`. Pass the subject folder (not `Lectures/`) to the script as `--folder`; it reads both lecture locations.
 3. Lecture notes: `type: lecture-notes`, matching `subject:`. Lectures with `exam_weight: low` are skipped by default (course-info / installation lectures); include them only if the user asks (`--all`).
 4. Concept notes: `type: concept` with `parent: "[[exact lecture filename]]"`.
 

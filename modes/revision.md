@@ -19,7 +19,7 @@ Triggers: `exam pack`, `revision pack`, `summarize Lec X-Y`, `consolidate`, `stu
 ## Pre-flight
 
 1. Resolve subject + lecture range.
-2. Locate the subject's lecture-note files in the vault.
+2. Locate the subject's lecture-note files in the vault. **Subject folder and `Lectures/`.** The subject folder holds the MOC, `Concepts/`, `Revision/`, `Canvas/` and the tracker. Its lecture notes sit in a `Lectures/` subfolder, or, in the older layout, in the subject folder itself: read lectures from both places, and write everything else relative to the subject folder, never inside `Lectures/`.
 3. **Check each lecture in the range exists.** Missing ones → warn the user with the list and **skip them** (don't fabricate content). Example: *"Lec 06 not found in vault — skipped. Continue with Lec 03, 04, 05, 07?"*
 4. Confirm scope in one sentence: *"Building revision pack for OOAD Lec 3-7 ({N} lectures found)."*
 5. When section 10 is in scope, ask the study-path question (see section 10) in the same message, and wait for the answer.

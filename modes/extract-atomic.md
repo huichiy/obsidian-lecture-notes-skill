@@ -20,7 +20,7 @@ Don't run vault-wide ("extract atomic for everything") — too noisy. Ask which 
 
 ## Pre-flight
 
-1. **Resolve scope.** Confirm in one sentence: *"Found {N} lectures in scope. Will scan each for concept candidates."*
+1. **Resolve scope.** **Subject folder and `Lectures/`.** The subject folder holds the MOC, `Concepts/`, `Revision/`, `Canvas/` and the tracker. Its lecture notes sit in a `Lectures/` subfolder, or, in the older layout, in the subject folder itself: read lectures from both places, and write everything else relative to the subject folder, never inside `Lectures/`. Confirm in one sentence: *"Found {N} lectures in scope. Will scan each for concept candidates."*
 2. **For each lecture in scope**, list which concepts already have atomic notes (skip these) vs which are candidates (offer for extraction). Output:
 
 ```

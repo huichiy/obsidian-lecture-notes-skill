@@ -30,7 +30,7 @@ Skill source repo: `~/Documents/obsidian-lecture-notes-skill/` (separate from th
 
 ## File-naming conventions
 
-- **Lecture notes**: `{SUBJECT} Lec {NN} — {Topic}.md` (en-dash `—`, not hyphen). Zero-padded lecture number when ≥ 10. Example: `DSF Lec 04 — Exploratory Data Analysis.md`.
+- **Lecture notes**: `{SUBJECT} Lec {NN} — {Topic}.md` (en-dash `—`, not hyphen). Zero-padded lecture number when ≥ 10. Example: `DSF Lec 04 — Exploratory Data Analysis.md`. Stored in `{Subject}/Lectures/`.
 - **Atomic concepts**: `{Concept Name}.md` in `{Subject}/Concepts/` (Title Case, single space). Example: `Box Plot.md`.
 - **MOC**: `{SUBJECT} - MOC.md` (regular hyphen, single spaces). Example: `DSF - MOC.md`.
 - **Tracker**: `{SUBJECT} - Tracker.base`.

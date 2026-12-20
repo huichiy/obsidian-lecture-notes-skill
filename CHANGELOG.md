@@ -2,6 +2,12 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.7] — 2026-12-20 (lectures in `Lectures/`)
+
+### Changed
+- **GENERATE saves lecture notes to `{subject_folder}/Lectures/`** in a vault (creating it if missing). Before, the mode only named the claude.ai download path, so where a lecture landed depended on each vault's own rules; most subjects ended up with lectures mixed in with the MOC and other files at the subject-folder root. If a subject still has lectures at the root, GENERATE saves the new one to `Lectures/` and offers to `git mv` the older ones. Atomic notes go to `{subject_folder}/Concepts/`, one level above `Lectures/`.
+- **CANVAS, REVISION, EXTRACT-ATOMIC and TRACKER read lectures from both places** (`Lectures/` and the older root layout) and write `Concepts/`, `Revision/`, `Canvas/` and the tracker relative to the subject folder, never inside `Lectures/`. STATUS already worked this way (v1.6). `scripts/mindmap_canvas.py` also globs `{folder}/Lectures/*.md`.
+
 ## [1.6.2] — 2026-12-20 (one formula per block)
 
 ### Fixed
