@@ -2,6 +2,21 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.9] — 2026-12-20 (DRILL mode)
+
+### Added
+- **DRILL mode** (`modes/drill.md`; triggers "drill pack", "drill {SUBJECT}", "past year", "刷题本", "考题分析"). REVISION summarises what the lectures say; DRILL answers what the exam asks and how to score. It reads question files (past-year papers, quizzes, tutorial / lab notebooks and PDFs, in-class "Check your understanding" slides, slide calculation examples) and instructor solution files, asks one question about lecturer tips, then writes `Revision/{SUBJECT} - Drill Pack ({scope}).md`:
+  - exam header (with a required "No past-year paper" line when none exists), tips map, question-type frequency counted from a source inventory, drill order;
+  - a **method card**: the subject as ~3 SOPs (plus one for a dedicated exam part, e.g. a scenario section), step codes like C1–C6, each step linked to its atomic note or lecture heading, with a Variations line;
+  - questions in Levels, easiest first, retyped in full; each solution in a collapsed `[!check]-` callout that walks the SOP step codes (unused steps marked "skip"), laid out by question type like v1.8 self-test answers; one source label per solution, and every number run in code first;
+  - a "Code to recognise" table when the tips say code isn't written in the exam; a **coverage table** where every source question is worked, listed to practise or sent to the code table; pitfalls only from a marking scheme, the tips or `[!warning]` callouts.
+  - `--variants` adds one labelled AI-made variation per question (off by default).
+- Validated on DM (CDS6314) Test: 67 source questions (no past-year paper), 44 worked in 43 questions, 10 practise, 13 code; all 81 links resolve; mermaid inside callouts rendered.
+
+### Changed
+- `SKILL.md` description and router (REVISION vs DRILL disambiguation); STATUS help table; README, roadmap, workflow.
+- `CLAUDE.md` out-of-scope list: DRILL's solutions are derivations of existing questions, not live writing assistance; DRILL has no AI-inferred "check before you hand in" list.
+
 ## [1.8] — 2026-12-20 (self-test answers)
 
 ### Added

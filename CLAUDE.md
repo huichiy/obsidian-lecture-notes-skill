@@ -8,7 +8,7 @@ Read this if you're working **on the skill itself** (editing `modes/`, adjusting
 
 ## What this repo is
 
-A **Claude Code skill** in folder format. Seven modes (`generate` / `lint` / `canvas` / `revision` / `tracker` / `extract-atomic` / `status`) dispatched by a thin router (`SKILL.md`). Plus templates, CSS, and docs.
+A **Claude Code skill** in folder format. Eight modes (`generate` / `lint` / `canvas` / `revision` / `drill` / `tracker` / `extract-atomic` / `status`) dispatched by a thin router (`SKILL.md`). Plus templates, CSS, and docs.
 
 Production install path: `~/.claude/skills/lecture-notes/` (or a symlink to this clone).
 
@@ -18,7 +18,7 @@ Production install path: `~/.claude/skills/lecture-notes/` (or a symlink to this
 SKILL.md (router)
     │  detect mode from user input
     ▼
-modes/{generate,lint,canvas,revision,tracker,extract-atomic,status}.md
+modes/{generate,lint,canvas,revision,drill,tracker,extract-atomic,status}.md
     │  each is a self-contained instruction set
     ▼
 output to user's vault (lecture .md / atomic .md / .canvas / .base)
@@ -71,9 +71,9 @@ After every release, update both `CHANGELOG.md` and `docs/roadmap.md` (move ship
 
 These were explicitly considered and rejected. Re-opening them needs strong evidence the original decision was wrong.
 
-- ❌ Live writing assistance (compose new content from scratch — different use case).
+- ❌ Live writing assistance (compose new content from scratch — different use case). DRILL's worked solutions don't count: they derive answers to existing questions, like GENERATE's worked examples; only `--variants` composes new questions, and they are labelled AI-made.
 - ❌ Query mode / ask-my-notes (separate skill territory).
-- ❌ AI-inferred pitfalls (unreliable; user marks `> [!warning]` explicitly).
+- ❌ AI-inferred pitfalls (unreliable; user marks `> [!warning]` explicitly). DRILL therefore has no "check before you hand in" list: its pitfalls come only from a marking scheme, the lecturer's tips or `> [!warning]` callouts.
 - ❌ Auto-extract every concept on every lecture (vault pollution; opt-in is intentional).
 - ❌ Mathematical proofs / derivations (out of scope).
 

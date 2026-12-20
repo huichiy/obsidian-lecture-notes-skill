@@ -25,6 +25,7 @@ Read-only. Report the state of one subject's note system (or of every subject), 
 | LINT | "检查 DM 笔记" | a findings report; fixes only after a diff preview |
 | CANVAS | "DM mind map" | `Canvas/{SUBJECT} - Mind Map.canvas` |
 | REVISION | "DM 复习包" / "DM 学习路径" | `Revision/{SUBJECT} - Revision Pack (…).md` |
+| DRILL | "DM 刷题本" / "drill DM" | `Revision/{SUBJECT} - Drill Pack ({scope}).md` |
 | TRACKER | "DM tracker" | `{SUBJECT} - Tracker.base` |
 | STATUS | "DM 状态" | nothing; prints this report |
 
