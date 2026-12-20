@@ -26,6 +26,7 @@ Read-only. Report the state of one subject's note system (or of every subject), 
 | CANVAS | "DM mind map" | `Canvas/{SUBJECT} - Mind Map.canvas` |
 | REVISION | "DM 复习包" / "DM 学习路径" | `Revision/{SUBJECT} - Revision Pack (…).md` |
 | DRILL | "DM 刷题本" / "drill DM" | `Revision/{SUBJECT} - Drill Pack ({scope}).md` |
+| ANSWER | "DM 答题本" | `Revision/{SUBJECT} - Answer Book (Concepts / Calculation, …).md` |
 | TRACKER | "DM tracker" | `{SUBJECT} - Tracker.base` |
 | STATUS | "DM 状态" | nothing; prints this report |
 
@@ -38,7 +39,7 @@ Read YAML and filenames. Open note bodies only where a line below says so. Locat
 3. **MOC**: `{SUBJECT} - MOC.md`. Flag lectures whose filename is not wikilinked in it.
 4. **Source coverage**: lectures whose body lacks a `source-coverage:` block (grep is enough). These are the cohort most at risk of silently dropped sections.
 5. **Mind Map**: `{folder}/Canvas/{SUBJECT} - Mind Map.canvas`. If it exists: atomic notes with no card linking them, and the number of cards in the ⚠️ Weak zone (node id `zone-weak`; a card is inside when its centre falls in the zone's box).
-6. **Revision packs**: `type: revision-pack` files in `Revision/`. A pack is **stale** when a lecture its `range:` covers is missing from its `source_lectures:`. A `(Full)` or `(Path)` pack covers every lecture, so any newer lecture makes it stale; a `Lec 04-05` pack covers only 4 and 5. Packs without `source_lectures:` (themed or hand-made) are listed by name only.
+6. **Revision packs**: `type: revision-pack` files in `Revision/`. A pack is **stale** when a lecture its `range:` covers is missing from its `source_lectures:`. A `(Full)` or `(Path)` pack covers every lecture, so any newer lecture makes it stale; a `Lec 04-05` pack covers only 4 and 5. Packs without `source_lectures:` (themed or hand-made) are listed by name only. Answer books (`type: answer-book`) in `Revision/` are listed by name.
 7. **Tracker**: whether `{SUBJECT} - Tracker.base` exists.
 
 ## Next steps (pick the first 3 that apply, in this order)

@@ -2,15 +2,16 @@
 
 Where the skill has been and where it's going.
 
-## Current — v1.10 (v1.9 + full working for calculations)
+## Current — v1.11 (v1.10 + ANSWER mode)
 
-Eight modes, fully implemented:
+Nine modes, fully implemented:
 
 - **GENERATE** — lecture material → structured Obsidian note (self-test answers hidden in collapsed `[!check]-` callouts, v1.8; older notes get theirs via "补 self-test 答案"; full working for calculations, v1.10), with opt-in atomic concept extraction + opt-in MOC auto-update (diff-preview before write) at the end.
 - **LINT** — 16 health checks across YAML / wikilinks / MOC / diagrams / prev-next / naming / formula layout / self-test answers / calculation working (v1.10), with interactive auto-fix flow.
 - **CANVAS** — one subject Mind Map (v1.4): text cards with short descriptions, tree edges only, revision drag-zones. Replaced the laggy Knowledge Map / Exam Map / per-lecture canvases.
 - **REVISION** — multi-lecture exam revision pack: TLDR roll-up, high-frequency concepts, how the concepts connect (v1.5), merged cheat sheet, exam-likely list, formulas, combined self-test with its hidden answers, study path from the concepts the user says they are unsure of (v1.5.1).
 - **DRILL** (v1.9) — exam drill pack from question files (past-year papers, quizzes, tutorials, labs, in-class slide questions) plus optional lecturer tips: tips map, question-type frequency, drill order, a method card of ~3 SOPs linked to atomic notes, worked solutions in collapsed `[!check]-` callouts walking the SOP step codes (each sourced: `note §…` / `official answer` / `AI-derived (checked in …)`; full working for calculations, v1.10), code-to-recognise table, coverage table, sourced pitfalls only. `--variants` adds labelled AI-made variations.
+- **ANSWER** (v1.11) — exam-writing answer books (`Revision/{SUBJECT} - Answer Book (Concepts / Calculation, {scope}).md`) rewritten from an existing Drill Pack. Splits worked questions into Concepts (point-form `**keyword**` + `↳` one short line, no tables/mermaid/`$$`) and Calculation (`**Given**` → `**Formula**` → `**Step n**` → `**Answer**`, inline `$…$`, verbatim pack numbers, links back to Drill Pack Level headings for long term-by-term sums). Answers sit open under `###` headings for fold-all self-testing; no new content; `**⚠️ Common mistake**` only from sourced pitfalls / tips / `[!warning]`.
 - **TRACKER** — Obsidian Bases (`.base`) database view of all lectures in a subject. Five views: All / Exam Priority / To Revise / Done / Cards.
 - **EXTRACT-ATOMIC** — backfill atomic concept notes from previously generated lecture notes. No PDF re-processing. Atomic notes carry intro + diagram + key points + **worked example** (block 6) for cross-lecture standalone use.
 - **STATUS** (v1.6) — read-only report of where a subject's notes stand (lecture gaps, atomic coverage, MOC, source coverage, Mind Map, revision packs, tracker) and up to 3 next steps, each as the phrase to say. "help" prints the mode table.

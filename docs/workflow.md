@@ -31,7 +31,7 @@ At the end, the skill **asks** whether to extract atomic concept notes. Reply wi
 
 ### Stage 3 — Optional: lint the new note
 
-Say *"lint my OOAD notes"* to run 12 health checks (YAML, MOC backlink, wikilink count, flashcard count, diagrams, prev/next resolution, naming consistency, etc.) and get a markdown report. The report ends by offering **interactive auto-fix** for safe issues (`all` / `safe-only` / pick by number).
+Say *"lint my OOAD notes"* to run 16 health checks (YAML, MOC backlink, wikilink count, flashcard count, diagrams, prev/next resolution, naming consistency, formula layout, self-test answers, calculation working, etc.) and get a markdown report. The report ends by offering **interactive auto-fix** for safe issues (`all` / `safe-only` / pick by number).
 
 ### Stage 4 — Build out the visual system
 
@@ -45,6 +45,7 @@ Once you have a few lectures + atomic concepts (≥ 5 atomic per subject):
 - **Revising with the Mind Map** — drag concept cards into the Confident / Weak / Notes zones at the bottom; fold branches (Collapse Node) to study one lecture at a time.
 - **Exam Revision Pack** — *"exam pack for OOAD Lec 3-7"* — consolidates multiple lectures into one document: merged TLDRs, high-frequency concepts, merged cheat sheet, all formulas, exam-likely concepts list, combined self-test, how the concepts connect (each link quoted from your notes) and a study path built from the concepts you say you are unsure of. Open this the night before. *"DM 学习路径"* builds only the connections and the study path.
 - **Exam Drill Pack** — *"drill pack for DM"* / *"DM 刷题本"* — answers "what will the exam ask and how do I score": reads past-year papers, quizzes, tutorial and lab questions (plus the lecturer's tips if you paste them), counts question types, compresses the subject into ~3 solving SOPs, and works every question step by step in collapsed callouts with its source. A coverage table lists every source question, worked or to practise. Run it again when you get a past-year paper.
+- **Exam Answer Books** — *"DM 答题本"* / *"answer book"* — answers "what do I write in the exam": rewrites an existing Drill Pack into two books (**Concepts** and **Calculation**), point-form and open under foldable headings (`Cmd+P → Fold all headings and lists` to self-test), with no new content and sourced pitfalls only.
 
 ## Other entry points
 

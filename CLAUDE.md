@@ -8,7 +8,7 @@ Read this if you're working **on the skill itself** (editing `modes/`, adjusting
 
 ## What this repo is
 
-A **Claude Code skill** in folder format. Eight modes (`generate` / `lint` / `canvas` / `revision` / `drill` / `tracker` / `extract-atomic` / `status`) dispatched by a thin router (`SKILL.md`). Plus templates, CSS, and docs.
+A **Claude Code skill** in folder format. Nine modes (`generate` / `lint` / `canvas` / `revision` / `drill` / `answer` / `tracker` / `extract-atomic` / `status`) dispatched by a thin router (`SKILL.md`). Plus templates, CSS, and docs.
 
 Production install path: `~/.claude/skills/lecture-notes/` (or a symlink to this clone).
 
@@ -18,7 +18,7 @@ Production install path: `~/.claude/skills/lecture-notes/` (or a symlink to this
 SKILL.md (router)
     │  detect mode from user input
     ▼
-modes/{generate,lint,canvas,revision,drill,tracker,extract-atomic,status}.md
+modes/{generate,lint,canvas,revision,drill,answer,tracker,extract-atomic,status}.md
     │  each is a self-contained instruction set
     ▼
 output to user's vault (lecture .md / atomic .md / .canvas / .base)

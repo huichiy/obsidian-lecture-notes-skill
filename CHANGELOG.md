@@ -2,6 +2,19 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.11] — 2026-12-20 (ANSWER mode)
+
+### Added
+- **ANSWER mode** (`modes/answer.md`; triggers `"answer book"`, `"{SUBJECT} 答题本"`, `"答题本"`, `"concept 本"`, `"计算本"`, `"考场写法"`). DRILL answers what the exam asks and how to solve it; ANSWER answers what to write in the exam. It reads an existing `Revision/{SUBJECT} - Drill Pack ({scope}).md` (never overwrites existing answer books — archives superseded copies first) and splits every worked question into two exam-writing answer books:
+  - `Revision/{SUBJECT} - Answer Book (Concepts, {scope}).md`: point-form `**keyword**` mini-headings with one or two short `↳` lines (~15 words), official wording kept intact, numbered steps for processes, `**Answer (X) …**` for MCQs, `↳ ✅ / ❌` for advantage/disadvantage pairs; no tables, no Mermaid, no `$$` blocks.
+  - `Revision/{SUBJECT} - Answer Book (Calculation, {scope}).md`: `**Given**` → `**Formula**` → `**Step n — {name}**` → `**Answer**`, inline `$…$` math, method-mark substitutions preserved, numbers copied verbatim from the pack, and long term-by-term sums condensed with a link back to the Drill Pack's `## Level …` heading (`Drill Pack Q{n}`).
+  - **Open answers, fold by headings:** answers sit directly under `### {n}. …` headings (no `[!check]` callouts) grouped by lecture in lecture order, with a one-line `> [!info]` fold-to-test tip (`Cmd+P → 'Fold all headings and lists'`). Split questions appear under the same pack number in both books and cross-link to each other.
+  - **No new content; sourced pitfalls only:** zero new questions, zero recomputed numbers, and `**⚠️ Common mistake**` lines only when backed by the pack's sourced Pitfalls, lecturer tips, or `[!warning]` callouts. Practise-only and Code-to-recognise rows stay in the Drill Pack and are counted in the closing line.
+- Validated on DM (CDS6314) Test (`DM - Drill Pack (Test).md`): 43 worked questions → **24 Concepts**, **22 Calculation**, **3 split** (Q3, Q8, Q39; `24 + 22 − 3 = 43`), 10 practise-only and 13 code-only items skipped; 0 errors and 0 warnings in `check_md.py`; all wikilinks and heading anchors resolve; every Calculation number appears verbatim in the Drill Pack.
+
+### Changed
+- `SKILL.md` description and router (ANSWER row + DRILL vs ANSWER disambiguation); `modes/status.md` help table and revision outputs; `CLAUDE.md` (9 modes); `README.md` (v1.11, 9 modes in both Chinese and English tables, stale "12 health checks" → 16); `docs/workflow.md` (16 health checks + ANSWER stage); `docs/roadmap.md` (v1.11).
+
 ## [1.10] — 2026-12-20 (full working for calculations)
 
 ### Changed

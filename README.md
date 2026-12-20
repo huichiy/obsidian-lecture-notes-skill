@@ -8,7 +8,7 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that
 
 一个 [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview)，把生 lecture 材料（PDF / PPT / 截图 / 纯文字）转成结构化 Obsidian 笔记 —— 内含 Mermaid 图、Graph View 用的 wikilink、YAML frontmatter、闪卡、cheat sheet。为把 Claude + Obsidian 当作学习工具的大学生设计。
 
-**Jump to / 直达**：[中文简介](#中文简介) · [Why this exists](#why-this-exists) · [Installation](#installation) · [Modes table](#all-available-modes-v13) · [Workflow](docs/workflow.md)
+**Jump to / 直达**：[中文简介](#中文简介) · [Why this exists](#why-this-exists) · [Installation](#installation) · [Modes table](#all-available-modes-v111) · [Workflow](docs/workflow.md)
 
 📁 **See [`examples/`](examples/) for sample outputs · [`docs/`](docs/) for workflow & design rationale · [`CHANGELOG.md`](CHANGELOG.md) for version history.**
 📁 **样例见 [`examples/`](examples/) · 工作流与设计依据见 [`docs/`](docs/) · 版本历史见 [`CHANGELOG.md`](CHANGELOG.md)。**
@@ -27,14 +27,16 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that
 - YAML frontmatter 完整，**Obsidian Bases / Dataview 直接能查**
 - 末尾自带 **闪卡 + cheat sheet + self-test**
 
-### 七个 mode 一句话讲完
+### 九个 mode 一句话讲完
 
 | Mode | 一句话 | 触发词 |
 |---|---|---|
 | **GENERATE** | 丢 PDF → 拿到一份完整 lecture 笔记 | 丢文件 / "做笔记" / "make notes" |
-| **LINT** | 12 项 health check + 一键 fix | "lint DSF" / "检查我的笔记" |
+| **LINT** | 16 项 health check + 一键 fix | "lint DSF" / "检查我的笔记" |
 | **CANVAS** | 整个科目一张思维导图 canvas（纯文字卡片 + 短描述，不卡顿） | "canvas DSF" / "mind map DSF" |
 | **REVISION** | 多个 lecture 合成一份考前复习包，含概念关联（引原句）和按你没把握的概念排的学习路径 | "复习包 Lec 03-06" / "DM 学习路径" |
+| **DRILL** | 从历年题 / tutorial / 课上题做一份考前刷题本（题型频次 + 解题 SOP + 折叠详解） | "DM 刷题本" / "drill DM" / "past year" |
+| **ANSWER** | 把已有刷题本改写成考场答题本，拆成概念本和计算本，标题折叠方便背诵 | "DM 答题本" / "answer book" / "考场写法" |
 | **TRACKER** | Obsidian Bases 数据库视图，看 semester 进度 | "tracker DSF" / "进度表" |
 | **EXTRACT-ATOMIC** | 给旧 lecture 补 atomic 概念卡，不重跑 PDF | "extract atomic" / "补 atomic" |
 | **STATUS** | 只读：看一科的笔记现在缺什么，告诉你下一步该说哪句话 | "DM 状态" / "help" |
@@ -85,7 +87,7 @@ This skill automates the second approach. Upload a lecture → get back an Obsid
 - **Graph View optimization** — 8-20 wikilinks per note minimum, MOC backlinks, prev/next chaining between lectures.
 - **Universal MOC template** with Dataview queries that auto-populate across subjects — one template works for every subject, no manual list maintenance.
 - **Atomic concept notes (on-demand)** — after generating a lecture note, the skill offers to extract individual concept files for cross-lecture linking and Canvas use. Opt-in per lecture, no auto-pollution.
-- **Eight pluggable modes** — `generate` (lecture → note), `lint` (audit + interactive auto-fix), `canvas` (one subject mind map, text cards only), `revision` (multi-lecture exam pack), `drill` (exam drill pack from past-year / tutorial questions), `tracker` (Obsidian Bases database view), `extract-atomic` (backfill atomic concepts from past lectures), `status` (read-only: what's missing and which phrase to say next).
+- **Nine pluggable modes** — `generate` (lecture → note), `lint` (audit + interactive auto-fix), `canvas` (one subject mind map, text cards only), `revision` (multi-lecture exam pack), `drill` (exam drill pack from past-year / tutorial questions), `answer` (exam-writing concept and calculation answer books from a drill pack), `tracker` (Obsidian Bases database view), `extract-atomic` (backfill atomic concepts from past lectures), `status` (read-only: what's missing and which phrase to say next).
 - **Bases-ready** — every YAML field (`subject`, `lecture`, `exam_weight`, `status`, etc.) is selected to power Obsidian 1.9+ Bases queries out of the box. A universal `subject-tracker-template.base` is included.
 - **CSS snippet** — optional pill styling for `#level/1` / `#level/2` / `#level/3` (and `#一级` / `#二级` / `#三级`) concept tags. Install once, all concept notes get the visual hierarchy.
 
@@ -125,15 +127,16 @@ If it doesn't auto-trigger, just say:
 
 The output is a single `.md` file dropped into your Obsidian vault. After delivery, the skill offers to extract atomic concept notes — say which ones (or `all` / `no`) to opt in per lecture.
 
-### All available modes (v1.4)
+### All available modes (v1.11)
 
 | Mode | Trigger phrases | What it does |
 |---|---|---|
 | **GENERATE** | Upload a lecture, "process this", "make notes from this" | Convert lecture material → structured Obsidian note. Default mode when a file is attached. |
-| **LINT** | "lint my notes", "check OOAD notes", "audit", "rate my vault", "检查", "审一下" | Run 12 health checks → markdown report → offer interactive auto-fix for safe issues. |
+| **LINT** | "lint my notes", "check OOAD notes", "audit", "rate my vault", "检查", "审一下" | Run 16 health checks → markdown report → offer interactive auto-fix for safe issues. |
 | **CANVAS** | "canvas for DSF", "mind map of DSF", "exam map", "知识图谱", "考前 canvas" | Emit one `{SUBJECT} - Mind Map.canvas`: root → topics → lectures → concepts, left-to-right, short text cards with hand-written one-line descriptions, ⭐ exam-likely markers and **Confident / Weak / Notes** zones. |
 | **REVISION** | "exam pack for OOAD Lec 3-7", "revision pack", "复习包" | Consolidate multiple lectures into one revision document (TLDRs, concept connections quoted from the notes, formulas, flashcards, self-test, and a study path from the concepts you say you are unsure of). "study path" / "学习路径" builds only the connections and the path. |
 | **DRILL** | "drill pack for DM", "past year", "刷题本", "考题分析" | Build an exam drill pack from past-year papers, quizzes, tutorials, labs and in-class slide questions: tips map, question-type frequency, ~3 solving SOPs linked to atomic notes, worked solutions in collapsed callouts (every one sourced, numbers checked in code), and a coverage table so no question is dropped. |
+| **ANSWER** | "answer book", "DM 答题本", "答题本", "concept 本", "计算本", "考场写法" | Rewrite an existing Drill Pack into two exam-writing answer books (Concepts and Calculation), point-form and open under foldable headings so you can read, memorise, and fold-to-test. No new content; sourced pitfalls only. |
 | **TRACKER** | "tracker for DSF", "make a tracker", "进度表", "dashboard" | Generate an Obsidian Bases (`.base`) file with 5 views: all lectures / exam priority / still to revise / done / cards. |
 | **EXTRACT-ATOMIC** | "extract atomic for OOAD", "backfill atomic notes", "补 atomic" | Scan existing lecture notes and create atomic concept notes retroactively — no PDF re-processing. |
 | **STATUS** | "status DM", "DM 状态", "help", "所有科目状态" | Read-only report: lecture gaps, atomic coverage, MOC / source-coverage gaps, stale revision packs, and up to 3 next steps written as the phrase to say. "help" prints the mode table. |
@@ -252,7 +255,7 @@ The skill produces plain `.md` / `.canvas` / `.base` / `.css` files, so it works
 
 A Claude Skill is a folder containing a `SKILL.md` with YAML frontmatter (`name`, `description`) and markdown instructions. Claude Code reads the description at the start of every session — when a user's input matches what the description claims to handle, the body of the skill loads into context and Claude follows its instructions.
 
-This skill uses a **router + modes** pattern. `SKILL.md` is a small dispatcher that detects which mode the user wants (generate / lint / canvas / revision / tracker / extract-atomic) and then reads the corresponding file under `modes/`. Each mode file is a self-contained instruction set — so Claude only loads the rules relevant to the current request, and modes can be edited independently without affecting each other.
+This skill uses a **router + modes** pattern. `SKILL.md` is a small dispatcher that detects which mode the user wants (generate / lint / canvas / revision / drill / answer / tracker / extract-atomic / status) and then reads the corresponding file under `modes/`. Each mode file is a self-contained instruction set — so Claude only loads the rules relevant to the current request, and modes can be edited independently without affecting each other.
 
 See `modes/generate.md` for the GENERATE rules; the other mode files document their own behavior in the same format.
 
@@ -266,8 +269,11 @@ obsidian-lecture-notes-skill/
 │   ├── lint.md                           ← health-check + interactive auto-fix
 │   ├── canvas.md                         ← subject Mind Map (text cards)
 │   ├── revision.md                       ← multi-lecture exam pack
+│   ├── drill.md                          ← exam drill pack (SOPs + worked solutions)
+│   ├── answer.md                         ← exam answer books (Concepts + Calculation)
 │   ├── tracker.md                        ← Obsidian Bases database view
-│   └── extract-atomic.md                 ← backfill atomic concepts
+│   ├── extract-atomic.md                 ← backfill atomic concepts
+│   └── status.md                         ← read-only subject status + next steps
 ├── templates/
 │   ├── subject-MOC-template.md           ← curated landing page
 │   └── subject-tracker-template.base     ← database view (used by tracker mode)
