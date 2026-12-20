@@ -2,6 +2,14 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.10] — 2026-12-20 (full working for calculations)
+
+### Changed
+- **Calculations show full working** (GENERATE worked examples and self-test answers, DRILL solutions). A DM drill pack wrote `μ = 696/12` without showing how 696 was added up, and `σ² = 44918/12 − 58²` without saying n = 12 or whether the data was a sample. Every calculation now starts with a `**Given**` line (the numbers from the question and the facts that pick the formula: n = 12, "sample" → n − 1), writes the formula in symbols, substitutes with the operation kept (`4550 / (12 − 1)`, then `4550 / 11`), writes out every term of a sum and every term's value (no `…` / `\dots` in a line with numbers; long sums in one `aligned` block, about four terms per line), and ends with the unit and rounding.
+
+### Added
+- **LINT I15 — Calculation working**: flags `…` / `\dots` in a numeric line of a `$$` block, and calculations with no `**Given**` line. Not auto-fixable (rewrites are shown as a diff first). LINT now runs 16 checks.
+
 ## [1.9] — 2026-12-20 (DRILL mode)
 
 ### Added

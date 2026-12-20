@@ -129,7 +129,7 @@ Repeat for every distinct concept:
 3. **Compact table** — `term | definition | example` or `attribute | value | why it matters`. Max ~8 rows; split if longer.
 4. **Memory hook** — mnemonic, analogy, or one-line "the trick is…". The line the user remembers in the exam.
 5. **Exam bullets** — 3-7 bullets phrased as exam answers. Match depth to mark allocation if implied (e.g., Pressman-style 1 mark ≈ 1 distinct point).
-6. **Worked example** — one full traced example. Algorithm → trace table. Formula → real numbers. Historical event → cause/effect chain. Theory → concrete case.
+6. **Worked example** — one full traced example. Algorithm → trace table. Formula → real numbers, with full working (Given → formula → substitution → result; see "Full working for every calculation" below). Historical event → cause/effect chain. Theory → concrete case.
 
 ## Diagram decision table — single source of truth
 
@@ -237,7 +237,47 @@ Detect from the lecture content. A single lecture may trigger several of these a
 - **One formula per `$$` block**, with a bold name line above it (`**Sample variance**`). A single chain of equalities ($\sigma^2 = … = …$) is one formula. Formulas placed side by side with `\qquad` / `\quad` run off the edge of a narrow Obsidian pane, so give each its own block.
 - Every formula gets a variable legend below it: `where x = …, μ = …` for one or two variables, a bullet list (one variable per bullet) for three or more.
 - Worked examples use real numbers, not just symbols.
+- **Full working for every calculation.** A skipped step costs method marks, and a number that appears from nowhere can't be checked:
+  1. **Given first.** Start with a `**Given**` line: every number taken from the question with its symbol, plus the facts that decide the formula (`n = 12`; the question says "sample" → divide by $n - 1$).
+  2. **Formula in symbols, then substitute.** Substitute the given numbers keeping the operation as written, and simplify on the next step: $\frac{4550}{12 - 1}$, then $= \frac{4550}{11}$. Never jump straight to 11.
+  3. **Write out every term of a sum or product**, then every term's value, then the total. No `…`, `\dots`, `\ldots` or `\cdots` in a line that has numbers (a symbol-only definition such as $i = 1, \dots, N$ is fine). A long sum goes in one `\begin{aligned}` block, about four terms per line, so it doesn't run off a narrow pane.
+  4. **Result** with its unit and the rounding used (e.g. "2 d.p.").
 - Distinguish **what** (definition) / **why** (intuition) / **how** (computation steps) / **when** (use case).
+
+**Full working — example**
+
+**Given** x = 30, 36, 47, 50, 52, 52, 56, 60, 63, 70, 70, 110 · n = 12 · the question says "sample" → s², divide by n − 1
+
+**Step 1 — Mean**
+
+$$
+\bar{x} = \frac{30 + 36 + 47 + 50 + 52 + 52 + 56 + 60 + 63 + 70 + 70 + 110}{12} = \frac{696}{12} = 58
+$$
+
+**Step 2 — Sum of squared deviations**
+
+$$
+\begin{aligned}
+\sum (x - \bar{x})^2 &= (30-58)^2 + (36-58)^2 + (47-58)^2 + (50-58)^2 \\
+&+ (52-58)^2 + (52-58)^2 + (56-58)^2 + (60-58)^2 \\
+&+ (63-58)^2 + (70-58)^2 + (70-58)^2 + (110-58)^2 \\
+&= 784 + 484 + 121 + 64 + 36 + 36 \\
+&+ 4 + 4 + 25 + 144 + 144 + 2704 \\
+&= 4550
+\end{aligned}
+$$
+
+**Step 3 — Variance**
+
+$$
+s^2 = \frac{\sum (x - \bar{x})^2}{n - 1} = \frac{4550}{12 - 1} = \frac{4550}{11} = 413.64
+$$
+
+**Step 4 — Standard deviation** (2 d.p.)
+
+$$
+s = \sqrt{413.64} = 20.34
+$$
 
 **When content contains algorithms / step-by-step procedures** (CS, biology protocols, lab methods, surgical steps)
 - Pseudocode in ` ```pseudocode ` blocks, indented, with `// comments`.
@@ -319,19 +359,31 @@ Compact one-liners — every definition / formula / rule on one line. Group by c
 >
 > ![[STAT Lec 10 Self-test Q2.png]]
 >
+> **Given** O = 40, 20 · 25, 35 · 30, 30 · r = 3 rows, c = 2 columns · row totals 60, 60, 60 · column totals online 95, physical 85 · N = 180 · α = 0.05
+>
 > **Step 1 — Expected frequencies** (same for every row, because every row total is 60)
 >
 > $$
-> E_{\text{online}} = \frac{60 \times 95}{180} = 31.67
+> E_{\text{online}} = \frac{\text{row total} \times \text{column total}}{N} = \frac{60 \times 95}{180} = \frac{5700}{180} = 31.67
 > $$
 >
-> **Step 2 — χ²** over all 6 cells
->
 > $$
-> \chi^2 = \sum \frac{(O - E)^2}{E} = 7.80
+> E_{\text{physical}} = \frac{60 \times 85}{180} = \frac{5100}{180} = 28.33
 > $$
 >
-> **Step 3 — Decide:** df = (3 − 1)(2 − 1) = 2, critical value 5.991; 7.80 > 5.991 → reject H0.
+> **Step 2 — χ²** over all 6 cells (2 d.p.)
+>
+> $$
+> \begin{aligned}
+> \chi^2 &= \sum \frac{(O - E)^2}{E} \\
+> &= \frac{(40 - 31.67)^2}{31.67} + \frac{(20 - 28.33)^2}{28.33} + \frac{(25 - 31.67)^2}{31.67} \\
+> &+ \frac{(35 - 28.33)^2}{28.33} + \frac{(30 - 31.67)^2}{31.67} + \frac{(30 - 28.33)^2}{28.33} \\
+> &= 2.19 + 2.45 + 1.40 + 1.57 + 0.09 + 0.10 \\
+> &= 7.80
+> \end{aligned}
+> $$
+>
+> **Step 3 — Decide:** df = (r − 1)(c − 1) = (3 − 1)(2 − 1) = 2 × 1 = 2, critical value 5.991; 7.80 > 5.991 → reject H0.
 >
 > *Source: AI-derived (checked in R)*
 
@@ -348,7 +400,7 @@ Rules:
 
 | Question type | Layout |
 |---|---|
-| Calculation | `**Step n — {name}**` (a few words on what it computes) → one `$$` formula per step with the numbers substituted → result. Last step states the decision or conclusion |
+| Calculation | `**Given**` line first (numbers from the question + the facts that pick the formula), then `**Step n — {name}**` (a few words on what it computes) → one `$$` formula per step: symbols, then the numbers substituted with the operation kept (`12 - 1`), then the value; every term of a sum written out. Last step states the decision or conclusion |
 | Compare / contrast | A table: one column per thing compared, one row per aspect |
 | Process / sequence | A `mermaid` flowchart (≤ 8 nodes) + 1–2 bullets. Use `flowchart LR`; with more than 5 steps, group them in `subgraph`s (`direction LR` inside each). No arrow that points back to an earlier node or subgraph: a back edge makes mermaid reorder the whole chart. Say "iterative / feedback" in a bullet instead |
 | Define / explain | A short bullet list or a table, not a paragraph |

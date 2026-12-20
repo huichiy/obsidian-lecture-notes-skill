@@ -104,6 +104,8 @@ Group in **Levels**, easiest to hardest (`## Level 1 — MCQ warm-up`, `## Level
 > [!check]- Solution
 > **Answer:** support = **40%** ≥ 25% and confidence = **66.7%** ≥ 50% → **strong**.
 >
+> **Given** hot dogs ∧ hamburgers = 2000 · hot dogs = 3000 · N = 5000 · min sup 25%, min conf 50%
+>
 > **C1 — skip** (the counts are given)
 >
 > **C3 — Support and confidence**
@@ -125,12 +127,57 @@ Rules:
 - **Question retyped in full**, tables included. No screenshots: an image added to the vault needs a vault-unique name, and the question must stay searchable. If the question depends on a figure you can't retype (a histogram, a boxplot), describe what the figure shows in one line and say it is described, not copied.
 - **Solution in a collapsed `> [!check]-` callout.** The `-` keeps it closed, so the user tries first. Never `[!question]-`: LINT counts those as flashcards.
 - **Walk the SOP step codes in order.** Each step is a bold label `**C3 — {what it computes}**`. A step the question doesn't need is written and marked: `**C1 — skip** (counts are given)`. This is what trains the method.
+- **Full working for every calculation.** A skipped step costs method marks, and a number that appears from nowhere can't be checked:
+  1. **Given first.** Start with a `**Given**` line: every number taken from the question with its symbol, plus the facts that decide the formula (`n = 12`; the question says "sample" → divide by $n - 1$).
+  2. **Formula in symbols, then substitute.** Substitute the given numbers keeping the operation as written, and simplify on the next step: $\frac{4550}{12 - 1}$, then $= \frac{4550}{11}$. Never jump straight to 11.
+  3. **Write out every term of a sum or product**, then every term's value, then the total. No `…`, `\dots`, `\ldots` or `\cdots` in a line that has numbers (a symbol-only definition such as $i = 1, \dots, N$ is fine). A long sum goes in one `\begin{aligned}` block, about four terms per line, so it doesn't run off a narrow pane.
+  4. **Result** with its unit and the rounding used (e.g. "2 d.p.").
+
+  ```markdown
+  > [!check]- Solution
+  > **Answer:** s² = **413.64**, s = **20.34** (thousand dollars).
+  >
+  > **Given** x = 30, 36, 47, 50, 52, 52, 56, 60, 63, 70, 70, 110 · n = 12 · the question says "sample" → s², divide by n − 1
+  >
+  > **Step 1 — Mean**
+  >
+  > $$
+  > \bar{x} = \frac{30 + 36 + 47 + 50 + 52 + 52 + 56 + 60 + 63 + 70 + 70 + 110}{12} = \frac{696}{12} = 58
+  > $$
+  >
+  > **Step 2 — Sum of squared deviations**
+  >
+  > $$
+  > \begin{aligned}
+  > \sum (x - \bar{x})^2 &= (30-58)^2 + (36-58)^2 + (47-58)^2 + (50-58)^2 \\
+  > &+ (52-58)^2 + (52-58)^2 + (56-58)^2 + (60-58)^2 \\
+  > &+ (63-58)^2 + (70-58)^2 + (70-58)^2 + (110-58)^2 \\
+  > &= 784 + 484 + 121 + 64 + 36 + 36 \\
+  > &+ 4 + 4 + 25 + 144 + 144 + 2704 \\
+  > &= 4550
+  > \end{aligned}
+  > $$
+  >
+  > **Step 3 — Variance**
+  >
+  > $$
+  > s^2 = \frac{\sum (x - \bar{x})^2}{n - 1} = \frac{4550}{12 - 1} = \frac{4550}{11} = 413.64
+  > $$
+  >
+  > **Step 4 — Standard deviation** (2 d.p.)
+  >
+  > $$
+  > s = \sqrt{413.64} = 20.34
+  > $$
+  >
+  > *Source: note §Variance (example) · checked in Python*
+  ```
 - **First line `**Answer:**`** with the result in one sentence (units, key numbers in bold). **Last line `*Source: …*`** in italics. No paragraph longer than two lines; an empty `>` line between blocks. Depth matches the marks (1 mark ≈ 1 point).
 - **Lay out by question type:**
 
 | Question type | Layout |
 |---|---|
-| Calculation | One step label per SOP step → one `$$` formula per step, numbers substituted → result. Last step states the decision |
+| Calculation | `**Given**` line right after `**Answer:**` (numbers from the question + the facts that pick the formula), then one step label per SOP step → one `$$` formula per step: symbols, then numbers substituted with the operation kept (`12 - 1`), then the value; every term of a sum written out. Last step states the decision |
 | Compare / contrast | A table: one column per thing compared, one row per aspect |
 | Process / sequence | A `mermaid` flowchart (≤ 8 nodes) + 1–2 bullets. `flowchart LR`; more than 5 steps → `subgraph`s with `direction LR` inside each. No arrow back to an earlier node or subgraph (mermaid reorders the whole chart); say "iterative" in a bullet instead |
 | Define / explain / scenario | A short bullet list or a table, not a paragraph |
