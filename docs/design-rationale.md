@@ -8,7 +8,7 @@ Why this skill is structured the way it is. Each section answers a "why" questio
 
 **Why rejected:** 800+ lines makes editing risky (changing canvas rules could accidentally touch generate rules), bloats context every invocation regardless of which mode the user wants, and resists future expansion.
 
-**Chosen:** `SKILL.md` is a short router (30 lines) that detects the user's intent and dispatches to a self-contained file under `modes/`. Claude only loads the rules relevant to the current request. Each mode file is independently editable.
+**Chosen:** `SKILL.md` is a short router (about 40 lines) that detects the user's intent and dispatches to a self-contained file under `modes/`. Claude only loads the rules relevant to the current request. Each mode file is independently editable.
 
 This is the "controller / fat models" pattern transplanted to skill design.
 
@@ -26,7 +26,7 @@ This is the "controller / fat models" pattern transplanted to skill design.
 
 **Why rejected:** vault pollution. A semester of 4 subjects × 14 lectures × ~10 concepts = 560 stub files. Most won't be cross-referenced. Graph view becomes noisy. Manual cleanup later.
 
-**Chosen:** at the end of GENERATE, the skill **asks** which concepts (if any) to extract. User picks `all` / `recommended` / specific numbers / `no`. The same pattern in EXTRACT-ATOMIC mode (for backfilling): show a candidate list, let user pick.
+**Chosen:** at the end of GENERATE, the skill **asks** which concepts (if any) to extract. User picks `all` / specific numbers / `no`. The same pattern in EXTRACT-ATOMIC mode (for backfilling): show a candidate list, let user pick.
 
 ## Why text cards, not file embeds, in Canvas? (v1.4)
 
@@ -53,13 +53,13 @@ They serve different needs:
 - **MOC** is what you read when *introducing yourself* to a subject.
 - **Tracker** is what you read when *reviewing progress* — "how many lectures left to revise."
 
-The skill generates both; the user uses each at appropriate times.
+The repo ships a template for each (TRACKER fills in the Bases one); the user uses each at appropriate times.
 
 ## Why exam_weight as YAML field instead of just tag?
 
 **Alternative considered:** `#exam-likely` tag only.
 
-**Why field is better:** Bases tracker filters and sorts on it directly. Canvas color-codes nodes by it. Both need a structured value (`high` / `medium` / `low`), not just presence-or-absence.
+**Why field is better:** Bases tracker filters and sorts on it directly. CANVAS skips `low` lectures by it. Both need a structured value (`high` / `medium` / `low`), not just presence-or-absence.
 
 We keep the `#exam-likely` *tag* as well because tags are easier to filter in Obsidian's tag pane and search syntax. The two coexist: `exam_weight: high` is the data; `#exam-likely` is the affordance.
 
@@ -75,9 +75,9 @@ We keep the `#exam-likely` *tag* as well because tags are easier to filter in Ob
 
 **Why short forms win:** the file becomes the wikilink target. `[[IQR]]` is how it appears in 90% of references in flashcards, cheat sheets, and worked examples. Long names like `[[Interquartile Range]]` get aliased — but then every author of every lecture needs to remember to use the alias. Easier to use the most common form as the canonical name and put the long form in `aliases:`.
 
-## Why no auto-MOC-update (deferred to v1.3)?
+## Why does the MOC update ask first?
 
-MOC pages often have **custom user content** (intros, study notes, manually ordered link sections). Automated insertion has to handle ordering, formatting, not stomping over user comments — fragile. v1.2 chose to **flag** missing MOC entries via lint C4 rather than try to fix them. A safe auto-update is a v1.3 goal.
+MOC pages often have **custom user content** (intros, study notes, manually ordered link sections). Automated insertion has to handle ordering, formatting, not stomping over user comments — fragile. v1.2 only **flagged** missing MOC entries via lint C4. Since v1.3, GENERATE plans a one-line insertion, shows the diff, and writes only after a yes; it skips MOCs whose layout it can't read safely.
 
 ## Why folder-format skill (not `.skill` bundle)?
 

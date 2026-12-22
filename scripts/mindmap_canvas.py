@@ -20,9 +20,10 @@ SPEC.json (default: "{folder}/Canvas/{SUBJECT} - Mind Map.json", used if it exis
     Missing descriptions fall back to the note's first sentence (lectures: the TLDR).
 --all        include lectures with exam_weight: low (skipped by default)
 
-Run from the vault root. Prints node / edge counts and any overlap or unresolved link.
+Run from the vault root. Prints node / edge counts, any overlap or unresolved link, cards with no
+hand-written description, and concept notes left off the map.
 """
-import argparse, glob, json, os, re
+import argparse, collections, glob, hashlib, json, os, re
 
 p = argparse.ArgumentParser()
 p.add_argument("--folder", required=True)
@@ -36,7 +37,14 @@ a = p.parse_args()
 SUBJ = a.subject
 OUT = a.out or os.path.join(a.folder, "Canvas", f"{SUBJ} - Mind Map.canvas")
 SPEC_PATH = a.spec or os.path.join(a.folder, "Canvas", f"{SUBJ} - Mind Map.json")
-SPEC = json.load(open(SPEC_PATH)) if os.path.exists(SPEC_PATH) else {}
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+SPEC = json.loads(read(SPEC_PATH)) if os.path.exists(SPEC_PATH) else {}
 DESC = SPEC.get("desc", {})
 
 
@@ -51,6 +59,22 @@ def field(front, key):
 
 def kebab(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def make_ids(prefix, names):
+    """One id per name. Names that kebab to nothing (Chinese) or to the same text
+    (K-Means / K-Means++) get a short hash, so no two cards share an id."""
+    groups = collections.defaultdict(list)
+    for n in names:
+        groups[kebab(n)].append(n)
+    ids = {}
+    for k, group in groups.items():
+        # the name closest to its kebab form keeps the plain id
+        group.sort(key=lambda n: (re.sub(r"\s+", "-", n.lower()) != k, n))
+        for i, n in enumerate(group):
+            h = hashlib.md5(n.encode("utf-8")).hexdigest()[:6]
+            ids[n] = f"{prefix}-{k}" if k and i == 0 else f"{prefix}-{k}-{h}" if k else f"{prefix}-{h}"
+    return ids
 
 
 def unlink(s):
@@ -75,26 +99,29 @@ def sort_key(label):
 
 
 # ---- collect notes
-lectures = {}
+lectures, skipped_low, off_map = {}, set(), []
 lecture_paths = glob.glob(os.path.join(a.folder, "*.md")) + glob.glob(os.path.join(a.folder, "Lectures", "*.md"))
 for path in lecture_paths:
-    t = open(path).read()
+    t = read(path)
     front = fm(t)
     if field(front, "type") != "lecture-notes" or field(front, "subject") != SUBJ:
         continue
-    if not a.all and field(front, "exam_weight") == "low":
-        continue
     name = os.path.basename(path)[:-3]
+    if not a.all and field(front, "exam_weight") == "low":
+        skipped_low.add(name)
+        continue
     lectures[name] = {"path": path, "text": t, "concepts": []}
 
 for path in glob.glob(os.path.join(a.folder, "Concepts", "*.md")):
-    t = open(path).read()
+    t = read(path)
     front = fm(t)
     if field(front, "type") != "concept":
         continue
     parent = re.search(r"^parent:\s*\"?\[\[([^\]|]+)", front, re.M)
     if parent and parent.group(1) in lectures:
         lectures[parent.group(1)]["concepts"].append((os.path.basename(path)[:-3], t))
+    elif not (parent and parent.group(1) in skipped_low):
+        off_map.append(os.path.basename(path)[:-3])
 
 if not lectures:
     raise SystemExit(f"No lecture notes with subject: {SUBJ} found in {a.folder}")
@@ -105,12 +132,19 @@ if SPEC.get("topics"):
 else:  # no topic layer requested: one hub per lecture would be noise, so use a single hub
     TOPICS = [[SUBJ, [label_of(n) for n in ordered]]]
 by_label = {label_of(n): n for n in ordered}
+if len(by_label) < len(ordered):
+    raise SystemExit(f"Two lectures share a number: {[n for n in ordered if by_label[label_of(n)] != n]} — rename one")
 missing = [l for _, ls in TOPICS for l in ls if l not in by_label]
 if missing:
     raise SystemExit(f"Topic labels with no matching lecture: {missing}")
 unplaced = [n for n in ordered if label_of(n) not in {l for _, ls in TOPICS for l in ls}]
 if unplaced:
     print(f"warning: lectures not in any topic (left out): {unplaced}")
+
+
+TOPIC_IDS = make_ids("topic", [t for t, _ in TOPICS])
+LEC_IDS = make_ids("lec", ordered)
+CONCEPT_IDS = make_ids("atomic", [c for l in lectures.values() for c, _ in l["concepts"]])
 
 
 # ---- card text
@@ -183,12 +217,12 @@ for ti, (title, labels) in enumerate(TOPICS):
     t_start, lec_nodes = y, []
     for label in labels:
         name = by_label[label]
-        lid = f"lec-{kebab(name)}"
+        lid = LEC_IDS[name]
         l_start, c_nodes = y, []
         for cname, ct in sorted(lectures[name]["concepts"]):
             txt = concept_card(cname, ct)
             h = est_h(txt, W["concept"])
-            c_nodes.append(add(f"atomic-{kebab(cname)}", "concept", txt, y, h))
+            c_nodes.append(add(CONCEPT_IDS[cname], "concept", txt, y, h))
             y += h + GAP_C
         l_end = y - GAP_C if c_nodes else y
         txt = lecture_card(name)
@@ -198,7 +232,7 @@ for ti, (title, labels) in enumerate(TOPICS):
         for c in c_nodes:
             edge(lid, c["id"])
         y = max(l_end, ly + h) + GAP_L
-    tid = f"topic-{kebab(title)}"
+    tid = TOPIC_IDS[title]
     ttxt = f"## {title}\n{DESC.get(title, '')}".strip()
     h = est_h(ttxt, W["topic"]) + 10
     hubs.append((add(tid, "topic", ttxt, (t_start + y - GAP_L) / 2 - h / 2, h, "6"), side))
@@ -235,8 +269,16 @@ overlaps = [(m["id"], n["id"]) for i, m in enumerate(nodes) for n in nodes[i + 1
 names = {os.path.basename(f)[:-3] for f in glob.glob("**/*.md", recursive=True)}
 unresolved = sorted({l for n in nodes for l in re.findall(r"\[\[([^|\]]+)", n["text"]) if l not in names})
 
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
-json.dump({"nodes": nodes, "edges": edges}, open(OUT, "w"), ensure_ascii=False, indent="\t")
+placed = [by_label[l] for _, ls in TOPICS for l in ls]
+cards = placed + [c for n in placed for c, _ in lectures[n]["concepts"]]
+if SPEC.get("topics"):
+    cards += [t for t, _ in TOPICS]
+no_desc = [c for c in cards if not DESC.get(c, "").strip()]
+
+os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
+with open(OUT, "w", encoding="utf-8") as f:
+    json.dump({"nodes": nodes, "edges": edges}, f, ensure_ascii=False, indent="\t")
 print(f"wrote {OUT}: {len(nodes)} nodes, {len(edges)} edges, {os.path.getsize(OUT)} bytes")
 print(f"overlaps: {overlaps or 'none'}; unresolved links: {unresolved or 'none'}")
-print(f"cards without a hand-written description: {sum(1 for n in nodes if n['id'].startswith(('lec-', 'atomic-')) and not any(v in n['text'] for v in DESC.values()))}")
+print(f"cards without a hand-written description: {len(no_desc)}{' ' + str(no_desc) if no_desc else ''}")
+print(f"concepts left off the map (parent is not a lecture note): {off_map or 'none'}")

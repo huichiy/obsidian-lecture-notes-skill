@@ -2,6 +2,8 @@ filters:
   and:
     - subject == "{{SUBJECT}}"
     - type == "lecture-notes"
+formulas:
+  weight_rank: 'if(exam_weight == "high", 1, if(exam_weight == "medium", 2, 3))'
 properties:
   file.name:
     displayName: Lecture
@@ -53,8 +55,8 @@ views:
       - exam_weight
       - status
     sort:
-      - property: exam_weight
-        direction: DESC
+      - property: formula.weight_rank
+        direction: ASC
       - property: lecture
         direction: ASC
   - type: table

@@ -53,4 +53,5 @@ If yes → insert immediately after the H1 heading. If no → skip cleanly. Keep
 - **Don't modify the template file** — it's the source of truth in the repo.
 - **Don't write to vault** without confirming overwrite if file exists.
 - **Don't fabricate `subject:` casing** — sample a real lecture note's YAML before substituting to avoid mismatch (the filter is case-sensitive).
+- "Still to revise" sorts by the `weight_rank` formula (high → medium → low). Sorting on `exam_weight` itself is alphabetical and puts `high` last.
 - The template targets `type: lecture-notes` only. Atomic concept notes (`type: concept`) are excluded from the tracker by design — they show up in Graph View / Canvas instead.

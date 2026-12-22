@@ -2,7 +2,7 @@
 
 Where the skill has been and where it's going.
 
-## Current — v1.12.3 (v1.11 + answer books in collapsible boxes, full questions and figures shown)
+## Current — v1.12.4 (v1.12 + fixes from a full audit)
 
 Nine modes, fully implemented:
 

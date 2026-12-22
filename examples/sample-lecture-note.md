@@ -83,7 +83,9 @@ mindmap
 
 ---
 
-## 🧩 EDA — what it is and why it matters
+## Concepts
+
+### 🧩 EDA — what it is and why it matters
 `#concept/eda` `#exam-likely`
 
 1. **Plain-English intro.** Before you build any model, you need to *look* at the data. EDA is that look — using summary numbers (mean, std, IQR) and pictures (box plots, histograms, heatmaps) to find patterns, spot anomalies, and check assumptions. Skip EDA → you'll fit a model on garbage and not know it.
@@ -122,7 +124,7 @@ flowchart LR
 
 ---
 
-## 🧩 The 5 Pillars of Modern EDA
+### 🧩 The 5 Pillars of Modern EDA
 `#concept/5-pillars-eda` `#pattern`
 
 1. **Plain-English intro.** EDA isn't random poking — it's a structured 5-step approach that ensures you check everything important before modelling. Three guiding principles + five concrete steps.
@@ -163,7 +165,7 @@ flowchart TD
 
 ---
 
-## 🧩 Dimensionality Univariate / Bivariate / Multivariate
+### 🧩 Dimensionality Univariate / Bivariate / Multivariate
 `#concept/dimensionality`
 
 1. **Plain-English intro.** Each column in your dataset is a **dimension** (a feature/variable). EDA is named by how many dimensions you look at *at once*. Looking at one column is **univariate**; two together is **bivariate**; three or more is **multivariate**. With many dimensions, you hit the **curse of dimensionality** — data points spread thin in high-D space.
@@ -197,7 +199,7 @@ flowchart LR
 
 ---
 
-## 🧩 The 4 Types of Analytics
+### 🧩 The 4 Types of Analytics
 `#concept/analytics-types` `#exam-likely`
 
 1. **Plain-English intro.** Analytics progresses through 4 levels of complexity, each answering a different question about the data — from "what happened" all the way to "what should we do." Knowing which level a tool sits at tells you what kind of value it gives you.
@@ -237,7 +239,7 @@ flowchart LR
 
 ---
 
-## 🧩 Measures of Central Tendency
+### 🧩 Measures of Central Tendency
 `#concept/central-tendency` `#exam-likely` `#formula`
 
 1. **Plain-English intro.** A single number that represents the "typical value" of a dataset. Three choices — mean, median, mode — each best for different data shapes. Mean is most common but breaks on outliers; median is the robust workhorse; mode is the only one for categories.
@@ -287,7 +289,7 @@ Activity from slides: `Data = [65, 55, 89, 56, 35, 14, 56, 55, 87, 45, 92]` →
 
 ---
 
-## 🧩 Measures of Dispersion
+### 🧩 Measures of Dispersion
 `#concept/dispersion` `#exam-likely` `#formula`
 
 1. **Plain-English intro.** Central tendency tells you *where* the data sits; dispersion tells you *how spread out* it is. Two datasets can have the same mean but wildly different stories — one tight, one all over the place. The 4 main measures trade off simplicity vs robustness to outliers.
@@ -335,7 +337,7 @@ flowchart TD
 
 ---
 
-## 🧩 Box Plot
+### 🧩 Box Plot
 `#concept/box-plot` `#exam-likely`
 
 1. **Plain-English intro.** A box plot is a 5-number visual summary: minimum, Q1, median, Q3, maximum, with **outliers** plotted as separate dots beyond the "whiskers." One glance gives you centre, spread, skew, and extremes — the densest information-per-pixel chart in EDA.
@@ -344,14 +346,14 @@ flowchart TD
 
 ```mermaid
 flowchart TB
-  O1[Outlier - above 1.5 × upper quartile]:::out
+  O1[Outlier - above Q3 + 1.5 × IQR]:::out
   Max[Max - largest non-outlier]
   Q3[Upper Quartile Q3 - 25% above]
   Med[Median - 50% line]
   Mn[Mean - usually marked with ×]
   Q1[Lower Quartile Q1 - 25% below]
   Min[Min - smallest non-outlier]
-  O2[Outlier - below 1.5 × lower quartile]:::out
+  O2[Outlier - below Q1 − 1.5 × IQR]:::out
   O1 --- Max --- Q3 --- Med --- Mn --- Q1 --- Min --- O2
   classDef out fill:#fdd,stroke:#900
 ```
@@ -389,7 +391,7 @@ flowchart TB
 
 ---
 
-## 🧩 Histogram and Normal Distribution
+### 🧩 Histogram and Normal Distribution
 `#concept/histogram` `#concept/normal-distribution` `#exam-likely`
 
 1. **Plain-English intro.** A histogram bins your data into buckets and shows how many values fall in each — revealing the **shape** of the distribution. The most famous shape is the **normal distribution**: perfectly symmetric around the mean, like a bell. Wider distributions mean larger SD; narrower means smaller SD.
@@ -431,7 +433,7 @@ flowchart LR
 
 ---
 
-## 🧩 Skewness
+### 🧩 Skewness
 `#concept/skewness` `#exam-likely`
 
 1. **Plain-English intro.** Skewness measures whether your data leans to one side. Zero = symmetric (normal). Positive (right-skewed) = long tail on the right, most data on the left, mean > median. Negative (left-skewed) = mirror image. The size of the number tells you *how strong* the lean is.
@@ -469,7 +471,7 @@ flowchart LR
 
 ---
 
-## 🧩 Kurtosis
+### 🧩 Kurtosis
 `#concept/kurtosis` `#exam-likely`
 
 1. **Plain-English intro.** Kurtosis measures the **heaviness of the tails** compared to a normal distribution. High kurtosis = sharp peak + fat tails (more extreme values likely). Low kurtosis = flat peak + thin tails (extreme values rare). Don't confuse with skewness — kurtosis is about tail weight, not lopsidedness.
@@ -503,7 +505,7 @@ flowchart LR
 
 ---
 
-## 🧩 Relationships Between Variables
+### 🧩 Relationships Between Variables
 `#concept/relationship-types`
 
 1. **Plain-English intro.** EDA's second job (after understanding individual variables) is figuring out **how variables relate** to each other. Four key relationship types — and confusing them costs you the model.
@@ -542,7 +544,7 @@ flowchart TD
 
 ---
 
-## 🧩 Correlation Analysis
+### 🧩 Correlation Analysis
 `#concept/correlation` `#exam-likely` `#formula`
 
 1. **Plain-English intro.** Correlation analysis quantifies the linear relationship between two numeric variables, giving you a number **r** between −1 and +1. +1 = perfect upward line, −1 = perfect downward line, 0 = no linear pattern. Don't trust r blindly — visualise first.
@@ -705,7 +707,7 @@ flowchart LR
 > [!check]- Answer
 > **Answer:** The dots are points beyond the upper whisker: potential outliers (unusually high scores). Threshold = Q3 + 1.5 × IQR = Q3 + 18. Q3 isn't given, but Q3 ≥ median = 72, so the threshold is at least 90.
 >
-> *Source: AI-derived (standard 1.5 × IQR rule; the note's box-plot diagram words it as "1.5 × upper quartile", check the slides)*
+> *Source: AI-derived (standard 1.5 × IQR rule)*
 
 **Q3.** *(4 marks)* You compute Pearson r = 0.02 between hours-studied and exam-score. Can you conclude "studying doesn't help"? Why or why not?
 `Tests:` [[Correlation Analysis]]

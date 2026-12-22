@@ -9,7 +9,7 @@ Build one drill pack for an upcoming test or exam: what the exam asks, in what f
 | Content | Copied verbatim | **Worked solutions**, every one with its source |
 | Output | `Revision/{SUBJECT} - Revision Pack (…).md` | `Revision/{SUBJECT} - Drill Pack ({scope}).md` |
 
-Triggers: `drill pack`, `drill {SUBJECT}`, `past year`, `刷题本`, `考题分析`.
+Triggers: `drill pack`, `drill {SUBJECT}`, `past year`, `刷题本`, `考题分析`, `考前刷题`.
 
 ## Pre-flight
 
@@ -32,7 +32,7 @@ Write the sections in this order. Skip a section only when the pack says why (e.
 
 ### 1. Header
 
-YAML (`type: drill-pack`, `subject:`, `scope:`, `exam:`, `created:`, `sources:` as a quoted list), H1 `# {SUBJECT} — Drill Pack ({scope})`, then a `> [!info] Exam` callout:
+YAML (`type: drill-pack`, `subject:`, `course_code:`, `title:`, `scope:`, `exam:`, `created:`, `sources:` as a quoted list, `tags:`; ANSWER copies `subject:`, `course_code:` and `scope:`), H1 `# {SUBJECT} — Drill Pack ({scope})`, then a `> [!info] Exam` callout:
 
 ```markdown
 > [!info] Exam
@@ -274,6 +274,7 @@ Every solution ends with exactly one source label:
 - [ ] No pitfall without a named source
 - [ ] Mermaid inside callouts renders (strip the `> ` prefix and render each block; a Markdown linter usually can't see them)
 - [ ] The "No past-year paper" line is present when none was found
+- [ ] No `\_` or `\%` inside `\text{}`: MathJax prints the backslash. Write `\text{min_sup}` and `\text{benign } \%`
 
 ## Boundaries
 

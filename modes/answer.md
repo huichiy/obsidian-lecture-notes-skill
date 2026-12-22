@@ -45,7 +45,7 @@ Rewrite an existing Drill Pack into two exam-writing answer books — one for **
   The user reads the question here without opening the pack or the slides; this matters even more in a PDF export, where nothing links back. A pack question that still describes a figure in words instead of embedding it → add the figure first, as DRILL's "A question that needs a figure shows the figure" rule says. Split questions show the figure in both books.
 - **The answer sits in one collapsed box** right under the heading (or under the figure or table): `> [!example]- Answer`. The `-` keeps it folded, so the user tries the question first and clicks to check. Inside the box, an empty `>` line separates every block.
 - **Boxes nested inside the answer box** (`> > [!type] Title`):
-  - `> > [!success] Answer`: the final answer, always the last block before any links.
+  - `> > [!success] Answer`: the final answer. Calculation book: the last block before any links. Concepts book: the first block, with the verdict as its title.
   - `> > [!warning] Common mistake`: see "Common mistake" below.
   - `> > [!tip] Lecturer tip`: advice from the lecturer (e.g. "Part C accepts your own words").
 - **Split questions:** keep the same pack question number `{n}` in both books, make clear which half is shown, and end the box with a one-line cross-link to its counterpart in the other book:
@@ -98,7 +98,7 @@ Inside the box, keep the exam-writing sequence: `**Given**` → `**Step n — {n
 >
 > $$\mu = \frac{\sum x_i}{n} = \frac{696}{12} = 58$$
 >
-> **Step 3 — Variance**
+> **Step 2 — Variance**
 >
 > $$
 > \begin{aligned}
@@ -196,7 +196,7 @@ tags:
 - [ ] **Lecturer's layout kept:** where the pack's solution follows a slide's worked layout (e.g. one 2×2 table per pair), the book keeps that layout.
 - [ ] **No escapes inside `\text{}`:** MathJax shows them literally (`\text{benign \%}` prints "benign \%", `\text{min\_sup}` prints "min\_sup"). Write `\text{benign } \%` and `\text{min_sup}`. Same rule for the Drill Pack.
 - [ ] **Calculation spacing:** one equation per math line, no `&& \text{Step}` column, no line that would run past a normal Obsidian pane (split long substitutions with `&=`).
-- [ ] **Sourced pitfalls only:** every `**⚠️ Common mistake**` line cites a source from the Drill Pack (sourced Pitfalls, lecturer tips, or `[!warning]` callout).
+- [ ] **Sourced pitfalls only:** every `[!warning] Common mistake` box cites a source from the Drill Pack (sourced Pitfalls, lecturer tips, or `[!warning]` callout).
 - [ ] **Split questions paired:** every split question appears in both books under the same pack number and links to its other half.
 
 ## Boundaries

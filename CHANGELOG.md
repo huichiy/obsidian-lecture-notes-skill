@@ -2,6 +2,28 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.12.4] — 2026-12-23 (full audit)
+
+### Fixed
+- **CANVAS: two cards could share one ID**, so an edge pointed at the wrong card. Happened with names that differ only in symbols (`K-Means` / `K-Means++`) and with every name that has no Latin letters. Those names now get a short hash; other IDs are unchanged (ALGO output is byte-identical).
+- **CANVAS: concept notes silently missing from the map** when their `parent:` is not a lecture note are now listed. Two lectures with the same number stop the script instead of one being dropped.
+- **CANVAS: the "no hand-written description" check** counted a card as described when any description text appeared in it (an empty description made it report 0). It now checks each card, topics included, and lists the names.
+- **TRACKER: "Still to revise" put `high` last**, because `exam_weight` was sorted alphabetically. It now sorts by a `weight_rank` formula. Trackers made earlier need the same two edits (the `formulas:` block and that view's sort entry) or a regenerate; the user's six older ones are updated.
+- **LINT C5** reads the `source-coverage` record in `%% … %%` as well as `<!-- … -->`, treats `merged:` / `split:` banners as decided, and flags a missing record even when no source text is found.
+- **LINT C4, STATUS and GENERATE's MOC update** accept a MOC that lists lectures with Dataview, as the shipped MOC template does; before, every lecture counted as missing.
+- **LINT** left its own saved reports in scope (the exclusion pattern missed the space in ` - Lint Report.md`), and its scope table left out the lab / tutorial notes that I14 and I15 check.
+- **GENERATE** names the heading level of the flashcard, cheat-sheet and self-test sections (`##`), the exact TLDR title, and zero-padded lecture links: other modes look these up. LINT and REVISION also read the `###` headings some older notes have.
+- **GENERATE: section banners were described as all-caps lines**, but of 1015 banners recorded in the user's notes only 3 are. Each slide's title is now a candidate banner in any letter case, repeated "cont." titles counted once; the all-caps patterns stay as hints for extracted text that has lost its slide titles.
+- **GENERATE and EXTRACT-ATOMIC** add `exam-likely` to an atomic note's `tags:` when the concept's heading in the lecture has it. CANVAS reads that tag for the ⭐, but neither mode said to write it. Existing atomic notes are not backfilled.
+- **ANSWER**: where the `[!success]` box goes was stated two ways (last block / top of the answer); now per book. Step numbers in the example fixed.
+- **DRILL**: header YAML lists `course_code:`, `title:` and `tags:` (ANSWER copies `course_code:`); the `\text{}` escape rule, which was only in ANSWER, is in its self-check; trigger `考前刷题` added.
+- **STATUS** lists drill packs.
+
+### Docs
+- README: broken "Modes table" link, vault structure from before v1.7, requirements (Python 3, `pdftoppm`), diagram examples that contradicted the decision table. Workflow image: text updated from v1.3.
+- `docs/`: removed the `recommended` reply GENERATE never had, and the claim that the MOC is never updated.
+- `examples/`: concept headings in the sample note are `###`, as the rules say; the box-plot diagram's outlier limits were wrong (`1.5 × upper quartile` → `Q3 + 1.5 × IQR`); `vault-CLAUDE.md` drops two retired conventions.
+
 ## [1.12.3] — 2026-12-22 (full question in the answer books)
 
 ### Changed

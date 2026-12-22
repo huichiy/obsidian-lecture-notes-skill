@@ -16,8 +16,8 @@ Derive a **short subject code** (typically 3-5 letters, e.g., `OOAD`, `ADA`, `ST
 ## Output structure (in this exact order)
 
 1. **YAML frontmatter** — see strict formatting rules below
-2. **`# H1` title** — `[SUBJECT-CODE] Lec [N] — [Topic]`
-3. **5-second TLDR** in a `> [!note]` callout
+2. **`# H1` title** — `[SUBJECT-CODE] Lec [NN] — [Topic]`
+3. **5-second TLDR** in a callout titled exactly `> [!note] 5-second TLDR` (REVISION and CANVAS read it by that title)
 4. **Lecture Map** in a `> [!info]` callout (course code, source file, prereqs, related notes, prev/next)
 5. **Opening `mindmap`** showing all concepts in the lecture
 6. **Table of contents** with `[[#headings]]` links
@@ -99,7 +99,7 @@ Obsidian's Graph View only shows what's linked. Sparse linking kills its usefuln
 - Aim for **8–20 wikilinks per lecture note**.
 - Format:
   - Concept files: `[[Concept Name]]` (Title Case)
-  - Lecture files: `[[SUBJECT-CODE Lec N — Topic]]`
+  - Lecture files: `[[SUBJECT-CODE Lec NN — Topic]]` (zero-padded, same as the filename)
   - MOC files: `[[SUBJECT-CODE - MOC]]`
 
 ## Tag conventions
@@ -165,13 +165,15 @@ Fallback: `flowchart TD` with the concept name as root.
 
 ### Step 1 — Extract candidate section banners from the body
 
-Scan the full extracted text (not just the outline slide). A body section banner is typically an all-caps line that introduces a major topic. Match patterns:
+Scan the full deck body (not just the outline slide). **Each slide's title is a candidate banner, in any letter case**, including titles with `&`, digits or apostrophes (e.g. `Chi-Square Test`, `What Is Association Mining`). A title repeated over several slides (`… cont.`) counts once.
+
+Where the extracted text has lost its slide titles, these patterns are extra hints:
 
 - `^[A-Z][A-Z\s\-/():,]{4,}$` — solid all-caps (e.g. `GROUPING`, `SIMILARITY MEASURES`, `DATA MINING PROCESS`)
 - `^([A-Z]\s){2,}[A-Z]$` — spaced all-caps that some PDF extractors produce (e.g. `G R O U P I N G`, `D A T A   M I N I N G`)
 - Numbered headings that match the outline's numbering style (e.g. `3. Grouping`)
 
-Collect all matches with their line numbers.
+Collect all candidates with their slide or line numbers.
 
 ### Step 2 — Compare to the outline slide
 
@@ -334,6 +336,8 @@ If a lecture's content doesn't match any rule above, apply the 6-block template 
 
 ## End-of-note sections
 
+In the note, write these three as `##` headings: `## 📇 Flashcard bank`, `## 🎯 Mini cheat sheet`, `## 🧪 Self-test`. LINT and REVISION find them by heading.
+
 ### 📇 Flashcard bank
 Collapsible callouts so they hide until clicked:
 
@@ -420,8 +424,8 @@ Rules:
 ```
 ---
 ← [[SUBJECT-CODE - MOC]]
-Previous: [[SUBJECT-CODE Lec N-1 — Topic]]
-Next: [[SUBJECT-CODE Lec N+1 — Topic]]
+Previous: [[SUBJECT-CODE Lec 02 — Topic]]
+Next: [[SUBJECT-CODE Lec 04 — Topic]]
 ```
 
 ## Quality bar
@@ -495,7 +499,7 @@ Once the lecture note is saved and shown, **before ending your turn**, offer the
 Show a compact menu listing the major `[[Concept Name]]` wikilinks from the note (the ones that got their own 6-block, not minor glossary terms). Format:
 
 ```
-✅ Saved: OOAD_Lec_03_class-diagram.md
+✅ Saved: OOAD Lec 03 — Class Diagram.md
 
 Want atomic concept notes extracted for cross-lecture linking and Canvas use?
 The lecture note already has the full detail — atomic notes are short standalone pages so each concept becomes its own Graph View node.
@@ -514,7 +518,7 @@ Concepts in this lecture:
 
 **If user picks some/all**: for each chosen concept, create a short atomic note in `{subject_folder}/Concepts/`, one level above `Lectures/` (outside a vault: alongside the lecture note). Each atomic note contains:
 
-- YAML with `type: concept`, `subject:`, `level:` (1/2/3 — your estimate based on how foundational it is), `parent:`, `tags:`
+- YAML with `type: concept`, `subject:`, `level:` (1/2/3 — your estimate based on how foundational it is), `parent:`, `tags:`. When the concept's heading in the lecture note is tagged `#exam-likely`, add `exam-likely` to `tags:` (CANVAS reads it for the ⭐); otherwise leave it out.
 - 2-3 sentence definition (the plain-English intro from the lecture note's 6-block, block 1)
 - The diagram for this concept (copied from the lecture note, block 2)
 - A `## Key points` section — bulleted compression of blocks 3–5 (table + memory hook + exam bullets)
@@ -557,6 +561,8 @@ If **multiple MOCs match** (e.g. one in `Test/` and one in `DSF Note/`), pick th
 ### Step 2 — Check if already present
 
 Read the MOC. If the lecture's wikilink (exact filename without `.md`, including any `(new)` suffix) already appears anywhere in the MOC, skip insertion — just report *"Already in `{SUBJECT} - MOC.md`, no update needed."* and end.
+
+If the MOC lists lectures with a Dataview query on `subject` and `type = "lecture-notes"` (the shipped `templates/subject-MOC-template.md` does), the new lecture shows up by itself: report *"`{SUBJECT} - MOC.md` lists lectures automatically, no update needed."* and end.
 
 ### Step 3 — Plan the insertion
 
@@ -603,7 +609,7 @@ Insert this line? (yes / no / edit)
 
 - **Single insertion only.** Edit one line in one MOC. Don't reorder existing entries, don't reformat other sections, don't touch the MOC's "Core Threads" or any custom user-curated section.
 - **Never overwrite the MOC**. Use Edit (target the precise insertion point with sufficient surrounding context), not Write.
-- **If the MOC has a complex layout** (Dataview blocks, nested callouts, mixed lecture+concept lists in the same section) and you cannot confidently identify the safe insertion point, skip auto-update and tell the user: *"MOC has a custom layout — auto-insertion isn't safe. Add `[[{filename}]]` manually under the lecture list."* Don't guess.
+- **If the MOC has a complex layout** (nested callouts, Dataview blocks that don't list the lectures, mixed lecture+concept lists in the same section) and you cannot confidently identify the safe insertion point, skip auto-update and tell the user: *"MOC has a custom layout — auto-insertion isn't safe. Add `[[{filename}]]` manually under the lecture list."* Don't guess.
 - **Don't update any other MOC** (e.g. a cross-subject `Index - MOC.md` or a yearly `2026 - MOC.md`). Only touch `{SUBJECT} - MOC.md`.
 - **No backwards-compat shims.** If the just-saved lecture has a `(new)` suffix because Test sandbox is in use, the wikilink should include the suffix exactly. Don't generate two entries (one with and one without) — the user migrates `(new)` manually later.
 

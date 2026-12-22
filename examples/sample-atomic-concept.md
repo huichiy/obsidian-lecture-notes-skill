@@ -24,14 +24,14 @@ A box plot is a **5-number visual summary** of a dataset — minimum, Q1, median
 
 ```mermaid
 flowchart TB
-  O1[Outlier - above 1.5 × upper quartile]:::out
+  O1[Outlier - above Q3 + 1.5 × IQR]:::out
   Max[Max - largest non-outlier]
   Q3[Upper Quartile Q3 - 25% above]
   Med[Median - 50% line]
   Mn[Mean - usually marked with ×]
   Q1[Lower Quartile Q1 - 25% below]
   Min[Min - smallest non-outlier]
-  O2[Outlier - below 1.5 × lower quartile]:::out
+  O2[Outlier - below Q1 − 1.5 × IQR]:::out
   O1 --- Max --- Q3 --- Med --- Mn --- Q1 --- Min --- O2
   classDef out fill:#fdd,stroke:#900
 ```

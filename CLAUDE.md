@@ -32,7 +32,8 @@ The router's only job is dispatch. **Rules live in the mode files.** Adding a mo
 
 Bug reports live in the user's Obsidian vault under `Claude Code/lecture-notes/问题追踪/` (not in this repo; was `Knowledge/Skills Problem/` until 2026-10-22). When picking up maintenance work, check there first.
 
-- **P0 — GENERATE outline-vs-body reconciliation** *(fix landed v1.3.0; verify against fixture before assuming closed)*. PDFs whose OUTLINE slide doesn't list every body section used to cause GENERATE to drop the unlisted sections without warning. Repro: `Lec05 Data Mining.pdf` — outline listed 5 sections but body had 7; `GROUPING` was silently dropped. Fix lives in `modes/generate.md` ("Source coverage reconciliation" section) and `modes/lint.md` (check **C5 — body-coverage audit**). Any GENERATE change must keep both intact.
+- **Open:** GENERATE has no rule that every formula in the slides must appear in the note; worked examples have no rule against mixed-in explanations or raw `{}` set literals (layout half fixed in v1.6.2 / v1.10); no mode can redo one section from the PDF.
+- **P0 — GENERATE outline-vs-body reconciliation** *(resolved: fix landed v1.3.0, 23 later lecture notes carry the record; the original fixture was not re-run)*. PDFs whose OUTLINE slide doesn't list every body section used to cause GENERATE to drop the unlisted sections without warning. Repro: `Lec05 Data Mining.pdf` — outline listed 5 sections but body had 7; `GROUPING` was silently dropped. Fix lives in `modes/generate.md` ("Source coverage reconciliation" section) and `modes/lint.md` (check **C5 — body-coverage audit**). Any GENERATE change must keep both intact.
 - **P1 — CANVAS exam-map lag + per-chapter redundancy** *(fixed v1.4, 2026-10-14)*. Root cause was `file` nodes: each card rendered the whole note, Mermaid included (ALGO Exam Map: 88 embeds, ~9,600 lines, 168 diagrams, 478 edges). Node count was not the problem. Fix: one subject Mind Map per subject, text cards only, tree edges only, built by `scripts/mindmap_canvas.py` (ALGO: 104 cards / 100 edges, smooth). Per-lecture canvases and the Knowledge/Exam Map variants are retired. Don't reintroduce `file` nodes or cross-reference edges in `modes/canvas.md`.
 
 ### Regression fixture (informal)
@@ -52,7 +53,7 @@ Bug reports live in the user's Obsidian vault under `Claude Code/lecture-notes/�
 - Don't add complex routing logic. Keep it to "match phrase → read mode file."
 
 ### Editing templates
-- `templates/subject-MOC-template.md` and `templates/subject-tracker-template.base` use `{{SUBJECT}}` as placeholder. The relevant mode does substitution.
+- `templates/subject-MOC-template.md` and `templates/subject-tracker-template.base` are filled in per subject. The tracker uses `{{SUBJECT}}` (TRACKER substitutes it); the MOC uses `SUBJECT_CODE` / `[SUBJECT-CODE]`, which the user replaces by hand.
 - **Bases syntax** (`.base` files): YAML frontmatter properties are referenced **without** the `file.` prefix (e.g. `subject == "DSF"`, not `file.subject == "DSF"`). The `file.*` prefix is reserved for built-in File properties (`file.name`, `file.path`, `file.mtime`).
 
 ### Editing the CSS snippet
@@ -86,13 +87,13 @@ There's no automated test suite. Validation is end-to-end:
 1. Drop a PDF (or pasted text) into Claude Code with a clone of this repo symlinked at `~/.claude/skills/lecture-notes/`.
 2. Verify GENERATE produces a `.md` matching `examples/sample-lecture-note.md`'s shape.
 3. Try edge cases: lecture without course code, lecture with non-CS content (humanities, medicine), lecture with no clear concepts (review session).
-4. After 3+ lectures exist, run LINT → CANVAS → REVISION → TRACKER → EXTRACT-ATOMIC in sequence; each should reach a usable output without errors.
+4. After 3+ lectures exist, run LINT → EXTRACT-ATOMIC → CANVAS → REVISION → DRILL → ANSWER → TRACKER → STATUS in sequence; each should reach a usable output without errors.
 
 When changing mode rules, **re-run the affected mode** on a representative input before committing. Mode rules are instructions to Claude, not code — bugs surface only at runtime.
 
 ## Commit conventions
 
-- Co-authored commits: include `Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>` line at the end of the commit message (when Claude generated the change).
+- Co-authored commits: include a `Co-Authored-By: Claude {model} <noreply@anthropic.com>` line naming the model that did the work at the end of the commit message (when Claude generated the change).
 - Group related changes per commit. v1.2 was one big commit because the modes are interdependent; v1.2.1 split out a fix because it was independent.
 - Don't push to `main` unless changes pass an end-to-end sanity check.
 

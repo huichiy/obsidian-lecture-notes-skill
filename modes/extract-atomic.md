@@ -59,7 +59,7 @@ Filter out one-off mentions to avoid stub-pollution.
 
 For each candidate the user approved:
 
-1. **Read its source lecture's 6-block** for this concept (find the `### 🧩 [[Concept Name]]` heading and its section).
+1. **Read its source lecture's 6-block** for this concept (find the `### 🧩 [[Concept Name]]` heading and its section). When that heading is tagged `#exam-likely` (on the line below it), add `exam-likely` to the atomic note's `tags:` (CANVAS reads it for the ⭐); otherwise leave it out.
 2. **Extract** the plain-English intro (block 1), the diagram (block 2), **and the worked example (block 6)**. These become the atomic note body. The worked example matters: an atomic note without it is just a definition card; *with* it the atomic note stands alone for cross-lecture revision (you can open `[[K-Means]]` and see both *what it is* and *how it actually runs* without bouncing back to the source lecture).
 3. **Determine `level:`** (1/2/3) based on:
    - Level 1: foundational concept that other concepts build on (e.g. Normal Distribution, OOP).
@@ -125,7 +125,7 @@ New atomic notes:
   • {Concept 2}.md (Lec 04, also referenced in Lec 05 / Lec 07)
   ...
 
-Tip: re-run CANVAS for {SUBJECT} to see the new concepts in the knowledge map.
+Tip: re-run CANVAS for {SUBJECT} to see the new concepts on the Mind Map.
 ```
 
 ## Boundaries

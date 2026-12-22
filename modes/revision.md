@@ -26,7 +26,7 @@ Triggers: `exam pack`, `revision pack`, `summarize Lec X-Y`, `consolidate`, `stu
 
 ## Contents to extract
 
-Output one markdown file with the sections below, in this order. **Skip a section if its source content doesn't exist** (e.g. no lecture had `> [!warning]` callouts → skip the Pitfalls section entirely rather than print an empty heading).
+Output one markdown file with the sections below, in this order. **Skip a section if its source content doesn't exist** (e.g. no lecture had `> [!warning]` callouts → skip the Pitfalls section entirely rather than print an empty heading). Older lectures may write `🎯 Mini cheat sheet` and `🧪 Self-test` as `###` instead of `##`: read either level.
 
 ### 1. TLDR roll-up
 Pull each lecture's `> [!note] 5-second TLDR` callout. Output as a bullet list grouped by lecture:

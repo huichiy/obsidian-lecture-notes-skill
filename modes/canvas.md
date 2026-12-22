@@ -80,11 +80,12 @@ python3 ~/.claude/skills/lecture-notes/scripts/mindmap_canvas.py --folder "{subj
 
 Options: `--all` (include `exam_weight: low` lectures), `--no-zones`, `--out PATH`, `--spec PATH`. Don't hand-place nodes — the script does layout, sizing and the checks.
 
-The script prints three checks. All three must be clean before you report success:
+The script prints four checks. The first three must be clean before you report success:
 
 - `overlaps: none`
 - `unresolved links: none` — otherwise a card links to a missing note; fix the spec or the note name, never create stub notes.
-- `cards without a hand-written description: 0` — otherwise go back to Step 2 for the listed cards.
+- `cards without a hand-written description: 0` — otherwise go back to Step 2 for the listed cards (topic cards count too).
+- `concepts left off the map: none` — otherwise the listed notes have a `parent:` that is not a lecture note (often a lab note, or a renamed lecture). Name them in the closing message; the user decides whether to change `parent:`.
 
 If the output file already exists, **ask** before overwriting (*"Mind Map already exists at {path}. Overwrite? (yes / no)"*). Topics and descriptions live in the sidecar, so overwriting loses only hand-moved card positions — say that.
 
@@ -106,7 +107,7 @@ Left-to-right tree, topics split across both sides of the root so the map is hal
 | Concept | none | 340 | `**[[{concept}]]**` / `#level/N` (+ ` ⭐` if tagged `exam-likely`) / description |
 | Zones | `"3"`, `"4"`, `"1"` | 520 | 📝 Notes · ✅ Confident · ⚠️ Weak — drag cards here while revising |
 
-The `#level/N` tag renders as a coloured pill with the vault's `concept-levels.css` snippet. Edges run `right→left` (or mirrored on the left side), parent to child only. IDs are deterministic (`lec-{kebab}`, `atomic-{kebab}`, `topic-{kebab}`), so re-runs give clean diffs.
+The `#level/N` tag renders as a coloured pill with the vault's `concept-levels.css` snippet. Edges run `right→left` (or mirrored on the left side), parent to child only. IDs are deterministic (`lec-{kebab}`, `atomic-{kebab}`, `topic-{kebab}`), so re-runs give clean diffs. Names that would share an ID (`K-Means` / `K-Means++`) or have no Latin letters get a short hash.
 
 ## Keeping it current
 

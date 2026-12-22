@@ -27,7 +27,7 @@ The **GENERATE** mode produces a single `.md` file with:
 - Flashcard bank (10–25), cheat sheet, self-test (answers hidden in collapsed callouts)
 - Footer with MOC backlink + prev/next lecture links
 
-At the end, the skill **asks** whether to extract atomic concept notes. Reply with concept numbers (e.g. `1, 3, 6`), `all`, `recommended`, or `no`.
+At the end, the skill **asks** whether to extract atomic concept notes. Reply with concept numbers (e.g. `1, 3, 6`), `all`, or `no`. It then offers to add the lecture to the subject MOC, showing the change first.
 
 ### Stage 3 — Optional: lint the new note
 
@@ -56,9 +56,9 @@ Once you have a few lectures + atomic concepts (≥ 5 atomic per subject):
 
 ## Tips
 
-- **YAML matters.** All four other modes (tracker, canvas, revision, lint) rely on accurate YAML. Don't edit YAML by hand carelessly — let lint catch issues.
+- **YAML matters.** The other modes rely on accurate YAML. Don't edit YAML by hand carelessly — let lint catch issues.
 - **Atomic notes are infrastructure.** Skipping atomic extraction is fine for one lecture, but a subject with no atomics gives a sparse canvas and no cross-lecture linking. Run `extract atomic` after the third or fourth lecture to bootstrap.
-- **MOC is hand-curated.** The skill doesn't auto-update the MOC after every generate. Either update it yourself, or run lint periodically (the C4 check flags missing MOC entries).
+- **MOC is hand-curated.** After each lecture, GENERATE offers to add one line to the MOC and writes it only after you say yes. If you skip it, lint's C4 check flags the missing entry.
 - **Use Style Settings + CSS snippet** for `#level/1` / `#level/2` / `#level/3` concept tag pills — purely cosmetic but makes hierarchy visible at a glance.
 
 ## What this skill is NOT for

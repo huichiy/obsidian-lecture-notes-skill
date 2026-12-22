@@ -8,7 +8,7 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that
 
 一个 [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview)，把生 lecture 材料（PDF / PPT / 截图 / 纯文字）转成结构化 Obsidian 笔记 —— 内含 Mermaid 图、Graph View 用的 wikilink、YAML frontmatter、闪卡、cheat sheet。为把 Claude + Obsidian 当作学习工具的大学生设计。
 
-**Jump to / 直达**：[中文简介](#中文简介) · [Why this exists](#why-this-exists) · [Installation](#installation) · [Modes table](#all-available-modes-v111) · [Workflow](docs/workflow.md)
+**Jump to / 直达**：[中文简介](#中文简介) · [Why this exists](#why-this-exists) · [Installation](#installation) · [Modes table](#all-available-modes) · [Workflow](docs/workflow.md)
 
 📁 **See [`examples/`](examples/) for sample outputs · [`docs/`](docs/) for workflow & design rationale · [`CHANGELOG.md`](CHANGELOG.md) for version history.**
 📁 **样例见 [`examples/`](examples/) · 工作流与设计依据见 [`docs/`](docs/) · 版本历史见 [`CHANGELOG.md`](CHANGELOG.md)。**
@@ -22,7 +22,7 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that
 把大学课件（PDF / PPT / 讲义截图）一键转成 **复习导向** 的 Obsidian 笔记的 Claude Code skill。不是「把 slides 粘到 Obsidian」的那种自动化，而是会自动做以下事：
 
 - 按概念拆成 **6 块结构**：plain-English intro → 自动选型的 Mermaid 图 → 紧凑 table → 记忆钩 → 考点 bullets → worked example
-- 自动按概念类型选 **最合适的 diagram**（公式题选 flowchart、流派比较选 mindmap、流程类选 sequence/state，等等——15+ 种 diagram 决策表）
+- 自动按概念类型选 **最合适的 diagram**（流程类选 flowchart、对象状态变化选 stateDiagram、流派比较选对比表，等等——15+ 种 diagram 决策表）
 - 大量打 `[[wikilink]]`——Graph View 里出现次数多的概念**自动变大**，就是免费的「考点预测」
 - YAML frontmatter 完整，**Obsidian Bases / Dataview 直接能查**
 - 末尾自带 **闪卡 + cheat sheet + self-test**
@@ -95,6 +95,8 @@ This skill automates the second approach. Upload a lecture → get back an Obsid
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) installed
 - [Obsidian](https://obsidian.md) for using the notes
+- *For CANVAS:* Python 3 (standard library only)
+- *For DRILL figures from PDF slides:* `pdftoppm` (part of [Poppler](https://poppler.freedesktop.org))
 - *Optional:* [Dataview plugin](https://github.com/blacksmithgu/obsidian-dataview) for auto-generated MOC pages
 
 ## Installation
@@ -127,14 +129,14 @@ If it doesn't auto-trigger, just say:
 
 The output is a single `.md` file dropped into your Obsidian vault. After delivery, the skill offers to extract atomic concept notes — say which ones (or `all` / `no`) to opt in per lecture.
 
-### All available modes (v1.12.3)
+### All available modes
 
 | Mode | Trigger phrases | What it does |
 |---|---|---|
 | **GENERATE** | Upload a lecture, "process this", "make notes from this" | Convert lecture material → structured Obsidian note. Default mode when a file is attached. |
 | **LINT** | "lint my notes", "check OOAD notes", "audit", "rate my vault", "检查", "审一下" | Run 16 health checks → markdown report → offer interactive auto-fix for safe issues. |
 | **CANVAS** | "canvas for DSF", "mind map of DSF", "exam map", "知识图谱", "考前 canvas" | Emit one `{SUBJECT} - Mind Map.canvas`: root → topics → lectures → concepts, left-to-right, short text cards with hand-written one-line descriptions, ⭐ exam-likely markers and **Confident / Weak / Notes** zones. |
-| **REVISION** | "exam pack for OOAD Lec 3-7", "revision pack", "复习包" | Consolidate multiple lectures into one revision document (TLDRs, concept connections quoted from the notes, formulas, flashcards, self-test, and a study path from the concepts you say you are unsure of). "study path" / "学习路径" builds only the connections and the path. |
+| **REVISION** | "exam pack for OOAD Lec 3-7", "revision pack", "复习包" | Consolidate multiple lectures into one revision document (TLDRs, concept connections quoted from the notes, formulas, self-test, optional flashcards, and a study path from the concepts you say you are unsure of). "study path" / "学习路径" builds only the connections and the path. |
 | **DRILL** | "drill pack for DM", "past year", "刷题本", "考题分析" | Build an exam drill pack from past-year papers, quizzes, tutorials, labs and in-class slide questions: tips map, question-type frequency, ~3 solving SOPs linked to atomic notes, worked solutions in collapsed callouts (every one sourced, numbers checked in code), and a coverage table so no question is dropped. |
 | **ANSWER** | "answer book", "DM 答题本", "答题本", "concept 本", "计算本", "考场写法" | Rewrite an existing Drill Pack into two exam-writing answer books (Concepts and Calculation), each answer in a collapsed box under its question heading (tables for concept points, one short math block per calculation step) so you answer first, then open the box to check. No new content; sourced pitfalls only. |
 | **TRACKER** | "tracker for DSF", "make a tracker", "进度表", "dashboard" | Generate an Obsidian Bases (`.base`) file with 5 views: all lectures / exam priority / still to revise / done / cards. |
@@ -147,10 +149,15 @@ All modes are subject-agnostic: name your subject (OOAD, DSF, STAT, PSY, HIST, M
 
 ```
 Vault/
-├── [SUBJECT-CODE] - MOC.md           ← parent / Map of Content page
-├── [SUBJECT-CODE] Lec 01 — Topic.md
-├── [SUBJECT-CODE] Lec 02 — Topic.md
-└── ...
+└── [Subject] Note/
+    ├── [SUBJECT-CODE] - MOC.md           ← parent / Map of Content page
+    ├── [SUBJECT-CODE] - Tracker.base     ← TRACKER
+    ├── Lectures/
+    │   ├── [SUBJECT-CODE] Lec 01 — Topic.md
+    │   └── [SUBJECT-CODE] Lec 02 — Topic.md
+    ├── Concepts/                         ← atomic concept notes
+    ├── Canvas/                           ← Mind Map
+    └── Revision/                         ← revision packs, drill packs, answer books
 ```
 
 A MOC (Map of Content) template is included in `templates/`. See the next section to set one up per subject.
@@ -176,7 +183,19 @@ If you don't use Dataview, the template still works as a manual hub page — jus
 
 ## Changelog
 
-**v1.4 (current) — canvas rework**
+Current version: **v1.12.4**. Highlights below; full details in [`CHANGELOG.md`](CHANGELOG.md).
+
+- **v1.12.4** — fixes from a full audit (Mind Map card IDs, tracker sorting, LINT false alarms, outdated docs)
+- **v1.12** — answer books in collapsible boxes, with full questions and figures shown
+- **v1.11** — new mode: **ANSWER** (exam answer books built from a drill pack)
+- **v1.10** — full working for every calculation
+- **v1.9** — new mode: **DRILL** (exam drill packs from past papers, tutorials and labs)
+- **v1.8** — self-test answers, hidden until clicked
+- **v1.7** — lecture notes saved in a `Lectures/` subfolder
+- **v1.6** — new mode: **STATUS** (what a subject's notes still need)
+- **v1.5** — REVISION shows how concepts connect
+
+**v1.4 — canvas rework**
 - **CANVAS** now builds one **subject Mind Map** of short text cards (title, level pill, 3–8 word description) instead of `file` embeds. Fixes the lag on subject-wide maps; retires the Knowledge Map / Exam Map variants and per-lecture canvases.
 - New `scripts/mindmap_canvas.py` does layout and checks (overlaps, unresolved links, missing descriptions); topics + descriptions live in a `{SUBJECT} - Mind Map.json` sidecar so re-runs keep them.
 
@@ -212,7 +231,7 @@ If you don't use Dataview, the template still works as a manual hub page — jus
 
 ## Customization
 
-This skill is designed to be forked. All rules live in `modes/generate.md`. Common customizations:
+This skill is designed to be forked. Rules live in `modes/`, one file per mode; note-writing rules are in `modes/generate.md`. Common customizations:
 
 ### Add a new content-type rule
 
@@ -224,7 +243,7 @@ The default 6 blocks are: plain-English intro, diagram, compact table, memory ho
 
 ### Adjust YAML schema
 
-Default fields: `subject`, `course_code`, `lecture`, `title`, `source`, `tags`, `aliases`, `related`, `exam_weight`, `status`. Add or remove based on what your Dataview queries need.
+Default fields: `subject`, `course_code`, `lecture`, `title`, `source`, `type`, `created`, `tags`, `aliases`, `related`, `exam_weight`, `status`. Add or remove based on what your Dataview queries need.
 
 ### Add a new mode
 
@@ -284,11 +303,14 @@ obsidian-lecture-notes-skill/
 ├── examples/
 │   ├── sample-lecture-note.md            ← real GENERATE output (EDA lecture)
 │   ├── sample-atomic-concept.md          ← real atomic note (Box Plot)
-│   └── sample-canvas.canvas              ← Mind Map structure illustrated
+│   ├── sample-canvas.canvas              ← Mind Map structure illustrated
+│   ├── vault-CLAUDE.md                   ← sample CLAUDE.md for your own vault
+│   └── workflow.html / workflow.png      ← source and render of the image above
 ├── docs/
 │   ├── workflow.md                       ← 5-stage study cycle, mode usage
 │   ├── design-rationale.md               ← why router + modes, why content-type rules, etc.
-│   └── roadmap.md                        ← v1.3 planning + out-of-scope items
+│   └── roadmap.md                        ← current state + out-of-scope items
+├── CLAUDE.md                             ← maintainer notes
 ├── CHANGELOG.md
 ├── LICENSE
 └── README.md

@@ -36,10 +36,10 @@ Read YAML and filenames. Open note bodies only where a line below says so. Locat
 
 1. **Lectures**: files with `type: lecture-notes` and a matching `subject:`. Take lecture numbers from the filename after `Lec `: `05a` and `05b` count as 5, `05-06` counts as 5 and 6. **Gaps**: a number missing between the lowest and highest (01, 02, 04 → 03 missing). A gap can be deliberate (a lecture with no examinable content), so report it as a question. Newest `created:`.
 2. **Atomic notes**: `type: concept` files in `Concepts/`. Count per lecture by `parent:`. Flag lectures with **0** atomic notes. A `parent:` that points at a lab or tutorial note is fine; count those separately. Flag only a `parent:` that names **no existing note** (**broken parent**).
-3. **MOC**: `{SUBJECT} - MOC.md`. Flag lectures whose filename is not wikilinked in it.
+3. **MOC**: `{SUBJECT} - MOC.md`. Flag lectures whose filename is not wikilinked in it. A MOC that lists lectures with a Dataview query on `subject` and `type = "lecture-notes"` covers them all.
 4. **Source coverage**: lectures whose body lacks a `source-coverage:` block (grep is enough). These are the cohort most at risk of silently dropped sections.
 5. **Mind Map**: `{folder}/Canvas/{SUBJECT} - Mind Map.canvas`. If it exists: atomic notes with no card linking them, and the number of cards in the ⚠️ Weak zone (node id `zone-weak`; a card is inside when its centre falls in the zone's box).
-6. **Revision packs**: `type: revision-pack` files in `Revision/`. A pack is **stale** when a lecture its `range:` covers is missing from its `source_lectures:`. A `(Full)` or `(Path)` pack covers every lecture, so any newer lecture makes it stale; a `Lec 04-05` pack covers only 4 and 5. Packs without `source_lectures:` (themed or hand-made) are listed by name only. Answer books (`type: answer-book`) in `Revision/` are listed by name.
+6. **Revision packs**: `type: revision-pack` files in `Revision/`. A pack is **stale** when a lecture its `range:` covers is missing from its `source_lectures:`. A `(Full)` or `(Path)` pack covers every lecture, so any newer lecture makes it stale; a `Lec 04-05` pack covers only 4 and 5. Packs without `source_lectures:` (themed or hand-made) are listed by name only. Drill packs (`type: drill-pack`) and answer books (`type: answer-book`) in `Revision/` are listed by name.
 7. **Tracker**: whether `{SUBJECT} - Tracker.base` exists.
 
 ## Next steps (pick the first 3 that apply, in this order)
