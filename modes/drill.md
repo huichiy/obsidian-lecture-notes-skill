@@ -138,6 +138,7 @@ Rules:
   2. **Formula in symbols, then substitute.** Substitute the given numbers keeping the operation as written, and simplify on the next step: $\frac{4550}{12 - 1}$, then $= \frac{4550}{11}$. Never jump straight to 11.
   3. **Write out every term of a sum or product**, then every term's value, then the total. No `…`, `\dots`, `\ldots` or `\cdots` in a line that has numbers (a symbol-only definition such as $i = 1, \dots, N$ is fine). A long sum goes in one `\begin{aligned}` block, about four terms per line, so it doesn't run off a narrow pane.
   4. **Result** with its unit and the rounding used (e.g. "2 d.p.").
+  5. **The lecturer's layout when the slides show one.** If the lecture works the same kind of question, write the working the way the slide does, because that is what the marker expects. Example: binary dissimilarity on Lec 02 slide 52 puts each pair's q, r, s, t in a 2×2 contingency table (object i as rows, object j as columns, with row and column sums). A shortcut of your own (a column-by-column tally) may go before it, but the slide's layout must be there too. Tested on DM Test: the user checked the solution against slide 52 and asked why it looked different.
 
   ```markdown
   > [!check]- Solution

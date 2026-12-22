@@ -5,6 +5,7 @@ All notable changes to the lecture-notes skill. Format roughly follows [Keep a C
 ## [1.12.3] — 2026-12-22 (full question in the answer books)
 
 ### Changed
+- **DRILL and ANSWER: working follows the lecturer's layout when the slides show one.** DM Test Q14 listed q, r, s per pair in a sentence; slide 52 puts them in one 2×2 contingency table per pair, and the user checked the book against the slide. The book now has both the column-by-column tally and the slide's 2×2 tables.
 - **ANSWER: every question shows the full question.** The books showed only the shortened `###` heading, so a question could be unworkable on its own (Q9: "Variance and SD of 12 salaries" with no salaries listed). Now each heading is followed by `**Question:**` plus the pack's data, options (one per line) and figures, copied verbatim and kept outside the answer box. The self-check asks that someone with only the book can work every question.
 - **DRILL: the question asks every part the solution answers.** A slide's follow-up ("What to interpret from the figure?") belongs in the question. DM Test Q9 had dropped it, while the solution answered it.
 
