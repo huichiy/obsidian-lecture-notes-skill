@@ -36,7 +36,7 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that
 | **CANVAS** | 整个科目一张思维导图 canvas（纯文字卡片 + 短描述，不卡顿） | "canvas DSF" / "mind map DSF" |
 | **REVISION** | 多个 lecture 合成一份考前复习包，含概念关联（引原句）和按你没把握的概念排的学习路径 | "复习包 Lec 03-06" / "DM 学习路径" |
 | **DRILL** | 从历年题 / tutorial / 课上题做一份考前刷题本（题型频次 + 解题 SOP + 折叠详解） | "DM 刷题本" / "drill DM" / "past year" |
-| **ANSWER** | 把已有刷题本改写成考场答题本，拆成概念本和计算本，标题折叠方便背诵 | "DM 答题本" / "answer book" / "考场写法" |
+| **ANSWER** | 把已有刷题本改写成考场答题本，拆成概念本和计算本，每题答案收在可折叠框里，先答再点开对照 | "DM 答题本" / "answer book" / "考场写法" |
 | **TRACKER** | Obsidian Bases 数据库视图，看 semester 进度 | "tracker DSF" / "进度表" |
 | **EXTRACT-ATOMIC** | 给旧 lecture 补 atomic 概念卡，不重跑 PDF | "extract atomic" / "补 atomic" |
 | **STATUS** | 只读：看一科的笔记现在缺什么，告诉你下一步该说哪句话 | "DM 状态" / "help" |
@@ -127,7 +127,7 @@ If it doesn't auto-trigger, just say:
 
 The output is a single `.md` file dropped into your Obsidian vault. After delivery, the skill offers to extract atomic concept notes — say which ones (or `all` / `no`) to opt in per lecture.
 
-### All available modes (v1.11)
+### All available modes (v1.12)
 
 | Mode | Trigger phrases | What it does |
 |---|---|---|
@@ -136,7 +136,7 @@ The output is a single `.md` file dropped into your Obsidian vault. After delive
 | **CANVAS** | "canvas for DSF", "mind map of DSF", "exam map", "知识图谱", "考前 canvas" | Emit one `{SUBJECT} - Mind Map.canvas`: root → topics → lectures → concepts, left-to-right, short text cards with hand-written one-line descriptions, ⭐ exam-likely markers and **Confident / Weak / Notes** zones. |
 | **REVISION** | "exam pack for OOAD Lec 3-7", "revision pack", "复习包" | Consolidate multiple lectures into one revision document (TLDRs, concept connections quoted from the notes, formulas, flashcards, self-test, and a study path from the concepts you say you are unsure of). "study path" / "学习路径" builds only the connections and the path. |
 | **DRILL** | "drill pack for DM", "past year", "刷题本", "考题分析" | Build an exam drill pack from past-year papers, quizzes, tutorials, labs and in-class slide questions: tips map, question-type frequency, ~3 solving SOPs linked to atomic notes, worked solutions in collapsed callouts (every one sourced, numbers checked in code), and a coverage table so no question is dropped. |
-| **ANSWER** | "answer book", "DM 答题本", "答题本", "concept 本", "计算本", "考场写法" | Rewrite an existing Drill Pack into two exam-writing answer books (Concepts and Calculation), point-form and open under foldable headings so you can read, memorise, and fold-to-test. No new content; sourced pitfalls only. |
+| **ANSWER** | "answer book", "DM 答题本", "答题本", "concept 本", "计算本", "考场写法" | Rewrite an existing Drill Pack into two exam-writing answer books (Concepts and Calculation), each answer in a collapsed box under its question heading (tables for concept points, one short math block per calculation step) so you answer first, then open the box to check. No new content; sourced pitfalls only. |
 | **TRACKER** | "tracker for DSF", "make a tracker", "进度表", "dashboard" | Generate an Obsidian Bases (`.base`) file with 5 views: all lectures / exam priority / still to revise / done / cards. |
 | **EXTRACT-ATOMIC** | "extract atomic for OOAD", "backfill atomic notes", "补 atomic" | Scan existing lecture notes and create atomic concept notes retroactively — no PDF re-processing. |
 | **STATUS** | "status DM", "DM 状态", "help", "所有科目状态" | Read-only report: lecture gaps, atomic coverage, MOC / source-coverage gaps, stale revision packs, and up to 3 next steps written as the phrase to say. "help" prints the mode table. |

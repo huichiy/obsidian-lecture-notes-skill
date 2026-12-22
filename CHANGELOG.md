@@ -9,7 +9,8 @@ All notable changes to the lecture-notes skill. Format roughly follows [Keep a C
   - Each `###` question heading (kept outside, so the outline and heading links still work) is followed by one collapsed `> [!example]- Answer` box: the user works the question, then opens the box. The "Fold all headings and lists" tip is gone.
   - Inside the box: nested `[!success] Answer` (final answer), `[!warning] Common mistake` and `[!tip] Lecturer tip` boxes; split-question cross-links as the box's last line.
   - Calculation: `**Given**` (a table for contingency tables and grouped data) → one short block per `**Step n**` → Answer box. One equation per math line, long substitutions continued with `&=`, `\\[4pt]` row spacing, no `&& \text{Step n}` column (a first try with one aligned block per question and a step column ran off the pane), decisions as plain text, Apriori traces and rule lists as tables. Numbers still copied verbatim from the Drill Pack.
-- Self-check updated (box layout, calculation spacing); the "no callouts / no `$$` blocks" checks are gone for the Calculation book.
+  - Concepts (24 DM questions): one-line points become tables (steps, terms, attribute types, wrong MCQ options, advantage/disadvantage); multi-line points are a bold heading + bullets; a clear verdict (MCQ letter, "Fill, do not drop") sits in a `[!success]` box at the top. Still no Mermaid and no `$$` blocks in Concepts.
+- Self-check updated (box layout, calculation spacing); the "no callouts / no `$$` blocks / no tables" checks are gone.
 
 ## [1.11] — 2026-12-20 (ANSWER mode)
 

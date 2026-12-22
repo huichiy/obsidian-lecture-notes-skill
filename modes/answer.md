@@ -50,27 +50,27 @@ Rewrite an existing Drill Pack into two exam-writing answer books — one for **
 
 ### Concepts book format
 
-Write in short exam-ready point form: each keyword as a bold mini-heading, followed by `↳` and one short line underneath.
+Short, exam-ready answers inside the box. Tested in Obsidian: a `**keyword**` line plus a `↳` line plus a blank line for every point stretched a 7-step answer over a whole screen; a table shows the same points in one glance.
 
 ```markdown
-### 27. Difference between classification and prediction? *(Tutorial 1 Q3)*
+### 27. Characterization vs clustering; classification vs prediction *(Tutorial 1 Q3)*
 
-**Classification**
-↳ assigns data to categories (class labels), learned from historical data
-
-**Prediction**
-↳ forecasts numerical values, learned from historical data
+> [!example]- Answer
+> | Term | Meaning |
+> |---|---|
+> | **Classification** | assigns data to categories (class labels), learned from historical data |
+> | **Prediction** | forecasts numerical values, learned from historical data |
 ```
 
 Rules:
 
-- **One `**keyword**` line per point**, and under it one or two `↳` lines of at most about 15 words each.
+- **One-line points → a table.** When every point is a keyword plus one short line, use a two- or three-column table: steps (`# | Step | What it does`), terms (`Term | Meaning`), attribute types (`Attribute | Type | Why`), wrong MCQ options (`Why not | …`), per-attribute decisions (`Attribute | Use | Why`), method comparisons (`Method | ✅ Advantage | ❌ Disadvantage`).
+- **Multi-line points → bold mini-heading + a short bullet list** (no `↳`, no blank line between the heading and its bullets).
+- **A clear verdict goes in a nested `[!success]` box at the top of the answer**, with the verdict as the box title: `> > [!success] Answer (C) Cosine similarity`, `> > [!success] Decision — Fill, do not drop`, `> > [!success] Data mining function — Clustering`. Its one-line reason (or two bullets) goes inside. Explanation-only questions have no success box.
 - **Match the marks.** Number of points = marks when marks are known (1 mark ≈ 1 point); a question asking for "three" gets three points.
-- **Preserve official wording.** Copy technical terms, keywords, and phrasing from the Drill Pack's solution (which quotes the official answer or slides); never paraphrase a technical term away.
-- **Keep it plain text.** No tables, no Mermaid diagrams, no `$$` display math blocks.
-- **Process / sequence questions:** list steps in order as `**1. Cleaning**` / `↳ …`, `**2. Integration**` / `↳ …`.
-- **MCQ questions:** start with `**Answer (C) {option text}**`, then `↳` one line on why it is right (and brief `↳` lines for key eliminations if the pack's solution gives them).
-- **Advantage / disadvantage pairs:** use `↳ ✅ …` and `↳ ❌ …` under each method's bold heading.
+- **Preserve official wording.** Copy technical terms, keywords, and phrasing from the Drill Pack's solution (which quotes the official answer or slides); never paraphrase a technical term away. Joining two of the pack's lines into one table cell is fine; rewording them is not.
+- **No Mermaid diagrams and no `$$` blocks** in the Concepts book; inline `$…$` is fine.
+- **MCQ questions:** success box `Answer (X) {option text}` with why it is right, then a `Why not` table for the eliminations the pack gives.
 
 ### Calculation book format
 
@@ -178,7 +178,7 @@ tags:
 - [ ] **Counts reconcile:** `concepts + calculation − split = worked questions in pack` (and all coverage rows are accounted for: worked + practise-only + code-only). State the exact numbers.
 - [ ] **Numbers unchanged:** every number in the Calculation book appears verbatim in the Drill Pack — none recomputed or altered.
 - [ ] **Every wikilink resolves:** `source_pack`, every `Drill Pack Q{n}` Level heading link, every cross-book split link, and every pitfall source link points to an existing note and heading.
-- [ ] **Box layout:** every `###` question is followed by exactly one `> [!example]- Answer` box ending with a nested `[!success] Answer` box; no `[!check]` or `[!question]` callouts (LINT counts `[!question]-` as flashcards).
+- [ ] **Box layout:** every `###` question is followed by exactly one `> [!example]- Answer` box (Calculation: ending with a nested `[!success] Answer` box; Concepts: a `[!success]` verdict box when the question has a verdict); no `[!check]` or `[!question]` callouts (LINT counts `[!question]-` as flashcards).
 - [ ] **Calculation spacing:** one equation per math line, no `&& \text{Step}` column, no line that would run past a normal Obsidian pane (split long substitutions with `&=`).
 - [ ] **Sourced pitfalls only:** every `**⚠️ Common mistake**` line cites a source from the Drill Pack (sourced Pitfalls, lecturer tips, or `[!warning]` callout).
 - [ ] **Split questions paired:** every split question appears in both books under the same pack number and links to its other half.
