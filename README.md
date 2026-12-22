@@ -127,7 +127,7 @@ If it doesn't auto-trigger, just say:
 
 The output is a single `.md` file dropped into your Obsidian vault. After delivery, the skill offers to extract atomic concept notes — say which ones (or `all` / `no`) to opt in per lecture.
 
-### All available modes (v1.12.2)
+### All available modes (v1.12.3)
 
 | Mode | Trigger phrases | What it does |
 |---|---|---|
