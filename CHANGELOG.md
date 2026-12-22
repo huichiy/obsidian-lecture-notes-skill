@@ -2,6 +2,15 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.12] — 2026-12-22 (answer books in collapsible boxes)
+
+### Changed
+- **ANSWER mode layout: one collapsible box per question.** The `**keyword**` / `↳` lines with a blank line between every point stretched a 7-step answer over a whole screen, and the Calculation book's `**Formula**` line packed three or four inline formulas joined by `·`, shrinking the fractions. Tested in Obsidian on the DM Test books (22 calculation questions):
+  - Each `###` question heading (kept outside, so the outline and heading links still work) is followed by one collapsed `> [!example]- Answer` box: the user works the question, then opens the box. The "Fold all headings and lists" tip is gone.
+  - Inside the box: nested `[!success] Answer` (final answer), `[!warning] Common mistake` and `[!tip] Lecturer tip` boxes; split-question cross-links as the box's last line.
+  - Calculation: `**Given**` (a table for contingency tables and grouped data) → one short block per `**Step n**` → Answer box. One equation per math line, long substitutions continued with `&=`, `\\[4pt]` row spacing, no `&& \text{Step n}` column (a first try with one aligned block per question and a step column ran off the pane), decisions as plain text, Apriori traces and rule lists as tables. Numbers still copied verbatim from the Drill Pack.
+- Self-check updated (box layout, calculation spacing); the "no callouts / no `$$` blocks" checks are gone for the Calculation book.
+
 ## [1.11] — 2026-12-20 (ANSWER mode)
 
 ### Added

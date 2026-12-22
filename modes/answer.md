@@ -27,21 +27,25 @@ Rewrite an existing Drill Pack into two exam-writing answer books — one for **
 
 ## Book structure
 
-### Layout — answers open, folding by headings
+### Layout — one collapsible box per question
 
 - **H1:** `# {SUBJECT} — Answer Book: Concepts ({scope})` and `# {SUBJECT} — Answer Book: Calculation ({scope})`.
-- **Opening callout:** a one-line `> [!info]` callout with the exam name and date (copied from the Drill Pack's header) and the self-test tip:
+- **Opening callout:** a one-line `> [!info]` callout with the exam name and date (copied from the Drill Pack's header) and how to use the boxes:
 
 ```markdown
-> [!info] **Test (30%)** · Tue 22 Dec 2026 · Cmd+P → 'Fold all headings and lists' hides every answer and leaves the questions; click a question's arrow to open one.
+> [!info] **Test (30%)** · Tue 22 Dec 2026 · Every answer is folded: work the question first, then click **▸ Answer** to check.
 ```
 
 - **Group by lecture or topic:** use `## {topic or lecture}` headings in the pack's lecture order (e.g. `## Lec 01 — Data Mining Concepts`, `## Lec 02 — Getting to Know Your Data`, …).
-- **One heading per question:** `### {n}. {question, shortened if long} *({Source ID})*`, numbered with the **Drill Pack's** question number `{n}` so the user can jump straight back to the pack.
-- **Answers open by default:** put the answer directly under the `###` heading. Never wrap answers in callouts (`[!check]`, `[!question]`, etc.) — Obsidian folds everything under a `###` heading automatically when the user folds headings.
-- **Split questions:** keep the same pack question number `{n}` in both books, make clear which half is shown, and add a one-line cross-link at the bottom of each half pointing to its counterpart in the other book:
-  - In Concepts: `↳ Working: [[{SUBJECT} - Answer Book (Calculation, {scope})#{n}. …|Calculation Q{n}]]`
-  - In Calculation: `↳ Exam answer / explanation: [[{SUBJECT} - Answer Book (Concepts, {scope})#{n}. …|Concepts Q{n}]]`
+- **One heading per question:** `### {n}. {question, shortened if long} *({Source ID})*`, numbered with the **Drill Pack's** question number `{n}` so the user can jump straight back to the pack. The heading stays outside the box, so the outline and heading links keep working.
+- **The answer sits in one collapsed box** right under the heading: `> [!example]- Answer`. The `-` keeps it folded, so the user tries the question first and clicks to check. Inside the box, an empty `>` line separates every block.
+- **Boxes nested inside the answer box** (`> > [!type] Title`):
+  - `> > [!success] Answer`: the final answer, always the last block before any links.
+  - `> > [!warning] Common mistake`: see "Common mistake" below.
+  - `> > [!tip] Lecturer tip`: advice from the lecturer (e.g. "Part C accepts your own words").
+- **Split questions:** keep the same pack question number `{n}` in both books, make clear which half is shown, and end the box with a one-line cross-link to its counterpart in the other book:
+  - In Concepts: `> Working: [[{SUBJECT} - Answer Book (Calculation, {scope})#{n}. …|Calculation Q{n}]]`
+  - In Calculation: `> Concept: [[{SUBJECT} - Answer Book (Concepts, {scope})#{n}. …|Concepts Q{n}]]`
   - Remember Obsidian strips `:` from heading anchors when resolving `#Heading` links; avoid colons in `###` question headings (or omit them in the link anchor).
 
 ### Concepts book format
@@ -70,54 +74,56 @@ Rules:
 
 ### Calculation book format
 
-Keep the exact exam-writing sequence: `**Given**` → `**Formula**` → `**Step n — {name}**` → `**Answer**`.
+Inside the box, keep the exam-writing sequence: `**Given**` → `**Step n — {name}**` blocks → `[!success] Answer` box. Tested in Obsidian: one long aligned block for the whole question ran off the right edge and left no breathing room, so every step gets its own short block.
 
 ```markdown
 ### 9. Variance and SD of 12 salaries *(Lec 02 slide 27)*
 
-**Given**
-↳ n = 12 · the slide treats it as a population → σ², divide by n
-
-**Formula**
-↳ $\sigma^2 = \dfrac{\sum (x - \mu)^2}{n}$
-
-**Step 1 — Mean**
-↳ $\mu = \dfrac{696}{12} = 58$
-
-**Step 2 — Sum of squared deviations**
-↳ $\sum (x - \mu)^2 = 4550$ (every term written out: [[DM - Drill Pack (Test)#Level 2 — One-formula calculations|Drill Pack Q9]])
-
-**Step 3 — Variance**
-↳ $\sigma^2 = \dfrac{4550}{12} = 379.17$
-
-**Step 4 — SD**
-↳ $\sigma = \sqrt{379.17} = 19.47$
-
-**Answer**
-↳ σ² = 379.17, σ = 19.47 (thousand dollars, 2 d.p.)
+> [!example]- Answer
+> **Given:** $n = 12$ salaries (in \$000) · slide treats it as a population ($\sigma^2$) → divide by $n$
+>
+> **Step 1 — Mean**
+>
+> $$\mu = \frac{\sum x_i}{n} = \frac{696}{12} = 58$$
+>
+> **Step 3 — Variance**
+>
+> $$
+> \begin{aligned}
+> \sigma^2 &= \frac{\sum x_i^2}{n} - \mu^2 \\[4pt]
+> &= \frac{44918}{12} - 58^2 = 3743.167 - 3364 = 379.17
+> \end{aligned}
+> $$
+>
+> > [!success] Answer
+> > $\sigma^2 = 379.17$ $(\$000)^2$, $\sigma = 19.47$ (\$000, 2 d.p.)
 ```
 
 Rules:
 
-- **Follow the sequence:** `**Given**` → `**Formula**` (symbols) → `**Step n — {name}**` → `**Answer**` (with unit and rounding).
+- **Given:** one line (`**Given:** …`) or a short bullet list. Use a table when the data is a table: contingency tables with row and column totals, grouped-frequency intervals, several datasets side by side.
+- **One block per step.** `**Step n — {name}**` (with its rounding in brackets when it has one), an empty `>` line, then the math. A step with one short equation is a single-line `$$…$$`; a step with several equations is a `$$\begin{aligned} … \end{aligned}$$` block.
+- **One equation per line.** Never join two equations with "vs", commas or `\quad` on one line: give each its own line. When the formula plus substitution is long, write the formula on one line and continue the substitution on the next with `&= …`; a sum of four fractions splits two and two (`&\quad + …`).
+- **Leave room:** `\\[4pt]` between lines of an aligned block, `\\[8pt]` between two different quantities in the same block. No step labels inside the math (no `&& \text{Step n}` column): that column is what pushed lines off the edge.
+- **Decisions and comparisons are plain text**, not math: `$df = 1$; $55.56 > 3.841$ → reject $H_0$`.
+- **Traces are tables:** Apriori levels (candidates, kept, dropped), rule lists with support and confidence, boundary choices.
 - **Keep every method-mark substitution**, with the operation as written (`12 - 1` stays `12 - 1` before it becomes `11`; `75 - 35` stays `75 - 35` before it becomes `40`).
-- **Shorten only long term-by-term sums:** give the total and link back to the Drill Pack for the full write-out.
-- **Inline math only:** use `$…$` (with `\dfrac` for readable fractions), never `$$` display blocks.
+- **Shorten only long term-by-term sums:** give the total and link back to the Drill Pack for the full write-out, as a plain line inside the box.
 - **Copy numbers verbatim from the pack.** Never recompute, re-round, or change any number from the Drill Pack.
 - **Link to the pack's Level heading, not the question line.** Questions in the Drill Pack are bold lines (`**9. …**`), not headings, so Obsidian cannot link to them directly. Link to the `## Level …` heading that contains the question, aliased as `Drill Pack Q{n}`: `[[{SUBJECT} - Drill Pack ({scope})#Level 2 — One-formula calculations|Drill Pack Q9]]`.
 
-### Common mistake line (`⚠️`, both books)
+### Common mistake box (both books)
 
-Add a `**⚠️ Common mistake**` block under a question **only** when the Drill Pack's sourced Pitfalls section, the lecturer's tips, or a `[!warning]` callout in the pack explicitly names that mistake for that question or its concept. Copy the mistake and its source label:
+Add a nested `> > [!warning] Common mistake` box **only** when the Drill Pack's sourced Pitfalls section, the lecturer's tips, or a `[!warning]` callout in the pack explicitly names that mistake for that question or its concept. Copy the mistake and its source label:
 
 ```markdown
-**⚠️ Common mistake**
-↳ "43% (i.e. 3 transactions)" isn't exact (3/7 = 42.86%) — state in one line that you use count ≥ 3 ([[DM Lab 05 — Association Rule Mining]] warning)
+> > [!warning] Common mistake
+> > "43% (i.e. 3 transactions)" isn't exact (3/7 = 42.86%) — state in one line that you use count ≥ 3 ([[DM Lab 05 — Association Rule Mining]] warning)
 ```
 
-No source in the pack → no `**⚠️ Common mistake**` line. Never infer or invent pitfalls.
+No source in the pack → no Common mistake box. Never infer or invent pitfalls.
 
-A lecturer tip that is advice rather than a mistake (e.g. "Part C accepts your own words") goes under `**💡 Lecturer tip**` instead, with the same `↳` line and source label.
+A lecturer tip that is advice rather than a mistake (e.g. "Part C accepts your own words") goes in a nested `> > [!tip] Lecturer tip` box instead, with the same source label.
 
 ### Closing line (each book)
 
@@ -172,7 +178,8 @@ tags:
 - [ ] **Counts reconcile:** `concepts + calculation − split = worked questions in pack` (and all coverage rows are accounted for: worked + practise-only + code-only). State the exact numbers.
 - [ ] **Numbers unchanged:** every number in the Calculation book appears verbatim in the Drill Pack — none recomputed or altered.
 - [ ] **Every wikilink resolves:** `source_pack`, every `Drill Pack Q{n}` Level heading link, every cross-book split link, and every pitfall source link points to an existing note and heading.
-- [ ] **Clean formatting:** no `[!check]` or `[!question]` callouts, no `$$` display math blocks in either book; no tables and no Mermaid diagrams in the Concepts book.
+- [ ] **Box layout:** every `###` question is followed by exactly one `> [!example]- Answer` box ending with a nested `[!success] Answer` box; no `[!check]` or `[!question]` callouts (LINT counts `[!question]-` as flashcards).
+- [ ] **Calculation spacing:** one equation per math line, no `&& \text{Step}` column, no line that would run past a normal Obsidian pane (split long substitutions with `&=`).
 - [ ] **Sourced pitfalls only:** every `**⚠️ Common mistake**` line cites a source from the Drill Pack (sourced Pitfalls, lecturer tips, or `[!warning]` callout).
 - [ ] **Split questions paired:** every split question appears in both books under the same pack number and links to its other half.
 
