@@ -21,6 +21,7 @@ All notable changes to the lecture-notes skill. Format roughly follows [Keep a C
 
 ### Docs
 - README: broken "Modes table" link, vault structure from before v1.7, requirements (Python 3, `pdftoppm`), diagram examples that contradicted the decision table. Workflow image: text updated from v1.3.
+- README: the workflow image is redrawn as a flow diagram, one in English and one in Chinese, with text large enough to read at README width. The old one is in `examples/archive/`.
 - `docs/`: removed the `recommended` reply GENERATE never had, and the claim that the MOC is never updated.
 - `examples/`: concept headings in the sample note are `###`, as the rules say; the box-plot diagram's outlier limits were wrong (`1.5 × upper quartile` → `Q3 + 1.5 × IQR`); `vault-CLAUDE.md` drops two retired conventions.
 

@@ -1,6 +1,8 @@
 # Obsidian Lecture Notes Skill
 
-![Workflow](examples/workflow.png)
+![How the skill works: a lecture file becomes Obsidian notes, then one phrase each gives a mind map, progress table, revision pack, drill pack and answer books](examples/workflow-en.png)
+
+中文版的图在 [中文简介](#中文简介)。
 
 > **从一份 PDF 到一学期的复习包** · *From one PDF to a semester of revision*
 
@@ -16,6 +18,8 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that
 ---
 
 ## 中文简介
+
+![这个 skill 怎么运作：课件变成 Obsidian 笔记，之后每说一句话多拿一样东西：思维导图、进度表、复习包、刷题本、答题本](examples/workflow-zh.png)
 
 ### 这是什么
 
@@ -41,9 +45,11 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that
 | **EXTRACT-ATOMIC** | 给旧 lecture 补 atomic 概念卡，不重跑 PDF | "extract atomic" / "补 atomic" |
 | **STATUS** | 只读：看一科的笔记现在缺什么，告诉你下一步该说哪句话 | "DM 状态" / "help" |
 
-### 完整工作流看顶图
+### 上面那张图怎么看
 
-顶部那张图就是从「丢 PDF」到「考前复习」的完整路径——5 步主线 + 5 个分支。中英对照。
+从上往下看。每周丢一份课件，说「做笔记」，拿到一套 Obsidian 笔记。之后每说一句红色的话，就从这套笔记多拿一样东西。虚线框是你提供的，实线框是你拿到的。
+
+图里没画 EXTRACT-ATOMIC：它只用来给旧笔记补概念卡，平时用不到。
 
 ### 5 分钟上手
 
@@ -305,7 +311,9 @@ obsidian-lecture-notes-skill/
 │   ├── sample-atomic-concept.md          ← real atomic note (Box Plot)
 │   ├── sample-canvas.canvas              ← Mind Map structure illustrated
 │   ├── vault-CLAUDE.md                   ← sample CLAUDE.md for your own vault
-│   └── workflow.html / workflow.png      ← source and render of the image above
+│   ├── workflow-en.html / .png           ← source and render of the English diagram above
+│   ├── workflow-zh.html / .png           ← same diagram in Chinese
+│   └── archive/                          ← the previous workflow image
 ├── docs/
 │   ├── workflow.md                       ← 5-stage study cycle, mode usage
 │   ├── design-rationale.md               ← why router + modes, why content-type rules, etc.

@@ -10,7 +10,9 @@ Sample outputs from the lecture-notes skill, used to illustrate what each mode p
 | `sample-atomic-concept.md` | GENERATE atomic-extraction step | A `type: concept` atomic note for "Box Plot" — short definition, single diagram, `parent:` pointing back to the lecture, `Mentioned in` + `Related concepts` backlinks. |
 | `sample-canvas.canvas` | CANVAS (Mind Map) | A small Mind Map: root → topic → lecture → concept text cards with short descriptions, and the Confident / Weak / Notes zones. Real output has the same shape, just more branches. |
 | `vault-CLAUDE.md` | — | A sample `CLAUDE.md` for the vault itself (not the skill): subjects, naming, folders to leave alone. |
-| `workflow.html` / `workflow.png` | — | Source and render of the README's workflow image. |
+| `workflow-en.html` / `workflow-en.png` | — | Source and render of the README's workflow diagram (English). |
+| `workflow-zh.html` / `workflow-zh.png` | — | The same diagram in Chinese. Change both when a mode or trigger phrase changes. |
+| `archive/` | — | The workflow image used up to v1.12.4, replaced 2026-12-23. |
 
 ## What's NOT in here
 
