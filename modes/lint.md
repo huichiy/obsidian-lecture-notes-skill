@@ -61,14 +61,13 @@ Run **all 16** unless the user disables specific ones with flags (`--no-naming`,
   3. Vault root `.pdf-txt/{source-stem}.txt`
 - If no source text is found → **skip the banner comparison for this file** with note `"C5 banner check skipped: no source text found at expected paths"`.
 - If the source text is found:
-  1. Extract all-caps body banners using the regexes:
-     - `^[A-Z][A-Z\s\-/():,]{4,}$`
-     - `^([A-Z]\s){2,}[A-Z]$`
+  1. List the body banners: **each slide's title, in any letter case**. `pdftotext` output starts every slide after a form feed (`\f`), so the title is the slide's first non-blank line, plus the next line when the title wraps. Count repeated "cont." titles once, and leave out slides with no lecture content (deck title, outline, section divider, references, end of lecture). Where the text has no form feeds, use all-caps lines (`^[A-Z][A-Z\s\-/():,]{4,}$`) and numbered headings.
   2. Extract all `### 🧩 [[...]]` subtopic headings from the note.
-  3. Normalize both sets (case-insensitive, whitespace-collapsed, punctuation-stripped) and diff.
-  4. For each body banner with **no matching subtopic** in the note:
-     - If the banner appears in the coverage record's `body-only-skipped:`, `merged:` or `split:`, that's an explicit decision — don't flag.
-     - Otherwise, flag as **"possible silent drop — section in PDF body has no matching `### 🧩` heading in the note"** with the banner name and source-text line number.
+  3. Normalize both sets (case-insensitive, all spaces and punctuation removed, because extractors split letters: `P RO C E S S`) and diff.
+  4. Settle every banner with **no matching subtopic**. One concept block usually covers several slides, so a missing heading alone is not a drop:
+     - The coverage record lists it in `body-only-skipped:`, `merged:` or `split:` (shortened wording counts) → an explicit decision, don't flag.
+     - Otherwise read that slide's text and search the note for its content (key terms, figures, examples). Covered under another heading → don't flag.
+     - Content absent, or only named in passing → flag as **"possible silent drop — slide content is not in the note"** with the banner name and source-text line number.
 
 ### 🟡 Important — degrade quality but don't break anything
 
