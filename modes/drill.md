@@ -124,7 +124,13 @@ Group in **Levels**, easiest to hardest (`## Level 1 — MCQ warm-up`, `## Level
 Rules:
 
 - **Heading:** `**n. [Source ID] Short title**` + marks in italics when known. The source ID is the inventory ID.
-- **Question retyped in full**, tables included. No screenshots: an image added to the vault needs a vault-unique name, and the question must stay searchable. If the question depends on a figure you can't retype (a histogram, a boxplot), describe what the figure shows in one line and say it is described, not copied.
+- **Question retyped in full**, tables included, so it stays searchable. A table the question gives (a dataset, a contingency table) is retyped as a markdown table, never left as "see slide N".
+- **A question that needs a figure shows the figure.** A histogram, boxplot, scatter plot, heatmap, tree or diagram the question asks you to read goes in as an image right under the question, followed by a caption line `*Figure: {source}*`. A one-line description is not enough: the user then has to dig the slide out to answer. Tested on DM Test: the answer-book PDF had no figures and the user had to flip back to the slides. Where the image comes from, in this order:
+  1. **The source PDF page:** `pdftoppm -f N -l N -r 150 -png -singlefile {file}.pdf {out}`, then crop to the question, figure and options, and blank out slide decoration (logo, side stripes, page number) without covering text. Check the crop by looking at it.
+  2. **A notebook output:** decode the `image/png` output of the cell the question names. First rerun the notebook's current code (in the agent tool env) and compare: a saved output can be stale. If the numbers differ, use the regenerated plot.
+  3. **No saved output** (the tutorial asks you to plot it): run the tutorial's own code on its own data and caption it `(regenerated from {notebook} code)`.
+
+  Name it after its source, e.g. `{SUBJECT} Lec 02 slide 28 histogram.png` or `{SUBJECT} Tutorial 2 Task 8 heatmap.png`. Save it to `Revision/media/` after checking the name is unused anywhere in the vault, and embed it with a width: `![[name.png|440]]` (about 400–560). Before saving, check that every number the solution reads off the figure matches the figure.
 - **Solution in a collapsed `> [!check]-` callout.** The `-` keeps it closed, so the user tries first. Never `[!question]-`: LINT counts those as flashcards.
 - **Walk the SOP step codes in order.** Each step is a bold label `**C3 — {what it computes}**`. A step the question doesn't need is written and marked: `**C1 — skip** (counts are given)`. This is what trains the method.
 - **Full working for every calculation.** A skipped step costs method marks, and a number that appears from nowhere can't be checked:

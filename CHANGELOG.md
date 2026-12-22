@@ -2,6 +2,14 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.12.2] — 2026-12-22 (figures shown, not described)
+
+### Changed
+- **DRILL and ANSWER: a question that needs a figure shows the figure.** Before, DRILL retyped questions as text with no screenshots, so a figure became a one-line description ("min 0, Q1 35, …"). The answer books listed only the question heading, so the DM Test PDFs had no histogram, boxplot or heatmap, and the user had to flip back to the slides. Now:
+  - DRILL embeds the figure under the question (`![[name.png|440]]` + `*Figure: {source}*`). It comes from the source PDF page (pdftoppm, cropped to the question, slide decoration blanked), else from a notebook output (rerun first: a saved output can be stale), else from the tutorial's own code regenerated, and is captioned as regenerated. Given data tables are retyped as markdown tables.
+  - ANSWER copies each question's figures, given tables and the MCQ options named by letter under the `###` heading, outside the box. The self-check now asks that every figure is embedded and matches the numbers the answer reads off it.
+  - Validated on DM Test: 5 figures (Lec 02 slides 28, 41; Tutorial 2 Tasks 5, 8; Tutorial 3 §11) and 2 given tables (Lec 02 slide 65, Lec 04 slide 47). The saved Task 8 heatmap in the notebook was stale (|r| ≤ 0.04 against −0.10 from the current code), so both Tutorial 2 plots were regenerated.
+
 ## [1.12.1] — 2026-12-22 (scenario template and code in the Concepts book)
 
 ### Added
