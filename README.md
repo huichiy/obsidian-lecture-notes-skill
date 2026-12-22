@@ -1,70 +1,16 @@
 # Obsidian Lecture Notes Skill
 
+**English** · [中文说明在下面](#中文简介)
+
 ![How the skill works: a lecture file becomes Obsidian notes, then one phrase each gives a mind map, progress table, revision pack, drill pack and answer books](examples/workflow-en.png)
 
-中文版的图在 [中文简介](#中文简介)。
-
-> **从一份 PDF 到一学期的复习包** · *From one PDF to a semester of revision*
+**How to read the diagram:** go from top to bottom. Each week, drop in a lecture file, say "make notes", and get a set of Obsidian notes. After that, each phrase in red gets you one more thing made from those notes. Dashed boxes are what you provide; solid boxes are what you get.
 
 A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview) that turns raw lecture material (PDFs, slide decks, screenshots, or pasted text) into structured Obsidian notes — with Mermaid diagrams, wikilinks for Graph View, YAML frontmatter, flashcards, and a cheat sheet. Built for university students who use Claude + Obsidian as their study stack.
 
-一个 [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview)，把生 lecture 材料（PDF / PPT / 截图 / 纯文字）转成结构化 Obsidian 笔记 —— 内含 Mermaid 图、Graph View 用的 wikilink、YAML frontmatter、闪卡、cheat sheet。为把 Claude + Obsidian 当作学习工具的大学生设计。
-
-**Jump to / 直达**：[中文简介](#中文简介) · [Why this exists](#why-this-exists) · [Installation](#installation) · [Modes table](#all-available-modes) · [Workflow](docs/workflow.md)
+**Jump to:** [Why this exists](#why-this-exists) · [Installation](#installation) · [Modes table](#all-available-modes) · [Workflow](docs/workflow.md)
 
 📁 **See [`examples/`](examples/) for sample outputs · [`docs/`](docs/) for workflow & design rationale · [`CHANGELOG.md`](CHANGELOG.md) for version history.**
-📁 **样例见 [`examples/`](examples/) · 工作流与设计依据见 [`docs/`](docs/) · 版本历史见 [`CHANGELOG.md`](CHANGELOG.md)。**
-
----
-
-## 中文简介
-
-![这个 skill 怎么运作：课件变成 Obsidian 笔记，之后每说一句话多拿一样东西：思维导图、进度表、复习包、刷题本、答题本](examples/workflow-zh.png)
-
-### 这是什么
-
-把大学课件（PDF / PPT / 讲义截图）一键转成 **复习导向** 的 Obsidian 笔记的 Claude Code skill。不是「把 slides 粘到 Obsidian」的那种自动化，而是会自动做以下事：
-
-- 按概念拆成 **6 块结构**：plain-English intro → 自动选型的 Mermaid 图 → 紧凑 table → 记忆钩 → 考点 bullets → worked example
-- 自动按概念类型选 **最合适的 diagram**（流程类选 flowchart、对象状态变化选 stateDiagram、流派比较选对比表，等等——15+ 种 diagram 决策表）
-- 大量打 `[[wikilink]]`——Graph View 里出现次数多的概念**自动变大**，就是免费的「考点预测」
-- YAML frontmatter 完整，**Obsidian Bases / Dataview 直接能查**
-- 末尾自带 **闪卡 + cheat sheet + self-test**
-
-### 九个 mode 一句话讲完
-
-| Mode | 一句话 | 触发词 |
-|---|---|---|
-| **GENERATE** | 丢 PDF → 拿到一份完整 lecture 笔记 | 丢文件 / "做笔记" / "make notes" |
-| **LINT** | 16 项 health check + 一键 fix | "lint DSF" / "检查我的笔记" |
-| **CANVAS** | 整个科目一张思维导图 canvas（纯文字卡片 + 短描述，不卡顿） | "canvas DSF" / "mind map DSF" |
-| **REVISION** | 多个 lecture 合成一份考前复习包，含概念关联（引原句）和按你没把握的概念排的学习路径 | "复习包 Lec 03-06" / "DM 学习路径" |
-| **DRILL** | 从历年题 / tutorial / 课上题做一份考前刷题本（题型频次 + 解题 SOP + 折叠详解） | "DM 刷题本" / "drill DM" / "past year" |
-| **ANSWER** | 把已有刷题本改写成考场答题本，拆成概念本和计算本，每题答案收在可折叠框里，先答再点开对照 | "DM 答题本" / "answer book" / "考场写法" |
-| **TRACKER** | Obsidian Bases 数据库视图，看 semester 进度 | "tracker DSF" / "进度表" |
-| **EXTRACT-ATOMIC** | 给旧 lecture 补 atomic 概念卡，不重跑 PDF | "extract atomic" / "补 atomic" |
-| **STATUS** | 只读：看一科的笔记现在缺什么，告诉你下一步该说哪句话 | "DM 状态" / "help" |
-
-### 上面那张图怎么看
-
-从上往下看。每周丢一份课件，说「做笔记」，拿到一套 Obsidian 笔记。之后每说一句红色的话，就从这套笔记多拿一样东西。虚线框是你提供的，实线框是你拿到的。
-
-图里没画 EXTRACT-ATOMIC：它只用来给旧笔记补概念卡，平时用不到。
-
-### 5 分钟上手
-
-1. 装 [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) 和 [Obsidian](https://obsidian.md)
-2. `git clone` 这个 repo 到 `~/.claude/skills/lecture-notes/`（见 [Installation](#installation)）
-3. 在 Claude Code 里丢一份 lecture PDF + 说「做笔记」
-4. 跟着 skill 的两个 confirm 问题答完，笔记落进 vault
-5. 装 [Advanced Canvas](https://github.com/Developer-Mike/obsidian-advanced-canvas) 和 [Bases](https://help.obsidian.md/bases)（Obsidian 1.9+ 内置）插件，体验完整
-
-### 为什么 worth 装
-
-- **跨学科通用**——CS / 文科 / 医学 / 法律都能用，触发的是「内容类型」规则，不是「科目」规则
-- **opt-in 不污染 vault**——atomic 概念卡不会自动生成 500 个 stub，每次问你要哪些
-- **MOC 自动加行**——生成 lecture 后会主动问你要不要把这一行加进 `{SUBJECT} - MOC.md`，给你看 diff preview
-- **支持中英文 trigger**——「做笔记」「复习包」「检查」都能触发对应 mode
 
 ---
 
@@ -355,3 +301,58 @@ Issues and PRs welcome. If you fork this for your own subjects, feel free to sha
 ## License
 
 MIT
+
+---
+
+## 中文简介
+
+[↑ Back to English](#obsidian-lecture-notes-skill)
+
+![这个 skill 怎么运作：课件变成 Obsidian 笔记，之后每说一句话多拿一样东西：思维导图、进度表、复习包、刷题本、答题本](examples/workflow-zh.png)
+
+**怎么看这张图**：从上往下看。每周丢一份课件，说「做笔记」，拿到一套 Obsidian 笔记。之后每说一句红色的话，就从这套笔记多拿一样东西。虚线框是你提供的，实线框是你拿到的。
+
+一个 [Claude Code skill](https://docs.claude.com/en/docs/claude-code/overview)，把生 lecture 材料（PDF / PPT / 截图 / 纯文字）转成结构化 Obsidian 笔记 —— 内含 Mermaid 图、Graph View 用的 wikilink、YAML frontmatter、闪卡、cheat sheet。为把 Claude + Obsidian 当作学习工具的大学生设计。
+
+📁 **样例见 [`examples/`](examples/) · 工作流与设计依据见 [`docs/`](docs/) · 版本历史见 [`CHANGELOG.md`](CHANGELOG.md)。**
+
+### 这是什么
+
+把大学课件（PDF / PPT / 讲义截图）一键转成 **复习导向** 的 Obsidian 笔记的 Claude Code skill。不是「把 slides 粘到 Obsidian」的那种自动化，而是会自动做以下事：
+
+- 按概念拆成 **6 块结构**：plain-English intro → 自动选型的 Mermaid 图 → 紧凑 table → 记忆钩 → 考点 bullets → worked example
+- 自动按概念类型选 **最合适的 diagram**（流程类选 flowchart、对象状态变化选 stateDiagram、流派比较选对比表，等等——15+ 种 diagram 决策表）
+- 大量打 `[[wikilink]]`——Graph View 里出现次数多的概念**自动变大**，就是免费的「考点预测」
+- YAML frontmatter 完整，**Obsidian Bases / Dataview 直接能查**
+- 末尾自带 **闪卡 + cheat sheet + self-test**
+
+### 九个 mode 一句话讲完
+
+| Mode | 一句话 | 触发词 |
+|---|---|---|
+| **GENERATE** | 丢 PDF → 拿到一份完整 lecture 笔记 | 丢文件 / "做笔记" / "make notes" |
+| **LINT** | 16 项 health check + 一键 fix | "lint DSF" / "检查我的笔记" |
+| **CANVAS** | 整个科目一张思维导图 canvas（纯文字卡片 + 短描述，不卡顿） | "canvas DSF" / "mind map DSF" |
+| **REVISION** | 多个 lecture 合成一份考前复习包，含概念关联（引原句）和按你没把握的概念排的学习路径 | "复习包 Lec 03-06" / "DM 学习路径" |
+| **DRILL** | 从历年题 / tutorial / 课上题做一份考前刷题本（题型频次 + 解题 SOP + 折叠详解） | "DM 刷题本" / "drill DM" / "past year" |
+| **ANSWER** | 把已有刷题本改写成考场答题本，拆成概念本和计算本，每题答案收在可折叠框里，先答再点开对照 | "DM 答题本" / "answer book" / "考场写法" |
+| **TRACKER** | Obsidian Bases 数据库视图，看 semester 进度 | "tracker DSF" / "进度表" |
+| **EXTRACT-ATOMIC** | 给旧 lecture 补 atomic 概念卡，不重跑 PDF | "extract atomic" / "补 atomic" |
+| **STATUS** | 只读：看一科的笔记现在缺什么，告诉你下一步该说哪句话 | "DM 状态" / "help" |
+
+图里没画 EXTRACT-ATOMIC：它只用来给旧笔记补概念卡，平时用不到。
+
+### 5 分钟上手
+
+1. 装 [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) 和 [Obsidian](https://obsidian.md)
+2. `git clone` 这个 repo 到 `~/.claude/skills/lecture-notes/`（见 [Installation](#installation)）
+3. 在 Claude Code 里丢一份 lecture PDF + 说「做笔记」
+4. 跟着 skill 的两个 confirm 问题答完，笔记落进 vault
+5. 装 [Advanced Canvas](https://github.com/Developer-Mike/obsidian-advanced-canvas) 和 [Bases](https://help.obsidian.md/bases)（Obsidian 1.9+ 内置）插件，体验完整
+
+### 为什么 worth 装
+
+- **跨学科通用**——CS / 文科 / 医学 / 法律都能用，触发的是「内容类型」规则，不是「科目」规则
+- **opt-in 不污染 vault**——atomic 概念卡不会自动生成 500 个 stub，每次问你要哪些
+- **MOC 自动加行**——生成 lecture 后会主动问你要不要把这一行加进 `{SUBJECT} - MOC.md`，给你看 diff preview
+- **支持中英文 trigger**——「做笔记」「复习包」「检查」都能触发对应 mode
