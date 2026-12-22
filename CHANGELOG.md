@@ -2,6 +2,14 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.12.1] — 2026-12-22 (scenario template and code in the Concepts book)
+
+### Added
+- **ANSWER mode: scenario template and code section in the Concepts book.** Before, the pack's `Code to recognise` table and its scenario SOP stayed only in the Drill Pack, so the answer books had nothing on the code questions and no template for an unseen Part C scenario. Now:
+  - `## {Part} — {scenario type}`: a template question whose box holds the scenario SOP as `Step | What to write`, the Variations line and the lecturer's tip, followed by the pack's worked scenario questions (moved, headings unchanged).
+  - `## Code to recognise`: the pack's code table split into 5–8 purpose groups (`### C{n}. {purpose} — {call names}`), rows copied verbatim, sourced Common mistake boxes where a lab warning names the call.
+  - Validated on DM Test: SOP D + Q42, Q43 under "Part C — KDD scenario"; 24 code calls in 7 groups, every row placed once.
+
 ## [1.12] — 2026-12-22 (answer books in collapsible boxes)
 
 ### Changed

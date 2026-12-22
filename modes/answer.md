@@ -22,8 +22,8 @@ Rewrite an existing Drill Pack into two exam-writing answer books — one for **
    - **Calculation**: the question computes numbers (statistics, distances, normalization, χ², covariance, Apriori counts, rules, lift, Kulc/IR, numeric binning, etc.).
    - **Concepts**: MCQ, define, explain, compare, process, structured discussion, or scenario questions.
    - **Split (both):** when a question has both a calculation part and a concept/MCQ/explanation part (for example, compute a boxplot fence or a ratio and pick an MCQ option or explain why a dataset is imbalanced), put each half in its own book, keep the same pack question number in both, and link each half to the other.
-3. **Skip non-worked items and count them.** Questions that appear only in the pack's coverage table as `Practise` (not worked in the Levels) and everything in `Code to recognise` are not included in either book. Count them for the confirmation line and closing line.
-4. **Confirm in one line:** *"Building DM Answer Books (Test): 24 concept, 22 calculation, 3 split, 10 practise-only skipped."* (Use the actual counts for the run; also note code-only items if the pack has a Code to recognise section.)
+3. **Skip practise-only items and count them.** Questions that appear only in the pack's coverage table as `Practise` (not worked in the Levels) are not included in either book. The pack's scenario SOP and its `Code to recognise` table **are** included, in the Concepts book (see "Scenario template and code sections"). Count practise-only and code rows for the confirmation and closing lines.
+4. **Confirm in one line:** *"Building DM Answer Books (Test): 24 concept, 22 calculation, 3 split, 10 practise-only skipped."* (Use the actual counts for the run; also note the scenario template and how many code calls go into the code section.)
 
 ## Book structure
 
@@ -71,6 +71,13 @@ Rules:
 - **Preserve official wording.** Copy technical terms, keywords, and phrasing from the Drill Pack's solution (which quotes the official answer or slides); never paraphrase a technical term away. Joining two of the pack's lines into one table cell is fine; rewording them is not.
 - **No Mermaid diagrams and no `$$` blocks** in the Concepts book; inline `$…$` is fine.
 - **MCQ questions:** success box `Answer (X) {option text}` with why it is right, then a `Why not` table for the eliminations the pack gives.
+
+### Scenario template and code sections (Concepts book)
+
+Added after the DM Test run: the user asked "what about the code part, and the scenario?" Both were in the Drill Pack but not in the books.
+
+- **Scenario template.** If the pack has an SOP for a scenario part (e.g. "SOP D — KDD scenario (Part C)"), add a `## {Part} — {scenario type}` section at the end of the Concepts book. Its first question is `### {Part} template — answering any {scenario type} *(SOP {letter})*`, whose box holds the SOP as a `Step | What to write` table (copied from the pack), the pack's **Variations** line, and the lecturer's tip about that part in a nested `[!tip]` box. Move the pack's worked scenario questions (their `###` headings unchanged) under this section, after the template.
+- **Code section.** If the pack has a `Code to recognise` table, add a `## Code to recognise` section after it: a one-line `[!tip]` with the lecturer's code tip, then the calls grouped by purpose into 5–8 questions, `### C{n}. {purpose} — {call names}` (the heading lists the call names, so the user can say what each does before opening the box). Each box holds those rows of the pack's table **verbatim** (`Call | What it does | Seen in`). Every row goes into exactly one group. Add a nested `[!warning] Common mistake` box only for a pitfall the pack or a lab note's `[!warning]` ties to those calls. End the section with a source line linking to the pack's `Code to recognise` heading.
 
 ### Calculation book format
 
@@ -127,12 +134,12 @@ A lecturer tip that is advice rather than a mistake (e.g. "Part C accepts your o
 
 ### Closing line (each book)
 
-End each book with `---` and one line giving: how many questions are in this book, how many were split across both books, how many practise-only and code-only questions remain in the pack, and a wikilink back to the Drill Pack:
+End each book with `---` and one line giving: how many questions are in this book, how many were split across both books, whether the Concepts book carries the scenario template and code section (and how many coverage rows the code section covers), how many practise-only questions remain in the pack, and a wikilink back to the Drill Pack:
 
 ```markdown
 ---
 
-24 concept questions (4 split with Calculation); 10 practise-only and 13 code-only items stay in [[DM - Drill Pack (Test)]].
+24 concept questions (3 split with Calculation), plus the Part C template and the Code to recognise table (13 code-only coverage rows, 7 groups). 10 practise-only items stay in [[DM - Drill Pack (Test)]].
 ```
 
 ## Output
@@ -176,6 +183,7 @@ tags:
 ## Self-check before saving
 
 - [ ] **Counts reconcile:** `concepts + calculation − split = worked questions in pack` (and all coverage rows are accounted for: worked + practise-only + code-only). State the exact numbers.
+- [ ] **Code rows complete:** every row of the pack's `Code to recognise` table appears exactly once in the code section, unchanged.
 - [ ] **Numbers unchanged:** every number in the Calculation book appears verbatim in the Drill Pack — none recomputed or altered.
 - [ ] **Every wikilink resolves:** `source_pack`, every `Drill Pack Q{n}` Level heading link, every cross-book split link, and every pitfall source link points to an existing note and heading.
 - [ ] **Box layout:** every `###` question is followed by exactly one `> [!example]- Answer` box (Calculation: ending with a nested `[!success] Answer` box; Concepts: a `[!success]` verdict box when the question has a verdict); no `[!check]` or `[!question]` callouts (LINT counts `[!question]-` as flashcards).
