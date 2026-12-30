@@ -129,7 +129,7 @@ Repeat for every distinct concept:
 3. **Compact table** — `term | definition | example` or `attribute | value | why it matters`. Max ~8 rows; split if longer.
 4. **Memory hook** — mnemonic, analogy, or one-line "the trick is…". The line the user remembers in the exam.
 5. **Exam bullets** — 3-7 bullets phrased as exam answers. Match depth to mark allocation if implied (e.g., Pressman-style 1 mark ≈ 1 distinct point).
-6. **Worked example** — one full traced example. Algorithm → trace table. Formula → real numbers, with full working (Given → formula → substitution → result; see "Full working for every calculation" below). Historical event → cause/effect chain. Theory → concrete case.
+6. **Worked example** — one full traced example. Algorithm → trace table. Formula → real numbers in **one step table**, or **one box per step** when the steps produce matrices (see "Worked-example layout" below). Historical event → cause/effect chain. Theory → concrete case.
 
 ## Diagram decision table — single source of truth
 
@@ -236,50 +236,114 @@ Diagram choice is made fresh from the decision table based on the NEW lecture's 
 Detect from the lecture content. A single lecture may trigger several of these at once — apply each rule where its trigger appears. These are **content-type** rules, not subject-type rules; they apply across any discipline.
 
 **When content contains formulas / quantitative reasoning** (stats, physics, econ, ML, chemistry)
-- **One formula per `$$` block**, with a bold name line above it (`**Sample variance**`). A single chain of equalities ($\sigma^2 = … = …$) is one formula. Formulas placed side by side with `\qquad` / `\quad` run off the edge of a narrow Obsidian pane, so give each its own block.
+- **One formula per `$$` block** (outside worked examples, which follow their own layout below), with a bold name line above it (`**Sample variance**`). A single chain of equalities ($\sigma^2 = … = …$) is one formula. Formulas placed side by side with `\qquad` / `\quad` run off the edge of a narrow Obsidian pane, so give each its own block.
 - Every formula gets a variable legend below it: `where x = …, μ = …` for one or two variables, a bullet list (one variable per bullet) for three or more.
 - Worked examples use real numbers, not just symbols.
-- **Full working for every calculation.** A skipped step costs method marks, and a number that appears from nowhere can't be checked:
-  1. **Given first.** Start with a `**Given**` line: every number taken from the question with its symbol, plus the facts that decide the formula (`n = 12`; the question says "sample" → divide by $n - 1$).
+- **Use the lecturer's formula.** Before writing any calculation, check how the slides (and the labs / tutorials, if the vault has them) compute it, and use that version. Two formulas can give the same answer and only one is what the marker expects: $s^2 = \frac{1}{n-1}\left[\sum x^2 - \frac{(\sum x)^2}{n}\right]$ and $\frac{\sum (x - \bar{x})^2}{n-1}$ are both right, but the note uses the one on the slide. Check the divisor too ($n$ or $n - 1$). When the slides show no formula, use the standard one.
+- **Full working for every calculation.** A skipped step costs method marks, and a number that appears from nowhere can't be checked. These rules hold in every layout (worked examples: the step table or the step boxes below; self-test answers: step blocks, see "Self-test"):
+  1. **Given first.** Start with a `**Given**` line: every number taken from the question with its symbol, plus the facts that decide the formula (`n = 12`; the question says "sample" → divide by $n - 1$). In the step-box layout the question box is the Given.
   2. **Formula in symbols, then substitute.** Substitute the given numbers keeping the operation as written, and simplify on the next step: $\frac{4550}{12 - 1}$, then $= \frac{4550}{11}$. Never jump straight to 11.
-  3. **Write out every term of a sum or product**, then every term's value, then the total. No `…`, `\dots`, `\ldots` or `\cdots` in a line that has numbers (a symbol-only definition such as $i = 1, \dots, N$ is fine). A long sum goes in one `\begin{aligned}` block, about four terms per line, so it doesn't run off a narrow pane.
+  3. **Write out every term of a sum or product**, then every term's value, then the total. No `…`, `\dots`, `\ldots` or `\cdots` in a line that has numbers (a symbol-only definition such as $i = 1, \dots, N$ is fine). A long sum (more than four terms) goes in a folded table in a worked example, or in one `\begin{aligned}` block, about four terms per line, in a self-test answer, so it doesn't run off a narrow pane.
   4. **Result** with its unit and the rounding used (e.g. "2 d.p.").
 - Distinguish **what** (definition) / **why** (intuition) / **how** (computation steps) / **when** (use case).
 
-**Full working — example**
+**Worked-example layout (block 6)**
 
-**Given** x = 30, 36, 47, 50, 52, 52, 56, 60, 63, 70, 70, 110 · n = 12 · the question says "sample" → s², divide by n − 1
+Everything below goes under the block's own `6. **Worked example**: {name, slide}` line.
 
-**Step 1 — Mean**
+Pick by what a step produces:
 
-$$
-\bar{x} = \frac{30 + 36 + 47 + 50 + 52 + 52 + 56 + 60 + 63 + 70 + 70 + 110}{12} = \frac{696}{12} = 58
-$$
+| Each step produces | Layout |
+|---|---|
+| One number (mean → SS → variance → SD; a hypothesis test) | **Step table** |
+| A whole matrix or vector (normal equation, PCA, 3 × 3 inverse) | **One box per step** |
 
-**Step 2 — Sum of squared deviations**
+**Layout 1: step table**
 
-$$
-\begin{aligned}
-\sum (x - \bar{x})^2 &= (30-58)^2 + (36-58)^2 + (47-58)^2 + (50-58)^2 \\
-&+ (52-58)^2 + (52-58)^2 + (56-58)^2 + (60-58)^2 \\
-&+ (63-58)^2 + (70-58)^2 + (70-58)^2 + (110-58)^2 \\
-&= 784 + 484 + 121 + 64 + 36 + 36 \\
-&+ 4 + 4 + 25 + 144 + 144 + 2704 \\
-&= 4550
-\end{aligned}
-$$
+Question box → `**Given:**` line → one table `Step | Working | Result` → folded table for long sums → answer box. Centred `$$` blocks step after step were tested on STAT Lec 07 and rejected as hard to read: the eye has to jump between labels and formulas.
 
-**Step 3 — Variance**
+````markdown
+> [!question] Question
+> Salaries of a sample of 12 staff (thousand dollars): 30, 36, 47, 50, 52, 52, 56, 60, 63, 70, 70, 110
+> Find the variance and the standard deviation.
 
-$$
-s^2 = \frac{\sum (x - \bar{x})^2}{n - 1} = \frac{4550}{12 - 1} = \frac{4550}{11} = 413.64
-$$
+**Given:** n = 12 · sample → divide by n − 1
 
-**Step 4 — Standard deviation** (2 d.p.)
+| Step | Working | Result |
+|---|---|---|
+| 1 Sum of x | $\sum x$ (table below) | **696** |
+| 2 Sum of x² | $\sum x^2$ (table below) | **44918** |
+| 3 Variance | $s^2 = \frac{1}{n-1}\left[\sum x^2 - \frac{(\sum x)^2}{n}\right] = \frac{44918 - \frac{696^2}{12}}{12-1} = \frac{44918 - 40368}{11} = \frac{4550}{11}$ | **413.64** |
+| 4 Standard deviation | $s = \sqrt{413.64}$ | **20.34** |
 
-$$
-s = \sqrt{413.64} = 20.34
-$$
+> [!note]- Where 696 and 44918 come from
+>
+> | x | x² |
+> |---|---|
+> | 30 | 900 |
+> | 36 | 1296 |
+> | 47 | 2209 |
+> | 50 | 2500 |
+> | 52 | 2704 |
+> | 52 | 2704 |
+> | 56 | 3136 |
+> | 60 | 3600 |
+> | 63 | 3969 |
+> | 70 | 4900 |
+> | 70 | 4900 |
+> | 110 | 12100 |
+> | **Σ = 696** | **Σ = 44918** |
+
+> [!success] Answer: s² = 413.64, s = 20.34 (thousand dollars)
+> One sentence on what it means. If the slide's answer differs by rounding, say so here.
+````
+
+- One calculation per row (two eigenvalues = two rows): symbol formula, then substitution, in inline `$…$` with `\frac`; the result in bold in the last column. No `$$` blocks inside the example.
+- No `|` inside a table cell: write P(A given B) in words or use `\mid`; write absolute values with `\lvert … \rvert`.
+- Leave a blank line after every table, or the next sentence becomes a table cell.
+- Hypothesis tests: the lecturer's steps are the rows (hypotheses, critical value, statistic, decision) and the conclusion goes in the answer box. When the question gives raw data, add rows for the sums and $s^2$ just before the statistic.
+- Several parts: one small table per part, each under a bold label `**Part (a): …**`.
+- Repeated calculations (distances, expected frequencies, one row per class): one row per item instead of one per step.
+- Don't pad: a one-step calculation, a classification or a trace table keeps its own simple form, without question and answer boxes.
+
+**Layout 2: one box per step (matrix work)**
+
+Listing the entries of a matrix as table rows (Σx₁, C₁₁, C₁₂ one after another) was tested on ML Lec 04 and rejected: the reader can't see which row and column a number comes from, or where one step ends. Keep the matrix whole, follow one number, and fold the rest.
+
+````markdown
+**Orange** = one number followed from start to finish.
+
+> [!question] Question (slide NN)
+> The data as matrices, and what to find.
+
+**The plan:** one formula, $a = (X^\top X)^{-1}X^\top Y$, worked out in pieces.
+
+| Step | What you do | What you get |
+|---|---|---|
+| 1 | $X^\top \times X$ | a 2 × 2 matrix |
+
+> [!abstract] Step 1: multiply Xᵀ by X (slide NN)
+> $X^\top X = \begin{bmatrix}\color{orange}{1}&\color{orange}{1}\\2&5\end{bmatrix}\begin{bmatrix}1&\color{orange}{2}\\1&\color{orange}{5}\end{bmatrix} = \begin{bmatrix}2&\color{orange}{7}\\7&29\end{bmatrix}$
+>
+> **How to get one number:** row 1 × column 2 = $1 \times 2 + 1 \times 5 = 2 + 5$ = **7**
+>
+> > [!note]- All the other numbers
+> >
+> > | Position | Working | Result |
+> > |---|---|---|
+> > | row 1, col 1 | $1 \times 1 + 1 \times 1 = 1 + 1$ | **2** |
+> > | row 2, col 2 | $2 \times 2 + 5 \times 5 = 4 + 25$ | **29** |
+
+> [!success] Answer
+> The final equation or scores, to as many decimals as the slide shows. If a last digit differs from the slide, say so here and why (the slide often rounds an earlier step, e.g. 0.557 instead of 0.5574).
+````
+
+- One `[!abstract]` box per step, with the step numbers the slides use. The title says what is done ("multiply Xᵀ by X"), not only what comes out.
+- Each box: the whole matrix equation on one line, then **How to get one number** for one entry, then the other entries in a folded `[!note]-` table. Every entry is still written out, with the value of each product before the total ($1154 \times 27 - 216 \times 85 = 31158 - 18360$). In a symmetric matrix the mirrored entry only needs "same as row 1, col 2". The question box holds the data, so no separate `**Given:**` line is needed.
+- Colour the row, the column and the result of that one entry with `\color{orange}{…}`, always with braces. Use no second colour.
+- **A step with no matrix product** (finding eigenvalues, choosing k) still gets its own box, with a small `Step | Working | Result` table inside it when it has more than two calculations. Never run several calculations together in one paragraph. If another concept in the note works the step out in full, give only its results and link to it.
+- Skip the plan table when blocks 1–5 of the same concept already list the steps. Skip the folded table when only one entry is left; write it on one line.
+- For a 3 × 3 inverse, number the sub-steps, one per line: the matrix with the four numbers left after covering the row and column in orange, the crosswise subtraction, the sign grid. Then the determinant. Say whether the cofactors need transposing (a symmetric matrix such as $X^\top X$ does not).
 
 **When content contains algorithms / step-by-step procedures** (CS, biology protocols, lab methods, surgical steps)
 - Pseudocode in ` ```pseudocode ` blocks, indented, with `// comments`.

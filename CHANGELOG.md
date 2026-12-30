@@ -2,6 +2,16 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- **GENERATE: worked examples are one `Step | Working | Result` table** (question box → Given → table → folded table for long sums → answer box) instead of a run of centred `$$` blocks, which the user found hard to read. Every term is still written out. Self-test answers, drill packs, answer books and lab notes keep their step blocks.
+- **GENERATE: matrix examples get one box per step** (whole matrix equation, one entry followed in orange, the other entries folded). A table with one matrix entry per row was tried on ML Lec 04 and rejected.
+- **LINT I15** also reads calculations inside table cells and accepts all of these layouts.
+
+### Added
+- **GENERATE: use the lecturer's formula.** Check the slides and labs for the formula and the divisor before writing a calculation. This rule was only in DRILL; without it a STAT example used the definitional variance where the lecture uses the shortcut formula.
+
 ## [1.12.4] — 2026-12-23 (full audit)
 
 ### Fixed

@@ -102,8 +102,8 @@ Run **all 16** unless the user disables specific ones with flags (`--no-naming`,
 - Missing → flag with the question numbers. The fix is GENERATE's "Adding answers to an older note" (say "补 self-test 答案 for {note}").
 
 **I15. Calculation working (lecture and lab / tutorial notes)**
-- Look at every calculation in Self-test answers (`> [!check]-` callouts) and worked examples (block 6 of a concept; `## Worked example` in atomic notes). A calculation is a `$$` block that has digits and `=`.
-- Flag (a) a line with digits inside a `$$` block that also has `…`, `\dots`, `\ldots` or `\cdots` (a symbol-only line such as `i = 1, \dots, N` is fine); (b) a self-test answer or worked example that has a calculation but no `**Given**` line before it.
+- Look at every calculation in Self-test answers (`> [!check]-` callouts) and worked examples (block 6 of a concept; `## Worked example` in atomic notes). A calculation is a `$$` block, or a table cell with inline `$…$`, that has digits and `=`.
+- Flag (a) a line with digits inside a `$$` block or such a table cell that also has `…`, `\dots`, `\ldots` or `\cdots` (a symbol-only line such as `i = 1, \dots, N` is fine); (b) a self-test answer or worked example that has a calculation but no `**Given**` / `**Given:**` line or question box with the numbers before it. Both layouts are fine: a `Step | Working | Result` table or one `[!abstract]` box per step (worked examples) and `**Step n**` blocks with `$$` (self-test, drill, lab notes, older examples). Don't flag the layout itself.
 - Report the file, the question number or concept, and (a) or (b).
 
 ### 🟢 Nice-to-have — polish
