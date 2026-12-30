@@ -2,7 +2,7 @@
 
 Where the skill has been and where it's going.
 
-## Current — v1.12.4 (v1.12 + fixes from a full audit)
+## Current — v1.12.5 (v1.12 + audit fixes + new worked-example layouts)
 
 Nine modes, fully implemented:
 

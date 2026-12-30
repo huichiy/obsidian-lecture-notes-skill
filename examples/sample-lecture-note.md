@@ -327,13 +327,21 @@ flowchart TD
    - Real-world: **Finance → Variance** (risk), **Education → SD** (consistency), **Real estate → IQR** (no luxury bias), **Retail → MAD** (forecasts).
 
 6. **Worked example — same dataset, 4 numbers.**
-   Dataset: `[2, 4, 6]`, mean = 4.
-   - Range = 6 − 2 = **4**
-   - Variance = ((2−4)² + (4−4)² + (6−4)²) / 3 = (4 + 0 + 4) / 3 ≈ **2.67**
-   - SD = √2.67 ≈ **1.63**
-   - MAD = (|2−4| + |4−4| + |6−4|) / 3 = (2 + 0 + 2) / 3 ≈ **1.33**
 
-   MAD < SD (always, by definition) — and the gap grows when outliers exist.
+> [!question] Question
+> Find the range, variance, SD and MAD of the dataset 2, 4, 6.
+
+**Given:** n = 3 · mean = (2 + 4 + 6) / 3 = 4 · whole dataset → divide by n
+
+| Step | Working | Result |
+|---|---|---|
+| 1 Range | $\max - \min = 6 - 2$ | **4** |
+| 2 Variance | $\sigma^2 = \frac{\sum (x - \mu)^2}{n} = \frac{(2-4)^2 + (4-4)^2 + (6-4)^2}{3} = \frac{4 + 0 + 4}{3} = \frac{8}{3}$ | **2.67** |
+| 3 SD | $\sigma = \sqrt{\sigma^2} = \sqrt{2.67}$ | **1.63** |
+| 4 MAD | $\frac{\sum \lvert x - \mu \rvert}{n} = \frac{\lvert 2-4 \rvert + \lvert 4-4 \rvert + \lvert 6-4 \rvert}{3} = \frac{2 + 0 + 2}{3} = \frac{4}{3}$ | **1.33** |
+
+> [!success] Answer: range = 4, variance = 2.67, SD = 1.63, MAD = 1.33
+> MAD is never larger than SD, and the gap grows when outliers exist.
 
 ---
 

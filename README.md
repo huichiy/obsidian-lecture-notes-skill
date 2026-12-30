@@ -135,8 +135,9 @@ If you don't use Dataview, the template still works as a manual hub page — jus
 
 ## Changelog
 
-Current version: **v1.12.4**. Highlights below; full details in [`CHANGELOG.md`](CHANGELOG.md).
+Current version: **v1.12.5**. Highlights below; full details in [`CHANGELOG.md`](CHANGELOG.md).
 
+- **v1.12.5** — worked examples as one step table, or one box per step for matrix work
 - **v1.12.4** — fixes from a full audit (Mind Map card IDs, tracker sorting, LINT false alarms, outdated docs)
 - **v1.12** — answer books in collapsible boxes, with full questions and figures shown
 - **v1.11** — new mode: **ANSWER** (exam answer books built from a drill pack)

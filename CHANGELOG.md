@@ -2,7 +2,7 @@
 
 All notable changes to the lecture-notes skill. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.12.5] — 2026-12-30 (worked examples as a step table)
 
 ### Changed
 - **GENERATE: worked examples are one `Step | Working | Result` table** (question box → Given → table → folded table for long sums → answer box) instead of a run of centred `$$` blocks, which the user found hard to read. Every term is still written out. Self-test answers, drill packs, answer books and lab notes keep their step blocks.
@@ -11,6 +11,9 @@ All notable changes to the lecture-notes skill. Format roughly follows [Keep a C
 
 ### Added
 - **GENERATE: use the lecturer's formula.** Check the slides and labs for the formula and the divisor before writing a calculation. This rule was only in DRILL; without it a STAT example used the definitional variance where the lecture uses the shortcut formula.
+
+### Tested
+- A fresh agent that saw only the skill and the slides wrote a STAT hypothesis test and a full PCA three times. The first two runs led to clearer rules for steps without a matrix product, for rounding that differs from the slide, and for repeated entries of a symmetric matrix.
 
 ## [1.12.4] — 2026-12-23 (full audit)
 
